@@ -1689,7 +1689,6 @@ async function slkCloseChat() {
             if (!slkChatOpenNow()) break;
             // 생성 중이면 실리태번이 '생성을 먼저 멈춰 달라'고 알려 줌 — 반복하지 않음
             if (stContext()?.isGenerating?.() || document.body.dataset.generating === 'true') break;
-            window.__slkDiagAdd?.('close-retry', { attempt, pending: window.__slkPendingSaves || 0 });
         }
     } finally {
         slkGuardReloadUi(false, 'close');
@@ -1806,21 +1805,6 @@ function slkGuardReloadUi(on, reason = 'guard') {
         document.body.appendChild(el);
         try { if (typeof el.showPopover === 'function') { el.setAttribute('popover', 'manual'); el.showPopover(); } } catch (_) { /* 지원 안 하면 일반 고정 위치 */ }
         slkGuardReloadUi.shownAt = Date.now();
-        // 진단: 실제로 화면에 보이는지(크기·위치·그 자리 맨 위 요소) 기록
-        requestAnimationFrame(() => requestAnimationFrame(() => {
-            try {
-                const cur = document.getElementById('slk-chat-reloading');
-                if (!cur) return;
-                const r = cur.getBoundingClientRect();
-                const cs = getComputedStyle(cur);
-                window.__slkDiagAdd?.('loading-ui', {
-                    on: true, why: [...slkLoadingReasons].join(','),
-                    rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)],
-                    vp: [innerWidth, innerHeight], disp: cs.display, vis: cs.visibility, op: cs.opacity,
-                    pop: cur.matches?.(':popover-open') || false,
-                });
-            } catch (_) {}
-        }));
     }
     if (show) {
         const t = document.getElementById('slk-chat-reloading')?.querySelector('.slk-cr-t');
@@ -1833,7 +1817,6 @@ function slkGuardReloadUi(on, reason = 'guard') {
     if (!show && el) {
         try { if (el.matches?.(':popover-open')) el.hidePopover(); } catch (_) {}
         el.remove();
-        window.__slkDiagAdd?.('loading-ui', { on: false, ms: Date.now() - (slkGuardReloadUi.shownAt || Date.now()) });
     }
     try { syncChatHead(); } catch (_) {}
 }
@@ -6207,92 +6190,12 @@ function slkConnectPromptManager() {
     else start();
 })();
 
-// v1.8.171 — 채팅 파일 진단 기록.
-// 채팅이 다른 파일로 바뀌는(날아가는) 순간을 잡기 위해, 채팅/캐릭터 저장 요청과
-// ST 채팅 이벤트, Slack UI 버튼 클릭을 최근 400개까지 기기 안(localStorage)에만 기록합니다.
-// 서버로 보내지 않으며, 필요하면 브라우저 콘솔의 slkChatLog()로 확인할 수 있습니다.
+// 채팅 보호(인사말만 남은 채팅으로 덮어쓰기 막기) · 진행 중 저장 수 · 채팅 불러오기 신호
 (function slkChatDiagnostics() {
-    const KEY = 'slk-chat-log';
-    const MAX = 400;
-    let log = [];
-    try { log = JSON.parse(localStorage.getItem(KEY) || '[]'); if (!Array.isArray(log)) log = []; } catch { log = []; }
-    let saveTimer = null;
-    const persist = () => {
-        saveTimer = null;
-        try { localStorage.setItem(KEY, JSON.stringify(log.slice(-MAX))); } catch { log = log.slice(-100); }
-    };
-    const stamp = () => {
-        const d = new Date();
-        const p = n => String(n).padStart(2, '0');
-        return `${p(d.getMonth() + 1)}/${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}.${String(d.getMilliseconds()).padStart(3, '0')}`;
-    };
-    const state = () => {
-        try {
-            const ctx = window.SillyTavern?.getContext?.();
-            if (!ctx) return {};
-            const chid = ctx.characterId;
-            return {
-                chatId: ctx.chatId ?? (typeof ctx.getCurrentChatId === 'function' ? ctx.getCurrentChatId() : undefined),
-                char: chid !== undefined && chid !== null ? (ctx.characters?.[chid]?.name ?? chid) : undefined,
-                charChat: chid !== undefined && chid !== null ? ctx.characters?.[chid]?.chat : undefined,
-                group: ctx.groupId || undefined,
-                len: Array.isArray(ctx.chat) ? ctx.chat.length : undefined,
-                dom: document.querySelectorAll('#chat .mes').length,
-            };
-        } catch { return {}; }
-    };
-    const add = (type, extra = {}) => {
-        log.push({ t: stamp(), type, ...extra, ...state() });
-        if (log.length > MAX + 50) log = log.slice(-MAX);
-        if (!saveTimer) saveTimer = setTimeout(persist, 400);
-    };
-    window.slkChatLog = () => log.slice(-MAX);
+    // v1.8.229: 진단 기록(저장·콘솔 감시·클릭 기록)은 뺐음. 채팅 보호·불러오기 안내·닫기 대기에 필요한 부분만 남김.
+    const add = () => {};
     window.__slkDiagAdd = add;
-    window.slkChatLogClear = () => { log = []; persist(); };
-    add('boot', { ver: SLK_UI_SETTINGS.enabled ? 'on' : 'off', ua: navigator.userAgent.slice(0, 80) });
-
-    // v1.8.218: 실리태번이 화면에 안 띄우고 콘솔에만 남기는 오류(예: 채팅 불러오기 실패)도 기록
-    const errText = (v) => {
-        if (v instanceof Error) return `${v.name}: ${v.message} @ ${String(v.stack || '').split('\n').slice(1, 4).map(x => x.trim()).join(' | ')}`.slice(0, 400);
-        return String(v?.message ?? v).slice(0, 200);
-    };
-    for (const level of ['log', 'warn', 'error']) {
-        const orig = console[level];
-        if (typeof orig !== 'function' || orig.__slkDiag) continue;
-        const hooked = function (...args) {
-            try {
-                const err = args.find(a => a instanceof Error);
-                if (err) add('console-' + level, { error: errText(err) });
-            } catch (_) { /* never break console */ }
-            return orig.apply(this, args);
-        };
-        hooked.__slkDiag = true;
-        console[level] = hooked;
-    }
-    window.addEventListener('error', (e) => { try { add('page-error', { error: errText(e.error || e.message) }); } catch (_) {} });
-    window.addEventListener('unhandledrejection', (e) => { try { add('promise-error', { error: errText(e.reason) }); } catch (_) {} });
-
-    // 1) 서버로 가는 채팅/캐릭터 저장 요청
-    const describeBody = (url, body) => {
-        const out = {};
-        try {
-            if (typeof body === 'string' && body.length < 8_000_000) {
-                const json = JSON.parse(body);
-                if (json && typeof json === 'object') {
-                    for (const k of ['file_name', 'ch_name', 'avatar_url', 'chatfile', 'old_file_name', 'new_file_name', 'force', 'is_group', 'id']) {
-                        if (json[k] !== undefined) out[k] = typeof json[k] === 'string' ? json[k].slice(0, 120) : json[k];
-                    }
-                    if (Array.isArray(json.chat)) out.saveLen = json.chat.length;
-                }
-            } else if (body instanceof FormData) {
-                for (const k of ['ch_name', 'chat', 'avatar_url', 'create_date']) {
-                    const v = body.get(k);
-                    if (v !== null && typeof v === 'string') out[k] = v.slice(0, 120);
-                }
-            }
-        } catch { /* body we cannot read */ }
-        return out;
-    };
+    try { localStorage.removeItem('slk-chat-log'); } catch { /* noop */ }
     const watched = url => /\/api\/(chats|characters|groups)\//.test(url) && !/\/api\/characters\/all\b/.test(url);
     // 채팅 보호: SillyTavern 은 채팅을 불러오다 실패하면(네트워크 끊김·중간에 나가기 등)
     // 인사말 하나만 든 채팅을 원래 파일 이름으로 저장해, 원래 내용을 덮어씁니다.
@@ -6380,7 +6283,6 @@ function slkConnectPromptManager() {
             try { url = typeof input === 'string' ? input : (input?.url || String(input)); } catch { /* noop */ }
             if (!watched(url)) return original.apply(this, arguments);
             const path = url.replace(/^https?:\/\/[^/]+/, '').split('?')[0];
-            add('req', { path, ...describeBody(url, init?.body) });
             if (path === '/api/chats/get' || path === '/api/chats/group/get') {
                 try { slkChatLoadWatch.start(); } catch (e) { add('loading-ui-error', { error: String(e).slice(0, 160) }); }
                 // v1.8.225: 안내가 화면에 한 번 그려진 다음에 요청을 보냄(응답 뒤엔 실리태번이 바빠서 화면을 못 그림)
@@ -6416,57 +6318,24 @@ function slkConnectPromptManager() {
         wrapped.__slkDiag = true;
         window.fetch = wrapped;
     }
-    const hookAjax = () => {
-        const jq = window.jQuery;
-        if (!jq?.ajax || jq.ajax.__slkDiag) return !!jq?.ajax;
-        const original = jq.ajax;
-        const wrapped = function (url, options) {
-            const opts = typeof url === 'object' ? url : (options || {});
-            const target = typeof url === 'string' ? url : (opts.url || '');
-            if (watched(target)) {
-                add('ajax', { path: target.split('?')[0], ...describeBody(target, opts.data) });
-            }
-            return original.apply(this, arguments);
-        };
-        wrapped.__slkDiag = true;
-        jq.ajax = wrapped;
-        return true;
-    };
-
-    // 2) ST 채팅 이벤트
     const hookEvents = () => {
         const ctx = window.SillyTavern?.getContext?.();
         const types = ctx?.eventTypes || ctx?.event_types;
         if (!ctx?.eventSource || !types) return false;
-        for (const key of ['CHAT_CHANGED', 'CHAT_LOADED', 'CHAT_CREATED', 'GROUP_CHAT_CREATED', 'CHAT_DELETED', 'GROUP_CHAT_DELETED', 'CHARACTER_EDITED', 'CHARACTER_PAGE_LOADED', 'GENERATION_STARTED', 'GENERATION_ENDED']) {
-            if (types[key]) ctx.eventSource.on(types[key], (arg) => {
-                add('ev:' + key, { arg: typeof arg === 'string' || typeof arg === 'number' ? String(arg).slice(0, 120) : undefined });
+        for (const key of ['CHAT_CHANGED', 'CHAT_LOADED']) {
+            if (types[key]) ctx.eventSource.on(types[key], () => {
                 if (key === 'CHAT_LOADED') window.__slkLastChatLoadedAt = Date.now();
-                if (key === 'CHAT_CHANGED' || key === 'CHAT_LOADED') {
-                    try { const c = window.SillyTavern?.getContext?.(); window.__slkLastChatEvent = { at: Date.now(), id: c?.getCurrentChatId?.() ?? c?.chatId, len: Array.isArray(c?.chat) ? c.chat.length : 0 }; } catch (_) {}
-                }
+                try { const c = window.SillyTavern?.getContext?.(); window.__slkLastChatEvent = { at: Date.now(), id: c?.getCurrentChatId?.() ?? c?.chatId, len: Array.isArray(c?.chat) ? c.chat.length : 0 }; } catch (_) {}
             });
         }
         return true;
     };
     let tries = 0;
     const timer = setInterval(() => {
-        const a = hookAjax();
         const e = hookEvents.done || (hookEvents.done = hookEvents());
-        if ((a && e) || ++tries > 60) clearInterval(timer);
+        if (e || ++tries > 60) clearInterval(timer);
     }, 500);
 
-    // 3) 클릭 (어떤 버튼을 눌렀는지만)
-    const CLICK_SCOPE = '#slk-header, #slk-mobile-footer, #slk-pc-rail, #slk-pc-context-header, #slk-settings-menu, .recentChat, .character_select, .group_select, .select_chat_block, #options a, #options [id^="option_"], #extensionsMenu, .mes_edit, .mes_buttons, .swipe_left, .swipe_right, #rm_button_characters, #rm_button_selected_ch, .welcomePanel button, .welcomePanel .menu_button';
-    document.addEventListener('click', (e) => {
-        const el = e.target.closest?.(CLICK_SCOPE);
-        if (!el) return;
-        const target = e.target.closest('button, a, [id], [class]') || el;
-        const label = (target.id ? '#' + target.id : '') + (typeof target.className === 'string' ? '.' + target.className.trim().split(/\s+/).slice(0, 3).join('.') : '');
-        add('click', { el: label.slice(0, 100), text: (target.textContent || '').trim().slice(0, 40) });
-    }, true);
-    document.addEventListener('visibilitychange', () => add(document.hidden ? 'hidden' : 'visible'));
-    window.addEventListener('pagehide', () => { add('pagehide'); persist(); });
 
 
 })();
