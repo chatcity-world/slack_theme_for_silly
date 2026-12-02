@@ -1752,19 +1752,79 @@ function chatInfo() {
 // v1.8.216: 채팅 보호가 원래 채팅을 다시 불러오는 동안 '불러오는 중' 안내
 // v1.8.222: 이유(채팅 보호 / 채팅 불러오기)가 하나라도 남아 있으면 안내를 띄워 둠
 const slkLoadingReasons = new Set();
+// v1.8.225: 아이폰에서 안내가 아예 안 보이던 문제 — 화면의 다른 요소/스타일 영향을 받지 않도록
+// ① 스타일을 요소에 직접 넣고(테마 CSS가 적용되지 않아도 보이게) ② 가능하면 '맨 위 레이어'(popover)에 띄움.
+function slkLoadingEl() {
+    let el = document.getElementById('slk-chat-reloading');
+    if (el) return el;
+    el = document.createElement('div');
+    el.id = 'slk-chat-reloading';
+    el.setAttribute('data-slk-no-theme', ''); // 확장 창 정리 로직이 위치를 건드리지 않게
+    el.setAttribute('aria-live', 'polite');
+    const css = {
+        position: 'fixed', inset: 'auto', top: '50%', left: '50%', right: 'auto', bottom: 'auto',
+        transform: 'translate(-50%, -50%)', margin: '0', 'z-index': '2147483646',
+        display: 'flex', 'align-items': 'center', gap: '10px', width: 'auto', height: 'auto',
+        'max-width': 'calc(100vw - 48px)', padding: '10px 16px', border: '0', 'border-radius': '999px',
+        background: '#FFFFFF', color: '#616061', 'box-shadow': '0 4px 16px rgba(0,0,0,.16), 0 1px 3px rgba(0,0,0,.08)',
+        'font-family': 'var(--slk-font, -apple-system, system-ui, sans-serif)', 'font-size': '14px', 'font-weight': '600',
+        'line-height': '20px', 'white-space': 'nowrap', 'pointer-events': 'none', overflow: 'visible',
+        opacity: '1', visibility: 'visible', 'box-sizing': 'border-box',
+    };
+    for (const [k, v] of Object.entries(css)) el.style.setProperty(k, v, 'important');
+    const spin = document.createElement('div');
+    spin.className = 'slk-cr-spin';
+    spin.setAttribute('aria-hidden', 'true');
+    for (const [k, v] of Object.entries({
+        flex: '0 0 auto', width: '16px', height: '16px', 'box-sizing': 'border-box',
+        border: '2px solid rgba(29,28,29,.14)', 'border-top-color': '#4A154B', 'border-radius': '50%',
+        animation: 'slk-cr-spin .8s linear infinite',
+    })) spin.style.setProperty(k, v, 'important');
+    const text = document.createElement('div');
+    text.className = 'slk-cr-t';
+    text.textContent = '채팅 불러오는 중… 잠시만 기다려 주세요';
+    for (const [k, v] of Object.entries({ color: '#616061', 'font-size': '14px', 'font-weight': '600', overflow: 'hidden', 'text-overflow': 'ellipsis' }))
+        text.style.setProperty(k, v, 'important');
+    el.append(spin, text);
+    if (!document.getElementById('slk-cr-kf')) {
+        const kf = document.createElement('style');
+        kf.id = 'slk-cr-kf';
+        kf.textContent = '@keyframes slk-cr-spin { to { transform: rotate(360deg); } }';
+        document.head.appendChild(kf);
+    }
+    return el;
+}
 function slkGuardReloadUi(on, reason = 'guard') {
     if (on) slkLoadingReasons.add(reason); else slkLoadingReasons.delete(reason);
     const show = slkLoadingReasons.size > 0;
     let el = document.getElementById('slk-chat-reloading');
     if (show && !el) {
-        el = document.createElement('div');
-        el.id = 'slk-chat-reloading';
-        el.setAttribute('data-slk-no-theme', ''); // 확장 창 정리 로직이 위치를 건드리지 않게
-        el.innerHTML = '<div class="slk-cr-spin" aria-hidden="true"></div><div class="slk-cr-t">채팅 불러오는 중… 잠시만 기다려 주세요</div>';
+        el = slkLoadingEl();
         document.body.appendChild(el);
+        try { if (typeof el.showPopover === 'function') { el.setAttribute('popover', 'manual'); el.showPopover(); } } catch (_) { /* 지원 안 하면 일반 고정 위치 */ }
+        slkGuardReloadUi.shownAt = Date.now();
+        // 진단: 실제로 화면에 보이는지(크기·위치·그 자리 맨 위 요소) 기록
+        requestAnimationFrame(() => requestAnimationFrame(() => {
+            try {
+                const cur = document.getElementById('slk-chat-reloading');
+                if (!cur) return;
+                const r = cur.getBoundingClientRect();
+                const cs = getComputedStyle(cur);
+                window.__slkDiagAdd?.('loading-ui', {
+                    on: true, why: [...slkLoadingReasons].join(','),
+                    rect: [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)],
+                    vp: [innerWidth, innerHeight], disp: cs.display, vis: cs.visibility, op: cs.opacity,
+                    pop: cur.matches?.(':popover-open') || false,
+                });
+            } catch (_) {}
+        }));
     }
     document.body.classList.toggle('slk-chat-reloading', show);
-    if (!show && el) el.remove();
+    if (!show && el) {
+        try { if (el.matches?.(':popover-open')) el.hidePopover(); } catch (_) {}
+        el.remove();
+        window.__slkDiagAdd?.('loading-ui', { on: false, ms: Date.now() - (slkGuardReloadUi.shownAt || Date.now()) });
+    }
     try { syncChatHead(); } catch (_) {}
 }
 window.addEventListener('slk-guard-reload', e => slkGuardReloadUi(!!e.detail?.on, 'guard'));
@@ -6298,7 +6358,18 @@ function slkConnectPromptManager() {
             const path = url.replace(/^https?:\/\/[^/]+/, '').split('?')[0];
             add('req', { path, ...describeBody(url, init?.body) });
             if (path === '/api/chats/get' || path === '/api/chats/group/get') {
-                try { slkChatLoadWatch.start(); } catch (_) {}
+                try { slkChatLoadWatch.start(); } catch (e) { add('loading-ui-error', { error: String(e).slice(0, 160) }); }
+                // v1.8.225: 안내가 화면에 한 번 그려진 다음에 요청을 보냄(응답 뒤엔 실리태번이 바빠서 화면을 못 그림)
+                const self = this, args = arguments, t0 = performance.now();
+                return new Promise(resolve => {
+                    let done = false;
+                    const go = () => { if (!done) { done = true; resolve(); } };
+                    requestAnimationFrame(() => setTimeout(go, 0));
+                    setTimeout(go, 120);
+                }).then(() => original.apply(self, args)).then(res => {
+                    add('res', { path, status: res.status, ms: Math.round(performance.now() - t0), size: res.headers?.get?.('content-length') || undefined });
+                    return res;
+                }, err => { add('res-error', { path, ms: Math.round(performance.now() - t0), error: String(err).slice(0, 160) }); throw err; });
             }
             if (path === '/api/chats/save') {
                 return guardChatSave(original, this, arguments, init).then(res => {
