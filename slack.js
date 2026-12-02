@@ -1777,6 +1777,7 @@ const slkChatLoadWatch = (() => {
         if (!SLK_UI_SETTINGS.enabled) return;
         const my = ++token;
         const began = performance.now();
+        const startedAt = Date.now();
         let shown = false;
         // 금방 끝나는 불러오기에는 띄우지 않음(깜빡임 방지)
         const showTimer = setTimeout(() => { if (my === token) { shown = true; slkGuardReloadUi(true, 'load'); } }, 250);
@@ -1796,9 +1797,13 @@ const slkChatLoadWatch = (() => {
             smooth = dt < 45 ? smooth + 1 : 0;
             const ctx = stContext();
             const len = Array.isArray(ctx?.chat) ? ctx.chat.length : 0;
-            const rendered = !!document.querySelector('#chat .mes');
+            // v1.8.223: 불러오기 시작 직후엔 아직 이전 화면(최근 채팅 목록)이 #chat 안에 남아 있어서
+            // '다 그려짐'으로 잘못 판단해 바로 꺼졌음 → 실리태번이 채팅을 다 불러왔다고 알린 뒤에만 판단
+            const ev = window.__slkLastChatEvent;
+            const loadedEvent = ev && ev.at >= startedAt;
+            const rendered = !document.querySelector('#chat .welcomePanel') && !!document.querySelector('#chat .mes[mesid]');
             const quiet = now - lastMut > 500;
-            const done = (rendered || len === 0) && quiet && smooth >= 12 && now - began > 300;
+            const done = loadedEvent && (rendered || len === 0) && quiet && smooth >= 12;
             if (done || now - began > 15000) { finish(); return; }
             requestAnimationFrame(frame);
         };
