@@ -1779,8 +1779,10 @@ const slkChatLoadWatch = (() => {
         const began = performance.now();
         const startedAt = Date.now();
         let shown = false;
-        // 금방 끝나는 불러오기에는 띄우지 않음(깜빡임 방지)
-        const showTimer = setTimeout(() => { if (my === token) { shown = true; slkGuardReloadUi(true, 'load'); } }, 250);
+        // v1.8.224: 바로 띄움. (0.25초 뒤에 띄우면 그 순간 실리태번이 채팅을 처리하느라 화면을 못 그려서,
+        // 안내가 그려지지도 못한 채 끝나 버렸음. 요청을 보낸 직후엔 서버 응답을 기다리는 동안 화면이 그려짐)
+        slkGuardReloadUi(true, 'load'); shown = true;
+        const showTimer = 0;
         let lastMut = performance.now();
         const chat = document.getElementById('chat');
         const mo = chat ? new window.MutationObserver(() => { lastMut = performance.now(); }) : null;
