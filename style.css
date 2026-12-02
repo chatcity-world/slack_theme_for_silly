@@ -25407,4 +25407,4 @@ html > body #slk-chat-reloading {
 #slk-chat-reloading .slk-cr-t { font-size: 16px; font-weight: 700; color: var(--slk-text, #1D1C1D); }
 #slk-chat-reloading .slk-cr-s { font-size: 14px; color: var(--slk-muted, #616061); }
 @keyframes slk-cr-spin { to { transform: rotate(360deg); } }
-:root { --slk-css-version: '1.8.217'; }
+:root { --slk-css-version: '1.8.218'; }

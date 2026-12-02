@@ -6083,6 +6083,27 @@ function slkConnectPromptManager() {
     window.__slkDiagAdd = add;
     add('boot', { ver: SLK_UI_SETTINGS.enabled ? 'on' : 'off', ua: navigator.userAgent.slice(0, 80) });
 
+    // v1.8.218: 실리태번이 화면에 안 띄우고 콘솔에만 남기는 오류(예: 채팅 불러오기 실패)도 기록
+    const errText = (v) => {
+        if (v instanceof Error) return `${v.name}: ${v.message} @ ${String(v.stack || '').split('\n').slice(1, 4).map(x => x.trim()).join(' | ')}`.slice(0, 400);
+        return String(v?.message ?? v).slice(0, 200);
+    };
+    for (const level of ['log', 'warn', 'error']) {
+        const orig = console[level];
+        if (typeof orig !== 'function' || orig.__slkDiag) continue;
+        const hooked = function (...args) {
+            try {
+                const err = args.find(a => a instanceof Error);
+                if (err) add('console-' + level, { error: errText(err) });
+            } catch (_) { /* never break console */ }
+            return orig.apply(this, args);
+        };
+        hooked.__slkDiag = true;
+        console[level] = hooked;
+    }
+    window.addEventListener('error', (e) => { try { add('page-error', { error: errText(e.error || e.message) }); } catch (_) {} });
+    window.addEventListener('unhandledrejection', (e) => { try { add('promise-error', { error: errText(e.reason) }); } catch (_) {} });
+
     // 1) 서버로 가는 채팅/캐릭터 저장 요청
     const describeBody = (url, body) => {
         const out = {};
@@ -6104,7 +6125,7 @@ function slkConnectPromptManager() {
         } catch { /* body we cannot read */ }
         return out;
     };
-    const watched = url => /\/api\/(chats|characters|groups)\//.test(url) && !/\/api\/characters\/(all|get)\b/.test(url);
+    const watched = url => /\/api\/(chats|characters|groups)\//.test(url) && !/\/api\/characters\/all\b/.test(url);
     // 채팅 보호: SillyTavern 은 채팅을 불러오다 실패하면(네트워크 끊김·중간에 나가기 등)
     // 인사말 하나만 든 채팅을 원래 파일 이름으로 저장해, 원래 내용을 덮어씁니다.
     // 보내려는 채팅이 인사말뿐인데 서버의 같은 파일에는 메시지가 더 있으면, 그 저장만 막고
@@ -6186,10 +6207,11 @@ function slkConnectPromptManager() {
                     return res;
                 }, err => { add('res-error', { path, error: String(err).slice(0, 120) }); throw err; });
             }
+            const t0 = performance.now();
             return original.apply(this, arguments).then(res => {
-                add('res', { path, status: res.status });
+                add('res', { path, status: res.status, ms: Math.round(performance.now() - t0), size: res.headers?.get?.('content-length') || undefined });
                 return res;
-            }, err => { add('res-error', { path, error: String(err).slice(0, 120) }); throw err; });
+            }, err => { add('res-error', { path, ms: Math.round(performance.now() - t0), error: String(err).slice(0, 160) }); throw err; });
         };
         wrapped.__slkDiag = true;
         window.fetch = wrapped;
