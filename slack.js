@@ -1722,7 +1722,7 @@ function slkGuardReloadUi(on) {
     if (on && !el) {
         el = document.createElement('div');
         el.id = 'slk-chat-reloading';
-        el.setAttribute('role', 'status');
+        el.setAttribute('data-slk-no-theme', ''); // 확장 창 정리 로직이 위치를 건드리지 않게
         el.innerHTML = '<div class="slk-cr-spin" aria-hidden="true"></div><div class="slk-cr-t">채팅을 다시 불러오는 중이에요</div><div class="slk-cr-s">잠시만 기다려 주세요</div>';
         document.body.appendChild(el);
     }
@@ -6133,18 +6133,35 @@ function slkConnectPromptManager() {
         add('blocked-save', { file: String(json.file_name).slice(0, 120), outgoing, existing });
         window.toastr?.warning(`'${json.file_name}' 채팅(메시지 ${existing}개)이 인사말만 남은 상태로 덮어써지려 해서 막았어요. 원래 채팅을 다시 불러올게요.`, '채팅 보호', { timeOut: 8000 });
         const reloadKey = `${json.avatar_url}/${json.file_name}`;
-        if (guardChatSave.lastReload?.key === reloadKey && Date.now() - guardChatSave.lastReload.at < 10000) {
-            return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { 'Content-Type': 'application/json' } });
-        }
-        guardChatSave.lastReload = { key: reloadKey, at: Date.now() };
-        window.__slkGuardReload = { file: json.file_name, count: existing, until: Date.now() + 30000 };
-        const endReload = () => {
+        // v1.8.217: 다시 막혀도(두 번째 불러오기) 메시지 수·안내를 계속 유지
+        const prevGuard = window.__slkGuardReload;
+        window.__slkGuardReload = { file: json.file_name, count: Math.max(existing, prevGuard?.file === json.file_name ? prevGuard.count : 0), until: Date.now() + 30000 };
+        window.dispatchEvent(new CustomEvent('slk-guard-reload', { detail: { on: true } }));
+        clearTimeout(guardChatSave.endTimer);
+        guardChatSave.endTimer = setTimeout(() => {
             if (window.__slkGuardReload?.file !== json.file_name) return;
             window.__slkGuardReload = null;
             window.dispatchEvent(new CustomEvent('slk-guard-reload', { detail: { on: false } }));
+        }, 30000);
+        // 실제로 메시지가 다시 들어온 걸 확인한 뒤에만 안내를 끔 (중간에 또 막히면 계속 유지)
+        const endReload = () => {
+            const waitLoaded = (tries) => {
+                if (window.__slkGuardReload?.file !== json.file_name) return;
+                const c = window.SillyTavern?.getContext?.();
+                const n = Array.isArray(c?.chat) ? c.chat.length : 0;
+                if (n > 1 && document.querySelector('#chat .mes')) {
+                    clearTimeout(guardChatSave.endTimer);
+                    window.__slkGuardReload = null;
+                    window.dispatchEvent(new CustomEvent('slk-guard-reload', { detail: { on: false } }));
+                } else if (tries > 0) setTimeout(() => waitLoaded(tries - 1), 500);
+            };
+            waitLoaded(50);
         };
-        window.dispatchEvent(new CustomEvent('slk-guard-reload', { detail: { on: true } }));
-        setTimeout(endReload, 30000);
+        if (guardChatSave.lastReload?.key === reloadKey && Date.now() - guardChatSave.lastReload.at < 10000) {
+            setTimeout(endReload, 800);
+            return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { 'Content-Type': 'application/json' } });
+        }
+        guardChatSave.lastReload = { key: reloadKey, at: Date.now() };
         setTimeout(async () => {
             try {
                 const ctx = window.SillyTavern?.getContext?.();

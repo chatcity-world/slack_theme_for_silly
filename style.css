@@ -25375,12 +25375,15 @@ html body.slk-ui .slk-fallback-popup :is(button,.menu_button):not(:where([hidden
 }
 
 /* v1.8.216 — 채팅 보호로 원래 채팅을 다시 불러오는 동안 안내 */
-#slk-chat-reloading {
-    position: fixed;
-    left: 50%;
-    top: 46%;
-    transform: translate(-50%, -50%);
-    z-index: 3000;
+html > body #slk-chat-reloading {
+    position: fixed !important;
+    left: 50% !important;
+    right: auto !important;
+    bottom: auto !important;
+    top: calc(var(--slk-top-h, 60px) + 16px) !important;
+    transform: translateX(-50%) !important;
+    margin: 0 !important;
+    z-index: 3000 !important;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -25404,4 +25407,4 @@ html body.slk-ui .slk-fallback-popup :is(button,.menu_button):not(:where([hidden
 #slk-chat-reloading .slk-cr-t { font-size: 16px; font-weight: 700; color: var(--slk-text, #1D1C1D); }
 #slk-chat-reloading .slk-cr-s { font-size: 14px; color: var(--slk-muted, #616061); }
 @keyframes slk-cr-spin { to { transform: rotate(360deg); } }
-:root { --slk-css-version: '1.8.216'; }
+:root { --slk-css-version: '1.8.217'; }
