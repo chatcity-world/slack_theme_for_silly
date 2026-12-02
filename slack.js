@@ -1750,20 +1750,63 @@ function chatInfo() {
 }
 
 // v1.8.216: 채팅 보호가 원래 채팅을 다시 불러오는 동안 '불러오는 중' 안내
-function slkGuardReloadUi(on) {
+// v1.8.222: 이유(채팅 보호 / 채팅 불러오기)가 하나라도 남아 있으면 안내를 띄워 둠
+const slkLoadingReasons = new Set();
+function slkGuardReloadUi(on, reason = 'guard') {
+    if (on) slkLoadingReasons.add(reason); else slkLoadingReasons.delete(reason);
+    const show = slkLoadingReasons.size > 0;
     let el = document.getElementById('slk-chat-reloading');
-    if (on && !el) {
+    if (show && !el) {
         el = document.createElement('div');
         el.id = 'slk-chat-reloading';
         el.setAttribute('data-slk-no-theme', ''); // 확장 창 정리 로직이 위치를 건드리지 않게
         el.innerHTML = '<div class="slk-cr-spin" aria-hidden="true"></div><div class="slk-cr-t">채팅 불러오는 중… 잠시만 기다려 주세요</div>';
         document.body.appendChild(el);
     }
-    document.body.classList.toggle('slk-chat-reloading', !!on);
-    if (!on && el) el.remove();
+    document.body.classList.toggle('slk-chat-reloading', show);
+    if (!show && el) el.remove();
     try { syncChatHead(); } catch (_) {}
 }
-window.addEventListener('slk-guard-reload', e => slkGuardReloadUi(!!e.detail?.on));
+window.addEventListener('slk-guard-reload', e => slkGuardReloadUi(!!e.detail?.on, 'guard'));
+
+// v1.8.222: 채팅을 불러올 때마다, 메시지가 다 그려지고 화면이 멈춤 없이 움직일 때까지 안내를 띄움
+// (불러오기 직후 폰이 아직 그리는 중이라 스크롤하면 빈칸이 보이던 구간)
+const slkChatLoadWatch = (() => {
+    let token = 0;
+    function start() {
+        if (!SLK_UI_SETTINGS.enabled) return;
+        const my = ++token;
+        const began = performance.now();
+        let shown = false;
+        // 금방 끝나는 불러오기에는 띄우지 않음(깜빡임 방지)
+        const showTimer = setTimeout(() => { if (my === token) { shown = true; slkGuardReloadUi(true, 'load'); } }, 250);
+        let lastMut = performance.now();
+        const chat = document.getElementById('chat');
+        const mo = chat ? new window.MutationObserver(() => { lastMut = performance.now(); }) : null;
+        mo?.observe(chat, { childList: true, subtree: true });
+        let lastFrame = performance.now(), smooth = 0;
+        const finish = () => {
+            mo?.disconnect();
+            clearTimeout(showTimer);
+            if (my === token) slkGuardReloadUi(false, 'load');
+        };
+        const frame = (now) => {
+            if (my !== token) { mo?.disconnect(); clearTimeout(showTimer); return; }
+            const dt = now - lastFrame; lastFrame = now;
+            smooth = dt < 45 ? smooth + 1 : 0;
+            const ctx = stContext();
+            const len = Array.isArray(ctx?.chat) ? ctx.chat.length : 0;
+            const rendered = !!document.querySelector('#chat .mes');
+            const quiet = now - lastMut > 500;
+            const done = (rendered || len === 0) && quiet && smooth >= 12 && now - began > 300;
+            if (done || now - began > 15000) { finish(); return; }
+            requestAnimationFrame(frame);
+        };
+        requestAnimationFrame(frame);
+        void shown;
+    }
+    return { start };
+})();
 
 function syncChatHead() {
     const chat = document.getElementById('chat');
@@ -6247,6 +6290,9 @@ function slkConnectPromptManager() {
             if (!watched(url)) return original.apply(this, arguments);
             const path = url.replace(/^https?:\/\/[^/]+/, '').split('?')[0];
             add('req', { path, ...describeBody(url, init?.body) });
+            if (path === '/api/chats/get' || path === '/api/chats/group/get') {
+                try { slkChatLoadWatch.start(); } catch (_) {}
+            }
             if (path === '/api/chats/save') {
                 return guardChatSave(original, this, arguments, init).then(res => {
                     add('res', { path, status: res.status });
