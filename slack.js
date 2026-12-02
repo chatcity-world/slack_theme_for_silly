@@ -1756,7 +1756,7 @@ function slkGuardReloadUi(on) {
         el = document.createElement('div');
         el.id = 'slk-chat-reloading';
         el.setAttribute('data-slk-no-theme', ''); // 확장 창 정리 로직이 위치를 건드리지 않게
-        el.innerHTML = '<div class="slk-cr-spin" aria-hidden="true"></div><div class="slk-cr-t">채팅을 다시 불러오는 중이에요</div><div class="slk-cr-s">잠시만 기다려 주세요</div>';
+        el.innerHTML = '<div class="slk-cr-spin" aria-hidden="true"></div><div class="slk-cr-t">채팅 불러오는 중… 잠시만 기다려 주세요</div>';
         document.body.appendChild(el);
     }
     document.body.classList.toggle('slk-chat-reloading', !!on);
@@ -6217,14 +6217,26 @@ function slkConnectPromptManager() {
             return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { 'Content-Type': 'application/json' } });
         }
         guardChatSave.lastReload = { key: reloadKey, at: Date.now() };
-        setTimeout(async () => {
+        // v1.8.220: 빈 저장은 대부분 '불러오는 도중'에 끼어든 저장이라, 원래 불러오기는 곧 정상으로 끝남.
+        // 바로 다시 불러오면 같은 일이 한 번 더 생겨 '두 번' 불러오게 됨 → 원래 불러오기가 끝나길 기다렸다가,
+        // 끝났는데도 채팅이 비어 있을 때만 다시 불러옴.
+        const blockedAt = Date.now();
+        const decide = async () => {
             try {
                 const ctx = window.SillyTavern?.getContext?.();
                 const current = ctx?.getCurrentChatId?.() ?? ctx?.chatId;
-                if (current === json.file_name && typeof ctx?.reloadCurrentChat === 'function') await ctx.reloadCurrentChat();
+                if (current !== json.file_name) { endReload(); return; }
+                const n = Array.isArray(ctx?.chat) ? ctx.chat.length : 0;
+                if (n > 1) { add('guard-no-reload', { file: String(json.file_name).slice(0, 120), len: n }); endReload(); return; }
+                const ev = window.__slkLastChatEvent;
+                const finishedEmpty = ev && ev.at > blockedAt && ev.id === json.file_name && ev.len <= 1;
+                if (!finishedEmpty && Date.now() - blockedAt < 15000) { setTimeout(decide, 400); return; }
+                add('guard-reload', { file: String(json.file_name).slice(0, 120), len: n, why: finishedEmpty ? 'loaded-empty' : 'timeout' });
+                if (typeof ctx?.reloadCurrentChat === 'function') await ctx.reloadCurrentChat();
             } catch (error) { console.error('[Slack UI] chat reload after blocked save', error); }
-            finally { endReload(); }
-        }, 300);
+            endReload();
+        };
+        setTimeout(decide, 400);
         return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { 'Content-Type': 'application/json' } });
     }
     if (typeof window.fetch === 'function' && !window.fetch.__slkDiag) {
@@ -6273,7 +6285,12 @@ function slkConnectPromptManager() {
         const types = ctx?.eventTypes || ctx?.event_types;
         if (!ctx?.eventSource || !types) return false;
         for (const key of ['CHAT_CHANGED', 'CHAT_LOADED', 'CHAT_CREATED', 'GROUP_CHAT_CREATED', 'CHAT_DELETED', 'GROUP_CHAT_DELETED', 'CHARACTER_EDITED', 'CHARACTER_PAGE_LOADED', 'GENERATION_STARTED', 'GENERATION_ENDED']) {
-            if (types[key]) ctx.eventSource.on(types[key], (arg) => add('ev:' + key, { arg: typeof arg === 'string' || typeof arg === 'number' ? String(arg).slice(0, 120) : undefined }));
+            if (types[key]) ctx.eventSource.on(types[key], (arg) => {
+                add('ev:' + key, { arg: typeof arg === 'string' || typeof arg === 'number' ? String(arg).slice(0, 120) : undefined });
+                if (key === 'CHAT_CHANGED' || key === 'CHAT_LOADED') {
+                    try { const c = window.SillyTavern?.getContext?.(); window.__slkLastChatEvent = { at: Date.now(), id: c?.getCurrentChatId?.() ?? c?.chatId, len: Array.isArray(c?.chat) ? c.chat.length : 0 }; } catch (_) {}
+                }
+            });
         }
         return true;
     };
