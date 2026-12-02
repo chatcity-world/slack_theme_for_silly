@@ -538,42 +538,9 @@ function buildSlackUiExtensionSettings() {
                     </div>
                     <div id="slk-theme-font-status" role="status" aria-live="polite" hidden></div>
                 </section>
-                <section id="slk-diag-settings" class="slk-preference-section" aria-label="채팅 진단 기록">
-                    <div class="slk-preference-heading">채팅 진단 기록</div>
-                    <div class="slk-diag-desc">채팅이 날아가거나 '채팅 보호' 알림이 뜨면 복사해서 보내 주세요. 이 기기에만 저장돼요.</div>
-                    <div class="slk-header-image-options slk-diag-actions">
-                        <button type="button" id="slk-diag-copy" class="slk-preference-button">기록 복사</button>
-                        <button type="button" id="slk-diag-clear" class="slk-preference-button">기록 지우기</button>
-                    </div>
-                    <div id="slk-diag-status" role="status" aria-live="polite" hidden></div>
-                </section>
             </div>
         </div>`;
     list.appendChild(container);
-
-    // v1.8.219: 채팅 진단 기록 복사 / 지우기
-    {
-        const status = container.querySelector('#slk-diag-status');
-        const say = (msg) => { status.textContent = msg; status.hidden = false; clearTimeout(say.t); say.t = setTimeout(() => { status.hidden = true; }, 4000); };
-        const copyText = async (text) => {
-            try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
-            const ta = document.createElement('textarea');
-            ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
-            document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
-            let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
-            ta.remove(); return ok;
-        };
-        container.querySelector('#slk-diag-copy').addEventListener('click', async () => {
-            const log = window.slkChatLog?.() || [];
-            const text = `Slack UI ${getComputedStyle(document.documentElement).getPropertyValue('--slk-css-version').replace(/['"\s]/g, '')} 채팅 진단 기록 (${log.length}개)\n` + log.map(e => JSON.stringify(e)).join('\n');
-            say(await copyText(text) ? `복사했어요 (${log.length}개). 대화창에 붙여 넣어 주세요.` : '복사하지 못했어요. 다시 눌러 주세요.');
-        });
-        container.querySelector('#slk-diag-clear').addEventListener('click', () => {
-            if (!confirm('채팅 진단 기록을 지울까요?')) return;
-            window.slkChatLogClear?.();
-            say('기록을 지웠어요.');
-        });
-    }
 
     const header = container.querySelector('.inline-drawer-toggle');
     const content = container.querySelector('.inline-drawer-content');
@@ -1800,11 +1767,11 @@ function slkLoadingEl() {
     const css = {
         position: 'fixed', inset: 'auto', top: '50%', left: '50%', right: 'auto', bottom: 'auto',
         transform: 'translate(-50%, -50%)', margin: '0', 'z-index': '2147483646',
-        display: 'flex', 'align-items': 'center', gap: '10px', width: 'auto', height: 'auto',
-        'max-width': 'calc(100vw - 48px)', padding: '10px 16px', border: '0', 'border-radius': '999px',
+        display: 'flex', 'align-items': 'center', gap: '8px', width: 'auto', height: 'auto',
+        'max-width': 'calc(100vw - 48px)', padding: '8px 14px', border: '0', 'border-radius': '999px',
         background: '#FFFFFF', color: '#616061', 'box-shadow': '0 4px 16px rgba(0,0,0,.16), 0 1px 3px rgba(0,0,0,.08)',
-        'font-family': 'var(--slk-font, -apple-system, system-ui, sans-serif)', 'font-size': '14px', 'font-weight': '600',
-        'line-height': '20px', 'white-space': 'nowrap', 'pointer-events': 'none', overflow: 'visible',
+        'font-family': 'var(--slk-font, -apple-system, system-ui, sans-serif)', 'font-size': '12px', 'font-weight': '400',
+        'line-height': '16px', 'white-space': 'nowrap', 'pointer-events': 'none', overflow: 'visible',
         opacity: '1', visibility: 'visible', 'box-sizing': 'border-box',
     };
     for (const [k, v] of Object.entries(css)) el.style.setProperty(k, v, 'important');
@@ -1812,14 +1779,14 @@ function slkLoadingEl() {
     spin.className = 'slk-cr-spin';
     spin.setAttribute('aria-hidden', 'true');
     for (const [k, v] of Object.entries({
-        flex: '0 0 auto', width: '16px', height: '16px', 'box-sizing': 'border-box',
+        flex: '0 0 auto', width: '14px', height: '14px', 'box-sizing': 'border-box',
         border: '2px solid rgba(29,28,29,.14)', 'border-top-color': '#4A154B', 'border-radius': '50%',
         animation: 'slk-cr-spin .8s linear infinite',
     })) spin.style.setProperty(k, v, 'important');
     const text = document.createElement('div');
     text.className = 'slk-cr-t';
     text.textContent = '채팅 불러오는 중… 잠시만 기다려 주세요';
-    for (const [k, v] of Object.entries({ color: '#616061', 'font-size': '14px', 'font-weight': '600', overflow: 'hidden', 'text-overflow': 'ellipsis' }))
+    for (const [k, v] of Object.entries({ color: '#616061', 'font-size': '12px', 'font-weight': '400', 'line-height': '16px', overflow: 'hidden', 'text-overflow': 'ellipsis' }))
         text.style.setProperty(k, v, 'important');
     el.append(spin, text);
     if (!document.getElementById('slk-cr-kf')) {

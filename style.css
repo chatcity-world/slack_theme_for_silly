@@ -26331,14 +26331,9 @@ html > body #slk-chat-reloading {
     border-radius: 50%;
     animation: slk-cr-spin .8s linear infinite;
 }
-#slk-chat-reloading .slk-cr-t { font-size: 14px; font-weight: 600; color: var(--slk-muted, #616061); overflow: hidden; text-overflow: ellipsis; }
+#slk-chat-reloading .slk-cr-t { font-size: 12px; font-weight: 400; color: var(--slk-muted, #616061); overflow: hidden; text-overflow: ellipsis; }
 @keyframes slk-cr-spin { to { transform: rotate(360deg); } }
 
-/* v1.8.219 — 채팅 진단 기록 버튼 */
-#slk-extension-settings #slk-diag-settings .slk-diag-desc { margin: 2px 0 10px; font-size: 13px; line-height: 1.5; color: var(--slk-muted, #616061); }
-#slk-extension-settings #slk-diag-settings .slk-diag-actions { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
-#slk-extension-settings #slk-diag-settings .slk-diag-actions > button { width: 100%; min-height: 44px; }
-#slk-extension-settings #slk-diag-status { margin-top: 8px; font-size: 13px; color: var(--slk-muted, #616061); }
 /* v1.8.221 — 성능: 맨 끝이 :is(a, b, …) 인 선택자를 a / b … 로 풀어 씀(우선순위는 :not(#slk-z) 등으로 똑같이 맞춤).
    :is() 로 끝나면 브라우저가 화면의 모든 요소에 대해 검사해야 해서, 메시지를 그릴 때 규칙 검사 시간이 절반 가까이 낭비됐음. */
-:root { --slk-css-version: '1.8.227'; }
+:root { --slk-css-version: '1.8.228'; }
