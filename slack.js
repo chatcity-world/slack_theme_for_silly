@@ -538,9 +538,42 @@ function buildSlackUiExtensionSettings() {
                     </div>
                     <div id="slk-theme-font-status" role="status" aria-live="polite" hidden></div>
                 </section>
+                <section id="slk-diag-settings" class="slk-preference-section" aria-label="채팅 진단 기록">
+                    <div class="slk-preference-heading">채팅 진단 기록</div>
+                    <div class="slk-diag-desc">채팅이 날아가거나 '채팅 보호' 알림이 뜨면 복사해서 보내 주세요. 이 기기에만 저장돼요.</div>
+                    <div class="slk-header-image-options slk-diag-actions">
+                        <button type="button" id="slk-diag-copy" class="slk-preference-button">기록 복사</button>
+                        <button type="button" id="slk-diag-clear" class="slk-preference-button">기록 지우기</button>
+                    </div>
+                    <div id="slk-diag-status" role="status" aria-live="polite" hidden></div>
+                </section>
             </div>
         </div>`;
     list.appendChild(container);
+
+    // v1.8.219: 채팅 진단 기록 복사 / 지우기
+    {
+        const status = container.querySelector('#slk-diag-status');
+        const say = (msg) => { status.textContent = msg; status.hidden = false; clearTimeout(say.t); say.t = setTimeout(() => { status.hidden = true; }, 4000); };
+        const copyText = async (text) => {
+            try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+            document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+            let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+            ta.remove(); return ok;
+        };
+        container.querySelector('#slk-diag-copy').addEventListener('click', async () => {
+            const log = window.slkChatLog?.() || [];
+            const text = `Slack UI ${getComputedStyle(document.documentElement).getPropertyValue('--slk-css-version').replace(/['"\s]/g, '')} 채팅 진단 기록 (${log.length}개)\n` + log.map(e => JSON.stringify(e)).join('\n');
+            say(await copyText(text) ? `복사했어요 (${log.length}개). 대화창에 붙여 넣어 주세요.` : '복사하지 못했어요. 다시 눌러 주세요.');
+        });
+        container.querySelector('#slk-diag-clear').addEventListener('click', () => {
+            if (!confirm('채팅 진단 기록을 지울까요?')) return;
+            window.slkChatLogClear?.();
+            say('기록을 지웠어요.');
+        });
+    }
 
     const header = container.querySelector('.inline-drawer-toggle');
     const content = container.querySelector('.inline-drawer-content');
@@ -6081,6 +6114,7 @@ function slkConnectPromptManager() {
     };
     window.slkChatLog = () => log.slice(-MAX);
     window.__slkDiagAdd = add;
+    window.slkChatLogClear = () => { log = []; persist(); };
     add('boot', { ver: SLK_UI_SETTINGS.enabled ? 'on' : 'off', ua: navigator.userAgent.slice(0, 80) });
 
     // v1.8.218: 실리태번이 화면에 안 띄우고 콘솔에만 남기는 오류(예: 채팅 불러오기 실패)도 기록

@@ -25407,4 +25407,10 @@ html > body #slk-chat-reloading {
 #slk-chat-reloading .slk-cr-t { font-size: 16px; font-weight: 700; color: var(--slk-text, #1D1C1D); }
 #slk-chat-reloading .slk-cr-s { font-size: 14px; color: var(--slk-muted, #616061); }
 @keyframes slk-cr-spin { to { transform: rotate(360deg); } }
-:root { --slk-css-version: '1.8.218'; }
+
+/* v1.8.219 — 채팅 진단 기록 버튼 */
+#slk-extension-settings #slk-diag-settings .slk-diag-desc { margin: 2px 0 10px; font-size: 13px; line-height: 1.5; color: var(--slk-muted, #616061); }
+#slk-extension-settings #slk-diag-settings .slk-diag-actions { display: grid !important; grid-template-columns: 1fr 1fr; gap: 10px; }
+#slk-extension-settings #slk-diag-settings .slk-diag-actions > button { width: 100%; min-height: 44px; }
+#slk-extension-settings #slk-diag-status { margin-top: 8px; font-size: 13px; color: var(--slk-muted, #616061); }
+:root { --slk-css-version: '1.8.219'; }
