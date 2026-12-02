@@ -25373,4 +25373,35 @@ html body.slk-ui .slk-fallback-popup :is(button,.menu_button):not(:where([hidden
     html:not(#slk-a#slk-b#slk-c) > body.slk-ui #movingDivs > div:not(.zoomed_avatar) > [name$="Holder"] > .inline-drawer:first-child > .inline-drawer-header,
     html:not(#slk-a#slk-b#slk-c) > body.slk-ui #movingDivs > div:not(.zoomed_avatar) > [name$="Holder"] > :first-child .inline-drawer:first-child > .inline-drawer-header { padding-right: 44px !important; }
 }
-:root { --slk-css-version: '1.8.215'; }
+
+/* v1.8.216 — 채팅 보호로 원래 채팅을 다시 불러오는 동안 안내 */
+#slk-chat-reloading {
+    position: fixed;
+    left: 50%;
+    top: 46%;
+    transform: translate(-50%, -50%);
+    z-index: 3000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    width: min(320px, calc(100vw - 48px));
+    padding: 22px 20px 20px;
+    border-radius: 14px;
+    background: var(--slk-surface, #fff);
+    box-shadow: 0 10px 32px rgba(0,0,0,.14), 0 1px 4px rgba(0,0,0,.06);
+    font-family: var(--slk-font, inherit);
+    text-align: center;
+    pointer-events: none;
+}
+#slk-chat-reloading .slk-cr-spin {
+    width: 28px; height: 28px; margin-bottom: 8px;
+    border: 3px solid rgba(29,28,29,.12);
+    border-top-color: var(--slk-aubergine, #4A154B);
+    border-radius: 50%;
+    animation: slk-cr-spin .8s linear infinite;
+}
+#slk-chat-reloading .slk-cr-t { font-size: 16px; font-weight: 700; color: var(--slk-text, #1D1C1D); }
+#slk-chat-reloading .slk-cr-s { font-size: 14px; color: var(--slk-muted, #616061); }
+@keyframes slk-cr-spin { to { transform: rotate(360deg); } }
+:root { --slk-css-version: '1.8.216'; }

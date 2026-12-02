@@ -1716,6 +1716,22 @@ function chatInfo() {
     return { name, avatar, count };
 }
 
+// v1.8.216: 채팅 보호가 원래 채팅을 다시 불러오는 동안 '불러오는 중' 안내
+function slkGuardReloadUi(on) {
+    let el = document.getElementById('slk-chat-reloading');
+    if (on && !el) {
+        el = document.createElement('div');
+        el.id = 'slk-chat-reloading';
+        el.setAttribute('role', 'status');
+        el.innerHTML = '<div class="slk-cr-spin" aria-hidden="true"></div><div class="slk-cr-t">채팅을 다시 불러오는 중이에요</div><div class="slk-cr-s">잠시만 기다려 주세요</div>';
+        document.body.appendChild(el);
+    }
+    document.body.classList.toggle('slk-chat-reloading', !!on);
+    if (!on && el) el.remove();
+    try { syncChatHead(); } catch (_) {}
+}
+window.addEventListener('slk-guard-reload', e => slkGuardReloadUi(!!e.detail?.on));
+
 function syncChatHead() {
     const chat = document.getElementById('chat');
     if (!chat) return;
@@ -1739,7 +1755,10 @@ function syncChatHead() {
     const img = head.querySelector('.slk-ch-av');
     const wrap = head.querySelector('.slk-ch-avatar-wrap');
     const countEl = head.querySelector('.slk-ch-n');
-    const countText = Number(count).toLocaleString();
+    // v1.8.216: 채팅 보호로 다시 불러오는 동안엔 0 대신 원래 메시지 수를 그대로 보여 줌
+    const g = window.__slkGuardReload;
+    const keep = g && Date.now() < g.until && (!g.file || g.file === (ctx?.getCurrentChatId?.() ?? ctx?.chatId)) && Number(count) < g.count;
+    const countText = Number(keep ? g.count : count).toLocaleString();
     let changed = false;
     if (nameEl.textContent !== name) { nameEl.textContent = name; changed = true; }
     if (avatar && img.getAttribute('src') !== avatar) { img.setAttribute('src', avatar); changed = true; }
@@ -6118,12 +6137,21 @@ function slkConnectPromptManager() {
             return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { 'Content-Type': 'application/json' } });
         }
         guardChatSave.lastReload = { key: reloadKey, at: Date.now() };
+        window.__slkGuardReload = { file: json.file_name, count: existing, until: Date.now() + 30000 };
+        const endReload = () => {
+            if (window.__slkGuardReload?.file !== json.file_name) return;
+            window.__slkGuardReload = null;
+            window.dispatchEvent(new CustomEvent('slk-guard-reload', { detail: { on: false } }));
+        };
+        window.dispatchEvent(new CustomEvent('slk-guard-reload', { detail: { on: true } }));
+        setTimeout(endReload, 30000);
         setTimeout(async () => {
             try {
                 const ctx = window.SillyTavern?.getContext?.();
                 const current = ctx?.getCurrentChatId?.() ?? ctx?.chatId;
                 if (current === json.file_name && typeof ctx?.reloadCurrentChat === 'function') await ctx.reloadCurrentChat();
             } catch (error) { console.error('[Slack UI] chat reload after blocked save', error); }
+            finally { endReload(); }
         }, 300);
         return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { 'Content-Type': 'application/json' } });
     }
