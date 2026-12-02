@@ -1684,14 +1684,50 @@ const slkChatTransition = (() => {
         let tries = 0;
         const timer = setInterval(() => { if (hook() || ++tries > 40) clearInterval(timer); }, 500);
     }
-    return { busy, start, warn };
+    return { busy, start, warn, reason: () => reason };
 })();
 
-function slkCloseChat() {
-    // Both header buttons use the same native close-chat action.
-    if (slkChatTransition.busy()) { slkChatTransition.warn(); return; }
-    slkChatTransition.start('close', 8000);
-    document.getElementById('option_close_chat')?.click();
+// v1.8.226: ‹ 를 눌렀는데 '채팅을 닫는 중이에요'만 뜨고 한참 안 닫히던 문제.
+// 실리태번은 저장이 끝날 때까지 최대 5초만 기다리고, 그 안에 저장이 안 끝나면 조용히 닫기를 포기함.
+// (기록상 이 서버는 저장 한 번에 10~20초 걸림) → 저장이 끝날 때까지 우리가 기다렸다가 닫고,
+// 그 사이 다시 눌러도 막는 알림 대신 '저장 중' 안내만 보여 줌.
+let slkClosingChat = false;
+const slkChatOpenNow = () => {
+    const ctx = stContext();
+    try { return !!(ctx?.getCurrentChatId?.() ?? ctx?.chatId); } catch { return false; }
+};
+const slkWaitSaves = async (maxMs) => {
+    const until = Date.now() + maxMs;
+    while ((window.__slkPendingSaves || 0) > 0 && Date.now() < until) await new Promise(r => setTimeout(r, 150));
+};
+async function slkCloseChat() {
+    if (slkClosingChat) return; // 이미 닫는 중 — 안내가 떠 있음
+    // 채팅을 '여는' 중이면 예전처럼 알려 주고 멈춤
+    if (slkChatTransition.busy() && slkChatTransition.reason() === 'open') { slkChatTransition.warn(); return; }
+    slkClosingChat = true;
+    try {
+        for (let attempt = 0; attempt < 3 && slkChatOpenNow(); attempt++) {
+            if ((window.__slkPendingSaves || 0) > 0) {
+                slkGuardReloadUi(true, 'close');
+                await slkWaitSaves(60000);
+            }
+            slkChatTransition.start('close', 8000);
+            document.getElementById('option_close_chat')?.click();
+            // 실리태번이 닫았는지 확인 (못 닫았으면 저장이 끝난 뒤 한 번 더)
+            const until = Date.now() + 7000;
+            while (slkChatOpenNow() && Date.now() < until) {
+                await new Promise(r => setTimeout(r, 150));
+                if ((window.__slkPendingSaves || 0) > 0) slkGuardReloadUi(true, 'close');
+            }
+            if (!slkChatOpenNow()) break;
+            // 생성 중이면 실리태번이 '생성을 먼저 멈춰 달라'고 알려 줌 — 반복하지 않음
+            if (stContext()?.isGenerating?.() || document.body.dataset.generating === 'true') break;
+            window.__slkDiagAdd?.('close-retry', { attempt, pending: window.__slkPendingSaves || 0 });
+        }
+    } finally {
+        slkGuardReloadUi(false, 'close');
+        slkClosingChat = false;
+    }
 }
 
 function buildChatHead() {
@@ -1819,6 +1855,13 @@ function slkGuardReloadUi(on, reason = 'guard') {
             } catch (_) {}
         }));
     }
+    if (show) {
+        const t = document.getElementById('slk-chat-reloading')?.querySelector('.slk-cr-t');
+        const msg = slkLoadingReasons.has('close') && slkLoadingReasons.size === 1
+            ? '저장 중… 끝나면 채팅을 닫을게요'
+            : '채팅 불러오는 중… 잠시만 기다려 주세요';
+        if (t && t.textContent !== msg) t.textContent = msg;
+    }
     document.body.classList.toggle('slk-chat-reloading', show);
     if (!show && el) {
         try { if (el.matches?.(':popover-open')) el.hidePopover(); } catch (_) {}
@@ -1846,8 +1889,18 @@ const slkChatLoadWatch = (() => {
         let lastMut = performance.now();
         const chat = document.getElementById('chat');
         const mo = chat ? new window.MutationObserver(() => { lastMut = performance.now(); }) : null;
-        mo?.observe(chat, { childList: true, subtree: true });
-        let lastFrame = performance.now(), smooth = 0;
+        mo?.observe(chat, { childList: true }); // 메시지 추가/삭제만 (확장이 메시지 안을 고치는 건 제외)
+        // v1.8.227: 너무 일찍 꺼지던 문제 — 실리태번이 '채팅 다 불러옴'(CHAT_LOADED)을 알린 뒤,
+        // 1초 동안 메시지 쪽 변화가 없고, 1초 동안 화면이 끊김 없이 움직이고, 보이는 사진이 다 뜬 뒤에 끔.
+        let lastFrame = performance.now(), lastJank = performance.now();
+        const imagesReady = () => {
+            const mes = [...document.querySelectorAll('#chat .mes')].slice(-12);
+            for (const m of mes) for (const img of m.querySelectorAll('img')) {
+                if (img.loading === 'lazy' && !img.complete && img.getBoundingClientRect().bottom < 0) continue;
+                if (!img.complete) return false;
+            }
+            return true;
+        };
         const finish = () => {
             mo?.disconnect();
             clearTimeout(showTimer);
@@ -1856,17 +1909,21 @@ const slkChatLoadWatch = (() => {
         const frame = (now) => {
             if (my !== token) { mo?.disconnect(); clearTimeout(showTimer); return; }
             const dt = now - lastFrame; lastFrame = now;
-            smooth = dt < 45 ? smooth + 1 : 0;
+            if (dt > 50) lastJank = now;
             const ctx = stContext();
             const len = Array.isArray(ctx?.chat) ? ctx.chat.length : 0;
-            // v1.8.223: 불러오기 시작 직후엔 아직 이전 화면(최근 채팅 목록)이 #chat 안에 남아 있어서
-            // '다 그려짐'으로 잘못 판단해 바로 꺼졌음 → 실리태번이 채팅을 다 불러왔다고 알린 뒤에만 판단
             const ev = window.__slkLastChatEvent;
-            const loadedEvent = ev && ev.at >= startedAt;
+            const changed = ev && ev.at >= startedAt;
+            const loaded = (window.__slkLastChatLoadedAt || 0) >= startedAt;
+            // 그룹 채팅 등 CHAT_LOADED 가 안 오는 경우: CHAT_CHANGED 후 6초면 다 된 것으로 봄
+            const loadedEvent = loaded || (changed && Date.now() - ev.at > 6000);
             const rendered = !document.querySelector('#chat .welcomePanel') && !!document.querySelector('#chat .mes[mesid]');
-            const quiet = now - lastMut > 500;
-            const done = loadedEvent && (rendered || len === 0) && quiet && smooth >= 12;
-            if (done || now - began > 15000) { finish(); return; }
+            const quiet = now - lastMut > 1000;
+            const smooth = now - lastJank > 1000;
+            // 다 불러온 뒤에도 최소 1.5초는 유지 (그 사이 확장들이 메시지를 마저 처리함)
+            const settled = loaded ? Date.now() - window.__slkLastChatLoadedAt > 1500 : true;
+            const done = loadedEvent && settled && (rendered || len === 0) && quiet && smooth && imagesReady();
+            if (done || now - began > 25000) { finish(); return; }
             requestAnimationFrame(frame);
         };
         requestAnimationFrame(frame);
@@ -6371,11 +6428,17 @@ function slkConnectPromptManager() {
                     return res;
                 }, err => { add('res-error', { path, ms: Math.round(performance.now() - t0), error: String(err).slice(0, 160) }); throw err; });
             }
-            if (path === '/api/chats/save') {
-                return guardChatSave(original, this, arguments, init).then(res => {
-                    add('res', { path, status: res.status });
+            if (path === '/api/chats/save' || path === '/api/chats/group/save') {
+                // v1.8.226: 진행 중인 저장 수 (‹ 닫기가 저장 완료를 기다릴 때 사용)
+                window.__slkPendingSaves = (window.__slkPendingSaves || 0) + 1;
+                const t0 = performance.now();
+                const done = () => { window.__slkPendingSaves = Math.max(0, (window.__slkPendingSaves || 1) - 1); };
+                const run = path === '/api/chats/save' ? guardChatSave(original, this, arguments, init) : original.apply(this, arguments);
+                return run.then(res => {
+                    done();
+                    add('res', { path, status: res.status, ms: Math.round(performance.now() - t0) });
                     return res;
-                }, err => { add('res-error', { path, error: String(err).slice(0, 120) }); throw err; });
+                }, err => { done(); add('res-error', { path, ms: Math.round(performance.now() - t0), error: String(err).slice(0, 120) }); throw err; });
             }
             const t0 = performance.now();
             return original.apply(this, arguments).then(res => {
@@ -6411,6 +6474,7 @@ function slkConnectPromptManager() {
         for (const key of ['CHAT_CHANGED', 'CHAT_LOADED', 'CHAT_CREATED', 'GROUP_CHAT_CREATED', 'CHAT_DELETED', 'GROUP_CHAT_DELETED', 'CHARACTER_EDITED', 'CHARACTER_PAGE_LOADED', 'GENERATION_STARTED', 'GENERATION_ENDED']) {
             if (types[key]) ctx.eventSource.on(types[key], (arg) => {
                 add('ev:' + key, { arg: typeof arg === 'string' || typeof arg === 'number' ? String(arg).slice(0, 120) : undefined });
+                if (key === 'CHAT_LOADED') window.__slkLastChatLoadedAt = Date.now();
                 if (key === 'CHAT_CHANGED' || key === 'CHAT_LOADED') {
                     try { const c = window.SillyTavern?.getContext?.(); window.__slkLastChatEvent = { at: Date.now(), id: c?.getCurrentChatId?.() ?? c?.chatId, len: Array.isArray(c?.chat) ? c.chat.length : 0 }; } catch (_) {}
                 }
