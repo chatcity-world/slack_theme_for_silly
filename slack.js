@@ -4261,7 +4261,11 @@ function slkObserveChatContent(callback) {
     }
     function fit(win) {
         const v = window.visualViewport;
-        const top = v?.offsetTop ?? 0, h = v?.height || innerHeight;
+        // v1.8.230: 키보드가 올라와도 확장 팝업을 키보드 위 공간에 맞춰 줄이지 않음 (실리태번 기본 팝업처럼 원래 크기 유지).
+        // 예전엔 키보드 높이만큼 팝업 최대 높이를 줄여서 입력칸이 한 줄도 안 보일 만큼 납작해졌음.
+        const ae = document.activeElement;
+        const keyboard = !!v && innerHeight - v.height > 100 && !!ae?.matches?.('input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]),textarea,select,[contenteditable=""],[contenteditable="true"]');
+        const top = keyboard ? 0 : (v?.offsetTop ?? 0), h = keyboard ? innerHeight : (v?.height || innerHeight);
         const upper = top + 12, bottom = top + h - 12;
         let r = win.getBoundingClientRect();
         if (h <= 24 || r.height <= 0 || (v && v.scale > 1.05)) return;
@@ -4272,8 +4276,8 @@ function slkObserveChatContent(callback) {
         // A centered tall popup may start above the viewport; allow the full
         // available height in that case. Do not touch left/right/width/transform.
         const available = Math.floor(bottom - Math.max(upper, Math.min(r.top, bottom - Math.min(160,h-24))));
-        const old = parseFloat(existing?.get('max-height')?.applied);
-        const limit = Math.max(1,Math.min(h-24,available,Number.isFinite(old) ? old : Infinity));
+        // (예전 값보다 작게만 바뀌던 것도 없앰 — 한 번 줄면 키보드를 내려도 다시 안 커졌음)
+        const limit = Math.max(1,Math.min(h-24,available));
         setFit(win,'box-sizing','border-box');
         setFit(win,'min-height','0px');
         setFit(win,'max-height',`${limit}px`);
