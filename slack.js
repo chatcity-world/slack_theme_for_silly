@@ -4165,6 +4165,8 @@ function slkObserveChatContent(callback) {
                 const extra = mes.querySelector('.mes_buttons > .extraMesButtons');
                 if (extra && !isOpen(extra)) rememberClosedHeaderRows(mes);
             }
+            // v1.8.234: 펼침 모양을 다음 화면 그리기 전에 바로 적용(35ms 늦게 적용되면 본문이 잠깐 내려갔다 올라오며 덜컹였음)
+            requestAnimationFrame(() => { if (chat.contains(mes)) { pending.delete(mes); sync(mes); } });
             setTimeout(() => { queue(mes); schedule(); }, 0);
             setTimeout(() => { queue(mes); schedule(); }, 90);
         }, true);
