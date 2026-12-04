@@ -3990,6 +3990,7 @@ function slkObserveChatContent(callback) {
                     (b.webkitMaskImage && b.webkitMaskImage !== 'none'));
     }
 
+    const nativeSig = value => String(value || '').split(/\s+/).filter(c => c && !/^slk-/.test(c) && !/spin|rotat|loading|active|busy/i.test(c)).sort().join(' ');
     function move(el, dest, state, first = false) {
         if (!state.origins.has(el)) {
             const anchor = document.createComment('slk-action-original');
@@ -4047,8 +4048,22 @@ function slkObserveChatContent(callback) {
             el !== extra && !el.classList.contains('extraMesButtonsHint') &&
             !el.matches('.mes_edit'));
         for (const el of direct.filter(isNative)) move(el, extra, state);
+        // v1.8.232: 확장 버튼이 옮겨지자마자 확장이 다시 원래 자리에 넣는 경우(예: 돌아가는 새로고침 아이콘),
+        // 서로 계속 옮기느라 버튼이 깜빡였음 → 짧은 시간에 여러 번 되돌아오면 그 버튼은 옮기지 않고 그 자리에 둠.
+        const now = performance.now();
+        const sigOf = el => el.tagName + '|' + nativeSig(el.className) + '|' + (el.getAttribute('title') || '');
+        state.moves ||= new Map();
+        state.pinned ||= new Map();
         for (const el of [...foreign, ...direct.filter(el => !isNative(el))]) {
-            if (el.parentElement !== extra) move(el, extra, state);
+            const sig = sigOf(el);
+            if ((state.pinned.get(sig) || 0) > now) continue; // 이 버튼은 확장이 관리 — 건드리지 않음
+            if (el.parentElement !== extra) {
+                const hist = (state.moves.get(sig) || []).filter(t => now - t < 3000);
+                hist.push(now);
+                state.moves.set(sig, hist);
+                if (hist.length > 3) { state.pinned.set(sig, now + 60000); continue; }
+                move(el, extra, state);
+            }
             if (!el.classList.contains('slk-adopted-btn') || !el.classList.contains('slk-foreign-action')) el.classList.add('slk-adopted-btn', 'slk-foreign-action');
         }
         // 확장이 처음부터 extraMesButtons 안에 삽입한 경우도 마지막에 배치.
