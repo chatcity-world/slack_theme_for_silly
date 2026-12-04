@@ -26336,4 +26336,41 @@ html > body #slk-chat-reloading {
 
 /* v1.8.221 — 성능: 맨 끝이 :is(a, b, …) 인 선택자를 a / b … 로 풀어 씀(우선순위는 :not(#slk-z) 등으로 똑같이 맞춤).
    :is() 로 끝나면 브라우저가 화면의 모든 요소에 대해 검사해야 해서, 메시지를 그릴 때 규칙 검사 시간이 절반 가까이 낭비됐음. */
-:root { --slk-css-version: '1.8.232'; }
+
+/* v1.8.233 — ⋯ 펼침: 버튼 줄 전체를 하나의 줄바꿈 흐름으로. 확장 버튼은 옮기지 않고 기본 버튼 뒤에 표시 */
+@media screen {
+    html body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d) #chat .mes.slk-mes-expanded .mes_buttons {
+        display: flex !important;
+        flex-flow: row wrap !important;
+        justify-content: flex-start !important;
+        align-items: center !important;
+        align-content: flex-start !important;
+        gap: 2px 0 !important;
+    }
+    html body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d) #chat .mes.slk-mes-expanded .mes_buttons > .extraMesButtons { display: contents !important; }
+    html body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d) #chat .mes.slk-mes-expanded .mes_buttons > .slk-foreign-action:not([hidden]):not(.displayNone):not(.slk-action-noicon):not([style*="display: none"]):not([style*="display:none"]) {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        position: static !important;
+        float: none !important;
+        inset: auto !important;
+        transform: none !important;
+        flex: 0 0 30px !important;
+        order: 1 !important;
+        box-sizing: border-box !important;
+        width: 30px !important;
+        min-width: 30px !important;
+        max-width: 30px !important;
+        height: 30px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        color: #616061 !important;
+        font-size: 17px !important;
+        line-height: 1 !important;
+        border: 0 !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+    }
+}
+:root { --slk-css-version: '1.8.233'; }

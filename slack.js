@@ -4048,21 +4048,23 @@ function slkObserveChatContent(callback) {
             el !== extra && !el.classList.contains('extraMesButtonsHint') &&
             !el.matches('.mes_edit'));
         for (const el of direct.filter(isNative)) move(el, extra, state);
-        // v1.8.232: 확장 버튼이 옮겨지자마자 확장이 다시 원래 자리에 넣는 경우(예: 돌아가는 새로고침 아이콘),
-        // 서로 계속 옮기느라 버튼이 깜빡였음 → 짧은 시간에 여러 번 되돌아오면 그 버튼은 옮기지 않고 그 자리에 둠.
+        // v1.8.233: ⋯ 버튼 줄(.mes_buttons) 바로 아래에 있는 확장 버튼은 옮기지 않음 — CSS 로 기본 버튼 뒤에 보이게만 함.
+        // (옮기면 일부 확장이 즉시 원래 자리에 다시 넣어서 서로 옮기며 덜컹·깜빡였음)
+        // 이름 줄·프로필 쪽에 붙은 확장 버튼만 메뉴로 옮기고, 그것도 자꾸 되돌아오면 그 자리에 둠.
         const now = performance.now();
         const sigOf = el => el.tagName + '|' + nativeSig(el.className) + '|' + (el.getAttribute('title') || '');
         state.moves ||= new Map();
         state.pinned ||= new Map();
         for (const el of [...foreign, ...direct.filter(el => !isNative(el))]) {
-            const sig = sigOf(el);
-            if ((state.pinned.get(sig) || 0) > now) continue; // 이 버튼은 확장이 관리 — 건드리지 않음
-            if (el.parentElement !== extra) {
-                const hist = (state.moves.get(sig) || []).filter(t => now - t < 3000);
-                hist.push(now);
-                state.moves.set(sig, hist);
-                if (hist.length > 3) { state.pinned.set(sig, now + 60000); continue; }
-                move(el, extra, state);
+            if (el.parentElement !== extra && el.parentElement !== box) {
+                const sig = sigOf(el);
+                if ((state.pinned.get(sig) || 0) <= now) {
+                    const hist = (state.moves.get(sig) || []).filter(t => now - t < 3000);
+                    hist.push(now);
+                    state.moves.set(sig, hist);
+                    if (hist.length > 3) state.pinned.set(sig, now + 60000);
+                    else move(el, extra, state);
+                }
             }
             if (!el.classList.contains('slk-adopted-btn') || !el.classList.contains('slk-foreign-action')) el.classList.add('slk-adopted-btn', 'slk-foreign-action');
         }
