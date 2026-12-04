@@ -1836,6 +1836,9 @@ const slkChatLoadWatch = (() => {
         // 안내가 그려지지도 못한 채 끝나 버렸음. 요청을 보낸 직후엔 서버 응답을 기다리는 동안 화면이 그려짐)
         slkGuardReloadUi(true, 'load'); shown = true;
         const showTimer = 0;
+        // v1.8.231: 채팅 화면 상태(헤더·배경 등)를 메시지가 들어오기 '전에' 미리 바꿔 둠.
+        // 메시지가 다 들어온 뒤에 바꾸면 화면 전체 모양 계산을 한 번 더 해야 해서 느려짐.
+        try { syncSlackSurfaces(); } catch (_) {}
         let lastMut = performance.now();
         const chat = document.getElementById('chat');
         const mo = chat ? new window.MutationObserver(() => { lastMut = performance.now(); }) : null;
@@ -4449,6 +4452,17 @@ function slkObserveChatContent(callback) {
     const start = () => {
         const chat = document.getElementById('chat');
         if (!chat) { setTimeout(start, 500); return; }
+        // v1.8.231: 새로 들어온 메시지는 화면에 그려지기 '전에' 바로 정리.
+        // (예전엔 메시지를 몇 개씩 나눠 나중에 정리해서, 메시지마다 모양 계산을 한 번 더 했음 → 채팅 진입이 느려짐)
+        new window.MutationObserver(records => {
+            const enabled = isEnabled();
+            if (!enabled) return;
+            for (const record of records) for (const node of record.addedNodes) {
+                if (node.nodeType !== 1) continue;
+                if (node.classList.contains('mes')) syncMessage(node, true);
+                else if (node.querySelector) node.querySelectorAll('.mes').forEach(m => syncMessage(m, true));
+            }
+        }).observe(chat, { childList: true });
         slkObserveMessageChrome(chat, records => {
             const changed = new Set();
             for (const record of records) {
