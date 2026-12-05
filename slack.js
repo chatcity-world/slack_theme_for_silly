@@ -26,6 +26,13 @@ const MutationObserver = (() => {
                     deferred.set(observer, job);
                     return;
                 }
+                // v1.8.240: 속도 측정 중이면 Slack UI 감시자마다 걸린 시간 기록
+                const perf = window.__slkPerf;
+                if (perf?.on?.()) {
+                    const t = performance.now();
+                    try { callback(records, observer); } finally { perf.mo(callback, performance.now() - t, records.length); }
+                    return;
+                }
                 callback(records, observer);
             });
         }
@@ -6564,7 +6571,7 @@ function slkConnectPromptManager() {
     }
     function begin(path) {
         if (cur) finish('다음 채팅 열기로 중단');
-        cur = { t0: now(), at: new Date().toLocaleString('ko-KR', { hour12: false }), path, marks: {}, ev: {}, render: {}, jank: { n: 0, max: 0, sum: 0 }, scripts: {}, lst: {}, cbs: {}, geo: { n: 0, ms: 0, by: {} }, longs: [], loafStyle: 0, loafN: 0, mesAdded: 0, lastMut: now(), lastBusy: now() };
+        cur = { t0: now(), at: new Date().toLocaleString('ko-KR', { hour12: false }), path, marks: {}, ev: {}, render: {}, jank: { n: 0, max: 0, sum: 0 }, scripts: {}, lst: {}, cbs: {}, mos: {}, geo: { n: 0, ms: 0, by: {} }, longs: [], loafStyle: 0, loafN: 0, mesAdded: 0, lastMut: now(), lastBusy: now() };
         watchChat();
         cancelAnimationFrame(rafId); rafId = rawRaf(frame);
         clearInterval(quietTimer);
@@ -6755,6 +6762,10 @@ function slkConnectPromptManager() {
             L.push('100ms 넘게 붙잡은 타이머·프레임 콜백:');
             for (const [k, v] of cb) L.push(`  ${ms(v.ms)}${v.n > 1 ? ` (${v.n}회, 최대 ${ms(v.max)})` : ''} @${v.at}  ${k}`);
         }
+        if (r.mos) {
+            L.push(`Slack UI 감시자(변경 감지) 처리: 합 ${ms(r.moTotal || 0)}`);
+            for (const [k, v] of Object.entries(r.mos).sort((a, b) => b[1].ms - a[1].ms).slice(0, 10)) if (v.ms >= 5) L.push(`  ${ms(v.ms)} (${v.n}회, 최대 ${ms(v.max)}, 변경 ${v.recs}건)  ${k}`);
+        }
         if (r.geo) {
             L.push(`크기·모양 읽기(강제 계산): ${r.geo.n}회, 합 ${ms(r.geo.ms)}`);
             for (const [k, v] of Object.entries(r.geo.by).sort((a, b) => b[1].ms - a[1].ms).slice(0, 10)) L.push(`  ${ms(v.ms)} (${v.n}회, 최대 ${ms(v.max)})  ${k}`);
@@ -6770,7 +6781,14 @@ function slkConnectPromptManager() {
         } else L.push(LOAF ? '스크립트별: 긴 프레임 없음' : '스크립트별: 이 기기는 지원 안 함');
         return L.join('\n');
     }
-    window.__slkPerf = { begin, mark, response, finish };
+    const moRec = (fn, d, n) => {
+        if (!cur) return;
+        const k = labelOf(fn);
+        const e = cur.mos[k] || (cur.mos[k] = { n: 0, ms: 0, max: 0, recs: 0 });
+        e.n++; e.ms += d; e.max = Math.max(e.max, d); e.recs += n;
+        cur.moTotal = (cur.moTotal || 0) + d;
+    };
+    window.__slkPerf = { begin, mark, response, finish, on: () => !!cur, mo: moRec };
     window.slkPerfCount = () => runs.length + (cur ? 1 : 0);
     window.slkPerfClear = () => { runs = []; save(); };
     window.slkPerfReport = () => {
