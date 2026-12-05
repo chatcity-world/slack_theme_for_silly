@@ -4582,33 +4582,9 @@ function slkObserveChatContent(callback) {
     const pending = new Set();
     let scheduled = false;
     const remeasure = new Set();
-    // v1.8.245~246: 확장 팝업의 입력칸에 글자를 넣는 동안만 건너뛰기를 끔.
-    // 아이폰에서 그때 팝업 위로 채팅 글자가 비쳐 보이고 키보드가 안 올라오던 문제.
-    // (1.8.245 는 팝업이 '떠 있다'고 판단되는 동안 계속 꺼서, 늘 떠 있는 확장 창이 있으면 느려졌음)
-    const typingField = () => {
-        const ae = document.activeElement;
-        return !!ae?.matches?.('input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]),textarea,[contenteditable=""],[contenteditable="true"]') &&
-            !!ae.closest?.('.slk-foreign-window,.slk-modal,.slk-foreign-overlay');
-    };
-    let isPaused = false;
-    const paused = () => isPaused;
-    const setPaused = (p) => {
-        if (p === isPaused) return;
-        isPaused = p;
-        const chat = document.getElementById('chat');
-        if (!chat) return;
-        if (p) {
-            for (const m of chat.querySelectorAll(':scope > .mes')) if (m.style.contentVisibility === 'auto') m.style.setProperty('content-visibility', 'visible', 'important');
-        } else {
-            chat.querySelectorAll(':scope > .mes').forEach(queue);
-        }
-    };
-    document.addEventListener('focusin', () => { if (typingField()) setPaused(true); }, true);
-    document.addEventListener('focusout', () => setTimeout(() => setPaused(typingField()), 0), true);
     const apply = () => {
         scheduled = false;
         if (!document.body?.classList.contains('slk-ui')) { pending.clear(); remeasure.clear(); return; }
-        if (paused()) { remeasure.clear(); return; } // 팝업이 닫히면 위 감시자가 다시 넣음
         // 건너뛰는 동안 내용이 바뀐 메시지(이미지 로드·확장이 붙인 것 등)는 잠깐 그려서 높이를 다시 잼
         const chatEl = document.getElementById('chat');
         const stale = chatEl ? [...remeasure].filter(m => m.isConnected && m.style.contentVisibility === 'auto' && offscreen(m, chatEl)) : [];
