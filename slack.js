@@ -188,9 +188,15 @@ function slkLooksLikeToast(el, rect, full) {
 const SLK_DEFAULT_HEADER_IMAGE = 'img/logo.png';
 const SLK_SLACK_HEADER_IMAGE = new URL('./slack-logo.webp', import.meta.url).href;
 const SLK_SPLASH_IMAGE = new URL('./slack-splash-logo.png', import.meta.url).href;
+// v1.8.250: 다크 모드에서는 글자·대사 배경 색을 따로 저장(라이트 값과 섞이지 않게). 기본값도 다크 기준.
+const SLK_DARK = document.documentElement.classList.contains('slk-dark');
+const slkModeKey = (key) => (SLK_DARK && /^slk-ui-(dialogue-color|ink-)/.test(key) ? key.replace(/^slk-ui-/, 'slk-ui-dark-') : key);
+const SLK_INK_DEFAULTS = SLK_DARK
+    ? { narration: '#D0CFD0', dialogue: '#D0CFD0', ascii: '#898989', code: '#D0CFD0', dialogueBg: '#212121' }
+    : { narration: '#1D1C1D', dialogue: '#1D1C1D', ascii: '#999999', code: '#1D1C1D', dialogueBg: '#EFEFEF' };
 const SLK_UI_SETTINGS = (() => {
     const read = (key, fallback) => {
-        try { return localStorage.getItem(key) ?? fallback; } catch { return fallback; }
+        try { return localStorage.getItem(slkModeKey(key)) ?? fallback; } catch { return fallback; }
     };
     const clamp = (value, fallback, min, max) => {
         const n = Number(value);
@@ -210,7 +216,7 @@ const SLK_UI_SETTINGS = (() => {
         dialogueColor: /^#[0-9a-f]{6}$/i.test(color) ? color.toUpperCase() : '',
         narrationInk: readInk('slk-ui-ink-narration'),
         dialogueInk: readInk('slk-ui-ink-dialogue'),
-        asciiInk: readInk('slk-ui-ink-ascii') || '#999999',
+        asciiInk: readInk('slk-ui-ink-ascii') || SLK_INK_DEFAULTS.ascii,
         codeInk: readInk('slk-ui-ink-code'),
         headerImageMode: headerImageMode === 'custom' ? 'custom' : 'slack',
     };
@@ -578,7 +584,6 @@ function buildSlackUiExtensionSettings() {
                     <div class="slk-header-image-options" role="radiogroup" aria-label="화면 모드">
                         <label><input type="radio" name="slk-color-mode" value="light"><span>라이트</span></label>
                         <label><input type="radio" name="slk-color-mode" value="dark"><span>다크</span></label>
-                        <label><input type="radio" name="slk-color-mode" value="system"><span>기기 설정</span></label>
                     </div>
                 </section>
                 <section class="slk-preference-section slk-logo-preference" aria-label="로고 이미지 설정">
@@ -784,14 +789,14 @@ function buildSlackUiExtensionSettings() {
         return /^#[0-9a-f]{6}$/i.test(raw) ? raw.toUpperCase() : null;
     };
     const syncColorFields = () => {
-        colorPicker.value = SLK_UI_SETTINGS.dialogueColor || '#efefef';
-        colorHex.value = (SLK_UI_SETTINGS.dialogueColor || '#EFEFEF').toUpperCase();
+        colorPicker.value = (SLK_UI_SETTINGS.dialogueColor || SLK_INK_DEFAULTS.dialogueBg).toLowerCase();
+        colorHex.value = (SLK_UI_SETTINGS.dialogueColor || SLK_INK_DEFAULTS.dialogueBg).toUpperCase();
         colorHex.classList.remove('slk-input-invalid');
         colorHex.removeAttribute('aria-invalid');
     };
     const setDialogueColor = value => {
         SLK_UI_SETTINGS.dialogueColor = value;
-        slkSavePreference('slk-ui-dialogue-color', value);
+        slkSavePreference(slkModeKey('slk-ui-dialogue-color'), value);
         syncColorFields();
         applySlackUiSettings();
     };
@@ -807,7 +812,7 @@ function buildSlackUiExtensionSettings() {
         if (!raw) { setDialogueColor(''); return; }
         const normalized = normalizeHex(raw);
         if (normalized) {
-            if (normalized === (SLK_UI_SETTINGS.dialogueColor || '#EFEFEF')) { syncColorFields(); return; }
+            if (normalized === (SLK_UI_SETTINGS.dialogueColor || SLK_INK_DEFAULTS.dialogueBg)) { syncColorFields(); return; }
             setDialogueColor(normalized); return;
         }
         // Leave invalid text intact so it can be corrected on the next focus.
@@ -821,7 +826,7 @@ function buildSlackUiExtensionSettings() {
     syncColorFields();
 
     // Independent narration / dialogue / asterisk emphasis / code block ink controls.
-    const inkDefaults = { narration: '#1D1C1D', dialogue: '#1D1C1D', ascii: '#999999', code: '#1D1C1D' };
+    const inkDefaults = SLK_INK_DEFAULTS;
     const inkRows = [...container.querySelectorAll('.slk-ink-setting')];
     const drawInkFields = (row) => {
         const pref = row.dataset.pref;
@@ -838,7 +843,7 @@ function buildSlackUiExtensionSettings() {
         const hex = row.querySelector('input[type="text"]');
         const setInk = value => {
             SLK_UI_SETTINGS[pref] = value;
-            slkSavePreference(row.dataset.storage, value);
+            slkSavePreference(slkModeKey(row.dataset.storage), value);
             drawInkFields(row);
             applySlackUiSettings();
         };
@@ -851,7 +856,7 @@ function buildSlackUiExtensionSettings() {
         });
         hex.addEventListener('blur', () => {
             const raw = hex.value.trim();
-            if (!raw) { setInk(row.dataset.ink === 'ascii' ? '#999999' : ''); return; }
+            if (!raw) { setInk(row.dataset.ink === 'ascii' ? SLK_INK_DEFAULTS.ascii : ''); return; }
             const normalized = normalizeHex(raw);
             if (normalized) {
                 if (normalized === (SLK_UI_SETTINGS[pref] || inkDefaults[row.dataset.ink])) { drawInkFields(row); return; }
@@ -865,21 +870,22 @@ function buildSlackUiExtensionSettings() {
             if (event.key === 'Enter') hex.blur();
         });
         row.querySelector('.slk-ink-reset').addEventListener('click', () =>
-            setInk(row.dataset.ink === 'ascii' ? '#999999' : ''));
+            setInk(row.dataset.ink === 'ascii' ? SLK_INK_DEFAULTS.ascii : ''));
         drawInkFields(row);
     });
     // The registered image is SillyTavern's own logo, already replaced by the user.
     // Never store or require a separate Slack UI upload.
-    // v1.8.249: 화면 모드(라이트/다크/기기 설정) — index.js 의 slkApplyColorMode 가 스타일 파일을 바꿔 끼움
+    // v1.8.249~250: 화면 모드(라이트/다크) — 고르면 저장하고 새로고침(index.js 가 맞는 스타일 파일을 불러옴)
     {
         let mode = 'light';
-        try { mode = localStorage.getItem('slk-ui-color-mode') || 'light'; } catch { /* noop */ }
+        try { mode = localStorage.getItem('slk-ui-color-mode') === 'dark' ? 'dark' : 'light'; } catch { /* noop */ }
         const radios = container.querySelectorAll('input[name="slk-color-mode"]');
         radios.forEach(r => { r.checked = r.value === mode; });
         radios.forEach(r => r.addEventListener('change', () => {
             if (!r.checked) return;
             try { localStorage.setItem('slk-ui-color-mode', r.value); } catch { /* noop */ }
-            window.slkApplyColorMode?.();
+            // 글자 색 설정이 모드마다 따로라서 새로 불러옴
+            window.location.reload();
         }));
     }
     const modes = container.querySelectorAll('input[name="slk-header-image-mode"]');

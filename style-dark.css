@@ -225,7 +225,7 @@ body.slk-ui {
     #slk-header #slk-settings-btn.slk-active,
     body.slk-ui.slk-h0 #slk-settings-btn,
     body.slk-ui.slk-h1 #slk-settings-btn {
-        background: rgba(26,29,33,0.2);
+        background: rgba(23,23,23,0.2);
     }
 
     /* 설정 드롭다운 */
@@ -313,7 +313,7 @@ body.slk-ui {
         right: 0;
         bottom: 0;
         height: var(--slk-footer-h);
-        background: linear-gradient(to bottom, rgba(26,29,33,0) 0%, var(--slk-surface) 45%);
+        background: linear-gradient(to bottom, rgba(23,23,23,0) 0%, var(--slk-surface) 45%);
         pointer-events: none;
         z-index: 2999;
     }
@@ -8290,8 +8290,8 @@ body.slk-ui #rm_extensions_block :is(#extensions_settings2) .inline-drawer:not(.
        14) 글라스: 채팅이 헤더 · 입력창 · 탭바 밑으로 흐르고, 그 위에 반투명 유리
        =================================================== */
     body.slk-ui {
-        --slk-glass-bg: rgba(26,29,33,0.48);
-        --slk-glass-border: rgba(26,29,33,0.9);
+        --slk-glass-bg: rgba(23,23,23,0.48);
+        --slk-glass-border: rgba(23,23,23,0.9);
         --slk-glass-shadow: 0 8px 28px rgba(0,0,0,0.192), 0 1px 3px rgba(0,0,0,0.096), inset 0 1px 0 rgba(255,255,255,0.072);
         --slk-glass-blur: blur(20px) saturate(180%);
     }
@@ -8382,15 +8382,15 @@ body.slk-ui #rm_extensions_block :is(#extensions_settings2) .inline-drawer:not(.
     /* 입력창: 유리 */
     body.slk-ui #form_sheld #send_form {
         border-color: rgba(255,255,255,0.08) !important;
-        background: rgba(26,29,33,0.28) !important;
+        background: rgba(23,23,23,0.28) !important;
         box-shadow: 0 6px 22px rgba(0,0,0,0.16), inset 0 1px 0 rgba(255,255,255,0.072) !important;
         backdrop-filter: var(--slk-glass-blur) !important;
         -webkit-backdrop-filter: var(--slk-glass-blur) !important;
     }
 
     body.slk-ui #form_sheld #send_form.slk-compose-open {
-        border-color: rgba(26,29,33,0.9) !important;
-        background: rgba(26,29,33,0.26) !important;
+        border-color: rgba(23,23,23,0.9) !important;
+        background: rgba(23,23,23,0.26) !important;
         box-shadow: 0 8px 28px rgba(0,0,0,0.224), inset 0 1px 0 rgba(255,255,255,0.072) !important;
     }
 
@@ -8434,7 +8434,7 @@ body.slk-ui #rm_extensions_block :is(#extensions_settings2) .inline-drawer:not(.
     }
 
     body.slk-ui.slk-in-chat #slk-header {
-        background: linear-gradient(to bottom, rgba(26,29,33,0.968) 0%, rgba(26,29,33,0.84) 55%, rgba(26,29,33,0) 100%);
+        background: linear-gradient(to bottom, rgba(23,23,23,0.968) 0%, rgba(23,23,23,0.84) 55%, rgba(23,23,23,0) 100%);
         color: var(--slk-text);
     }
 
@@ -8548,7 +8548,7 @@ body.slk-ui #rm_extensions_block :is(#extensions_settings2) .inline-drawer:not(.
     }
 
     body.slk-ui.slk-header-compact:not(.slk-in-chat) #slk-header {
-        background: linear-gradient(to bottom, rgba(26,29,33,0.968) 0%, rgba(26,29,33,0.84) 55%, rgba(26,29,33,0) 100%);
+        background: linear-gradient(to bottom, rgba(23,23,23,0.968) 0%, rgba(23,23,23,0.84) 55%, rgba(23,23,23,0) 100%);
         color: var(--slk-text);
     }
 
@@ -11838,8 +11838,8 @@ html > body.slk-ui #toast-container > div {
         padding: 13px 38px 13px 15px !important;
         border: 1px solid #3b3b3b !important;
         border-radius: 14px !important;
-        background: rgba(26,29,33,0.988) !important;
-        background-color: rgba(26,29,33,0.988) !important;
+        background: rgba(23,23,23,0.988) !important;
+        background-color: rgba(23,23,23,0.988) !important;
         background-image: none !important;
         color: #d0cfd0 !important;
         font: 500 13px/1.5 var(--slk-font, sans-serif) !important;
@@ -11956,7 +11956,7 @@ html > body.slk-ui #toast-container > .toast-error:not(slk-z) {
         border: 1px solid rgba(74,21,75,0.34) !important;
         border-left: 5px solid #935992 !important;
         border-radius: 16px !important;
-        background: rgba(26,29,33,0.992) !important;
+        background: rgba(23,23,23,0.992) !important;
         color: #d0cfd0 !important;
         box-shadow: 0 15px 55px rgba(0,0,0,0.4), 0 3px 10px rgba(0,0,0,0.16) !important;
         text-align: center !important;
@@ -13831,7 +13831,7 @@ html body.slk-ui:not(#slk-a#slk-b#slk-c) #right-nav-panel #rm_characters_block .
         content: '' !important;
         position: absolute !important;
         inset: 5px !important;
-        background-color: rgba(26,29,33,0.84) !important;
+        background-color: rgba(23,23,23,0.84) !important;
         -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%206%206%2018%22/%3E%3Cpath%20d%3D%22m6%206%2012%2012%22/%3E%3C/svg%3E") center / contain no-repeat !important;
         mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222.4%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M18%206%206%2018%22/%3E%3Cpath%20d%3D%22m6%206%2012%2012%22/%3E%3C/svg%3E") center / contain no-repeat !important;
     }
@@ -13843,7 +13843,7 @@ html body.slk-ui:not(#slk-a#slk-b#slk-c) #right-nav-panel #rm_characters_block .
         bottom: 0 !important;
         height: 3px !important;
         border-radius: 0 !important;
-        background: rgba(26,29,33,0.35) !important;
+        background: rgba(23,23,23,0.35) !important;
         opacity: 1 !important;
     }
     
@@ -14047,7 +14047,7 @@ html body.slk-ui:not(#slk-a#slk-b#slk-c) #chat .mes_text div:not([class*="fa-"])
         --SmartThemeUnderlineColor: #2a76b6;
         --SmartThemeBorderColor: #3d3d3d;
         --SmartThemeShadowColor: transparent;
-        --SmartThemeBlurTintColor: rgba(26,29,33,0.984);
+        --SmartThemeBlurTintColor: rgba(23,23,23,0.984);
         --SmartThemeChatTintColor: #171717;
         --SmartThemeUserMesBlurTintColor: #171717;
         --SmartThemeBotMesBlurTintColor: #171717;
@@ -16913,9 +16913,9 @@ html body.slk-ui:not(#slk-a#slk-b#slk-c) #chat .mes[data-slk-actions-flow] .mes_
        Only active chats get this; settings drawers keep their normal header. */
     html body.slk-ui:not(#slk-a#slk-b#slk-c).slk-in-chat:not(.slk-panel-opening):not(.slk-h12) #slk-header {
         background: linear-gradient(to bottom,
-            rgba(26,29,33,0.992) 0%,
-            rgba(26,29,33,0.94) 55%,
-            rgba(26,29,33,0) 100%) !important;
+            rgba(23,23,23,0.992) 0%,
+            rgba(23,23,23,0.94) 55%,
+            rgba(23,23,23,0) 100%) !important;
         background-color: transparent !important;
         color: var(--slk-text) !important;
         backdrop-filter: none !important;
@@ -18558,7 +18558,7 @@ html body.slk-ui.slk-pc #bg_custom { display: none !important; }
         padding: 0 12px;
         border: 0;
         border-radius: 6px;
-        background: rgba(26,29,33,0.16);
+        background: rgba(23,23,23,0.16);
         color: rgba(255,255,255,0.85);
         font: 400 13px/1 var(--slk-font, sans-serif);
         cursor: default;
@@ -18642,9 +18642,9 @@ html body.slk-ui.slk-pc #bg_custom { display: none !important; }
         letter-spacing: -0.01em;
         white-space: nowrap;
     }
-    html body.slk-ui.slk-pc #slk-pc-rail .slk-pc-item:hover .slk-pc-item-icon { background: rgba(26,29,33,0.14); }
+    html body.slk-ui.slk-pc #slk-pc-rail .slk-pc-item:hover .slk-pc-item-icon { background: rgba(23,23,23,0.14); }
     html body.slk-ui.slk-pc #slk-pc-rail .slk-pc-item.active .slk-pc-item-icon {
-        background: rgba(26,29,33,0.24);
+        background: rgba(23,23,23,0.24);
         color: #ffffff;
     }
     html body.slk-ui.slk-pc #slk-pc-rail .slk-pc-item.active .slk-pc-item-label { color: #ffffff; font-weight: 800; }
@@ -18931,7 +18931,7 @@ html body.slk-ui.slk-pc :is(#top-settings-holder > .drawer > .drawer-content).op
     padding: 10px 6px 12px !important;
     margin: 0 !important;
     color: #ffffff !important;
-    border-right: 1px solid rgba(26,29,33,0.15) !important;
+    border-right: 1px solid rgba(23,23,23,0.15) !important;
     box-shadow: none !important;
     overflow: hidden !important;
     font-family: var(--slk-font) !important;
@@ -18961,7 +18961,7 @@ html body.slk-ui.slk-pc :is(#top-settings-holder > .drawer > .drawer-content).op
     flex: 0 0 auto !important;
     padding-top: 8px !important;
     margin-top: 8px !important;
-    border-top: 1px solid rgba(26,29,33,0.16) !important;
+    border-top: 1px solid rgba(23,23,23,0.16) !important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item {
     all: unset !important;
@@ -18984,11 +18984,11 @@ html body.slk-ui.slk-pc :is(#top-settings-holder > .drawer > .drawer-content).op
     transition: background-color .15s ease, color .15s ease !important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item:hover {
-    background: rgba(26,29,33,0.1) !important;
+    background: rgba(23,23,23,0.1) !important;
     color: #ffffff !important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.active {
-    background: rgba(26,29,33,0.22) !important;
+    background: rgba(23,23,23,0.22) !important;
     color: #ffffff !important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item:focus-visible {
@@ -19660,13 +19660,13 @@ html body.slk-ui #completion_prompt_manager_popup #completion_prompt_manager_pop
   html body.slk-ui.slk-panel-opening #slk-header,
   html body.slk-ui.slk-in-chat.slk-h12 #slk-header,
   html body.slk-ui.slk-in-chat.slk-header-compact.slk-h12 #slk-header {
-    background: linear-gradient(to bottom, rgba(26,29,33,0.976) 0%, rgba(26,29,33,0.896) 58%, rgba(26,29,33,0) 100%) !important;
+    background: linear-gradient(to bottom, rgba(23,23,23,0.976) 0%, rgba(23,23,23,0.896) 58%, rgba(23,23,23,0) 100%) !important;
     color: var(--slk-text) !important;
   }
   html body.slk-ui.slk-in-chat.slk-h2 #slk-header,
   html body.slk-ui.slk-in-chat.slk-h12 #slk-header,
   html body.slk-ui.slk-panel-opening #slk-header {
-    background: linear-gradient(to bottom, rgba(26,29,33,0.976) 0%, rgba(26,29,33,0.896) 58%, rgba(26,29,33,0) 100%) !important;
+    background: linear-gradient(to bottom, rgba(23,23,23,0.976) 0%, rgba(23,23,23,0.896) 58%, rgba(23,23,23,0) 100%) !important;
   }
   html body.slk-ui #slk-chat-back,
   html body.slk-ui #slk-chat-title,
@@ -19699,7 +19699,7 @@ html body.slk-ui #completion_prompt_manager_popup #completion_prompt_manager_pop
 html body.slk-ui.slk-in-chat #slk-header,
 html body.slk-ui.slk-in-chat.slk-h12 #slk-header,
 html body.slk-ui.slk-panel-opening.slk-in-chat #slk-header {
-  background: linear-gradient(180deg, rgba(26,29,33,0.992) 0%, rgba(26,29,33,0.972) 54%, rgba(26,29,33,0) 100%) !important;
+  background: linear-gradient(180deg, rgba(23,23,23,0.992) 0%, rgba(23,23,23,0.972) 54%, rgba(23,23,23,0) 100%) !important;
   box-shadow: none !important;
 }
 html body.slk-ui.slk-in-chat #slk-topbar,
@@ -19712,10 +19712,10 @@ html body.slk-ui.slk-panel-opening.slk-in-chat #top-settings-holder {
 }
 html body.slk-ui #slk-chat-back,
 html body.slk-ui #slk-chat-title {
-  background: rgba(26,29,33,0.888) !important;
+  background: rgba(23,23,23,0.888) !important;
   -webkit-backdrop-filter: saturate(1.15) blur(20px) !important;
   backdrop-filter: saturate(1.15) blur(20px) !important;
-  border: 1px solid rgba(26,29,33,0.872) !important;
+  border: 1px solid rgba(23,23,23,0.872) !important;
   box-shadow: 0 8px 22px rgba(0,0,0,0.128) !important;
 }
 
@@ -20010,9 +20010,9 @@ html > body.slk-ui dialog.popup:where(.slk-hx59):not(.slk-z):not(slk-z) .popup-i
     background: linear-gradient(to bottom,
       #171717 0px,
       #171717 max(58px, env(safe-area-inset-top, 0px)),
-      rgba(26,29,33,0.984) calc(max(58px, env(safe-area-inset-top, 0px)) + 20px),
-      rgba(26,29,33,0.872) calc(max(58px, env(safe-area-inset-top, 0px)) + 62px),
-      rgba(26,29,33,0) 100%) !important;
+      rgba(23,23,23,0.984) calc(max(58px, env(safe-area-inset-top, 0px)) + 20px),
+      rgba(23,23,23,0.872) calc(max(58px, env(safe-area-inset-top, 0px)) + 62px),
+      rgba(23,23,23,0) 100%) !important;
     color: #d0cfd0 !important;
   }
   html.slk-status-chat body.slk-ui.slk-in-chat #slk-header::before {
@@ -20145,7 +20145,7 @@ html > body.slk-ui #toast-container .toast-message {
     background: linear-gradient(180deg,
        #171717 0%,
        #171717 64%,
-       rgba(26,29,33,0.96) 100%) !important;
+       rgba(23,23,23,0.96) 100%) !important;
     background-color: transparent !important;
     box-shadow: none !important;
     color: #d0cfd0 !important;
@@ -20168,10 +20168,10 @@ html > body.slk-ui #toast-container .toast-message {
     width: 100% !important;
     height: 64px !important;
     background: linear-gradient(to bottom,
-      rgba(26,29,33,0.96) 0%,
-      rgba(26,29,33,0.868) 32%,
-      rgba(26,29,33,0.28) 69%,
-      rgba(26,29,33,0) 100%) !important;
+      rgba(23,23,23,0.96) 0%,
+      rgba(23,23,23,0.868) 32%,
+      rgba(23,23,23,0.28) 69%,
+      rgba(23,23,23,0) 100%) !important;
     opacity: 1 !important;
     z-index: 0 !important;
   }
@@ -20230,8 +20230,8 @@ html > body.slk-ui #toast-container .toast-message {
   html body.slk-ui.slk-in-chat:not(#slk-a#slk-b#slk-c#slk-d#slk-e) #slk-header {
     background-image: linear-gradient(to bottom,
       #171717 0%,
-      rgba(26,29,33,0.996) 58%,
-      rgba(26,29,33,0.96) 100%) !important;
+      rgba(23,23,23,0.996) 58%,
+      rgba(23,23,23,0.96) 100%) !important;
     background-color: transparent !important;
     box-shadow: none !important;
   }
@@ -21335,8 +21335,8 @@ html body.slk-ui.slk-h17 .select2-container--open .select2-results__option input
   html body.slk-ui.slk-in-chat.slk-header-compact #slk-header {
     background-color: transparent !important;
     background-image: linear-gradient(to bottom,
-      #171717 0%, rgba(26,29,33,0.992) 47%,
-      rgba(26,29,33,0.912) 79%, rgba(26,29,33,0.12) 100%) !important;
+      #171717 0%, rgba(23,23,23,0.992) 47%,
+      rgba(23,23,23,0.912) 79%, rgba(23,23,23,0.12) 100%) !important;
     box-shadow: none !important;
     color: #d0cfd0 !important;
   }
@@ -21349,7 +21349,7 @@ html body.slk-ui.slk-h17 .select2-container--open .select2-results__option input
     height: 52px !important;
     inset-inline: 0 !important;
     width: 100% !important;
-    background: linear-gradient(to bottom,rgba(26,29,33,0.12),rgba(26,29,33,0)) !important;
+    background: linear-gradient(to bottom,rgba(23,23,23,0.12),rgba(23,23,23,0)) !important;
     pointer-events: none !important;
   }
   /* The model button has ONE icon. Hide even the native icon's ::before
@@ -21409,9 +21409,9 @@ html body.slk-ui #rm_api_block .slk-model-select-row > .slk-model-edit-action.sl
   html.slk-status-chat body.slk-ui.slk-in-chat:not(#slk-a#slk-b#slk-c#slk-d#slk-e) #slk-header {
     background: linear-gradient(to bottom,
       #171717 0%,
-      rgba(26,29,33,0.996) 45%,
-      rgba(26,29,33,0.968) 75%,
-      rgba(26,29,33,0.92) 100%) !important;
+      rgba(23,23,23,0.996) 45%,
+      rgba(23,23,23,0.968) 75%,
+      rgba(23,23,23,0.92) 100%) !important;
     background-color: transparent !important;
     box-shadow: none !important;
     color: #d0cfd0 !important;
@@ -21421,7 +21421,7 @@ html body.slk-ui #rm_api_block .slk-model-select-row > .slk-model-edit-action.sl
     display: block !important;
     top: calc(100% - 1px) !important;
     height: 60px !important;
-    background: linear-gradient(to bottom,rgba(26,29,33,0.92),rgba(26,29,33,0)) !important;
+    background: linear-gradient(to bottom,rgba(23,23,23,0.92),rgba(23,23,23,0)) !important;
     pointer-events: none !important;
   }
 }
@@ -21540,7 +21540,7 @@ html body.slk-ui #right-nav-panel :is(#rm_extensions_block) > hr:first-of-type {
 @media screen and (max-width:1000px) {
   /* ONLY scrolled settings panels are glass. Non-scrolled panels remain purple. */
   html body.slk-ui[data-slk-header-view="panel"].slk-header-compact:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f) #slk-header {
-    background: linear-gradient(180deg, rgba(26,29,33,0.96) 0%, rgba(26,29,33,0.864) 49%, rgba(26,29,33,0) 100%) !important;
+    background: linear-gradient(180deg, rgba(23,23,23,0.96) 0%, rgba(23,23,23,0.864) 49%, rgba(23,23,23,0) 100%) !important;
     background-color: transparent !important;
     color: #d0cfd0 !important;
     border: 0 !important;
@@ -21571,9 +21571,9 @@ html body.slk-ui #right-nav-panel :is(#rm_extensions_block) > hr:first-of-type {
     max-height: 46px !important;
     padding: 0 !important;
     margin-right: auto !important;
-    border: 1px solid rgba(26,29,33,0.848) !important;
+    border: 1px solid rgba(23,23,23,0.848) !important;
     border-radius: 50% !important;
-    background: rgba(26,29,33,0.34) !important;
+    background: rgba(23,23,23,0.34) !important;
     box-shadow: 0 5px 18px rgba(0,0,0,0.112) !important;
     backdrop-filter: blur(20px) saturate(150%) !important;
     -webkit-backdrop-filter: blur(20px) saturate(150%) !important;
@@ -21610,9 +21610,9 @@ html body.slk-ui #right-nav-panel :is(#rm_extensions_block) > hr:first-of-type {
     margin-right:8px !important;
     padding:0 !important;
     color:#d0cfd0 !important;
-    border:1px solid rgba(26,29,33,0.848) !important;
+    border:1px solid rgba(23,23,23,0.848) !important;
     border-radius:50% !important;
-    background:rgba(26,29,33,0.34) !important;
+    background:rgba(23,23,23,0.34) !important;
     box-shadow:0 5px 18px rgba(0,0,0,0.112) !important;
     backdrop-filter:blur(20px) saturate(150%) !important;
     -webkit-backdrop-filter:blur(20px) saturate(150%) !important;
@@ -21622,9 +21622,9 @@ html body.slk-ui #right-nav-panel :is(#rm_extensions_block) > hr:first-of-type {
     height:46px !important;
     min-height:46px !important;
     padding:0 5px !important;
-    border:1px solid rgba(26,29,33,0.848) !important;
+    border:1px solid rgba(23,23,23,0.848) !important;
     border-radius:23px !important;
-    background:rgba(26,29,33,0.34) !important;
+    background:rgba(23,23,23,0.34) !important;
     box-shadow:0 5px 18px rgba(0,0,0,0.112) !important;
     backdrop-filter:blur(20px) saturate(150%) !important;
     -webkit-backdrop-filter:blur(20px) saturate(150%) !important;
@@ -21647,7 +21647,7 @@ html body.slk-ui #right-nav-panel :is(#rm_extensions_block) > hr:first-of-type {
   html body.slk-ui[data-slk-header-view="chat"].slk-header-compact:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f) #slk-header,
   html body.slk-ui[data-slk-header-view="chat"].slk-panel-opening:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f) #slk-header,
   html.slk-status-chat body.slk-ui[data-slk-header-view="chat"]:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f) #slk-header {
-    background:linear-gradient(180deg,#171717 0%,rgba(26,29,33,0.988) 45%,rgba(26,29,33,0.896) 74%,rgba(26,29,33,0) 100%) !important;
+    background:linear-gradient(180deg,#171717 0%,rgba(23,23,23,0.988) 45%,rgba(23,23,23,0.896) 74%,rgba(23,23,23,0) 100%) !important;
     background-color:transparent!important;
     border:0!important;
     box-shadow:none!important;
@@ -21666,7 +21666,7 @@ html body.slk-ui #right-nav-panel :is(#rm_extensions_block) > hr:first-of-type {
     left:0!important;
     width:100%!important;
     height:44px!important;
-    background:linear-gradient(180deg,rgba(26,29,33,0.18),rgba(26,29,33,0))!important;
+    background:linear-gradient(180deg,rgba(23,23,23,0.18),rgba(23,23,23,0))!important;
     pointer-events:none!important;
     border:0!important;
     box-shadow:none!important;
@@ -21679,7 +21679,7 @@ html body.slk-ui #right-nav-panel :is(#rm_extensions_block) > hr:first-of-type {
      existing white-to-transparent gradient. */
   html body.slk-ui[data-slk-header-view="chat"] #slk-header #slk-chat-back,
   html body.slk-ui[data-slk-header-view="chat"] #slk-header #slk-chat-title {
-    background:rgba(26,29,33,0.22)!important;
+    background:rgba(23,23,23,0.22)!important;
     border:0!important;
     outline:0!important;
     box-shadow:0 7px 22px rgba(0,0,0,0.208), 0 1px 3px rgba(0,0,0,0.056)!important;
@@ -21894,7 +21894,7 @@ html body.slk-ui #top-settings-holder > .drawer > #user-settings-block.openDrawe
   }
   /* Restore the translucent compact header over the current tab only. */
   html body.slk-ui[data-slk-header-view="panel"].slk-header-compact:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g) #slk-header {
-    background: linear-gradient(to bottom, rgba(26,29,33,0.984) 0%, rgba(26,29,33,0.912) 52%, rgba(26,29,33,0) 100%) !important;
+    background: linear-gradient(to bottom, rgba(23,23,23,0.984) 0%, rgba(23,23,23,0.912) 52%, rgba(23,23,23,0) 100%) !important;
     background-color: transparent !important;
     border: 0 !important;
     box-shadow: none !important;
@@ -22006,14 +22006,14 @@ body.slk-ui[data-slk-header-view]:not([data-slk-header-view="chat"]):not(.slk-he
     /* v1.8.31: shorten the fade by 12px without moving the header controls. */
     content:""!important;display:block!important;position:absolute!important;inset:0 0 -18px 0!important;
     width:100%!important;height:auto!important; margin:0!important;border:0!important;box-shadow:none!important;
-    background:linear-gradient(to bottom,#171717 0%,#171717 var(--slk-safe-top),rgba(26,29,33,0.984) calc(var(--slk-safe-top) + 1px),rgba(26,29,33,0.912) calc(var(--slk-safe-top) + 28px),rgba(26,29,33,0) 100%)!important;
+    background:linear-gradient(to bottom,#171717 0%,#171717 var(--slk-safe-top),rgba(23,23,23,0.984) calc(var(--slk-safe-top) + 1px),rgba(23,23,23,0.912) calc(var(--slk-safe-top) + 28px),rgba(23,23,23,0) 100%)!important;
     opacity:1!important;z-index:0!important;pointer-events:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;
   }
   body.slk-ui[data-slk-header-view]:not([data-slk-header-view="chat"]).slk-header-compact #slk-header #slk-ws,
 body.slk-ui[data-slk-header-view]:not([data-slk-header-view="chat"]).slk-header-compact #slk-header #slk-panel-back {
     width:46px!important;height:46px!important;min-width:46px!important;min-height:46px!important;max-width:46px!important;max-height:46px!important;
     flex:0 0 46px!important;padding:0!important;border:0!important;border-radius:50%!important;
-    background:rgba(26,29,33,0.22)!important;box-shadow:0 4px 16px rgba(0,0,0,0.16)!important;
+    background:rgba(23,23,23,0.22)!important;box-shadow:0 4px 16px rgba(0,0,0,0.16)!important;
     backdrop-filter:blur(8px) saturate(180%)!important;-webkit-backdrop-filter:blur(8px) saturate(180%)!important;
     align-items:center!important;justify-content:center!important;color:#d0cfd0!important;box-sizing:border-box!important;
   }
@@ -22022,7 +22022,7 @@ body.slk-ui[data-slk-header-view]:not([data-slk-header-view="chat"]).slk-header-
   /* The outer settings circle carries exactly the same glass as the back/logo.
      Do not paint a second opaque active/hover background over it. */
   body.slk-ui[data-slk-header-view]:not([data-slk-header-view="chat"]).slk-header-compact #slk-header > .slk-header-actions {
-    background:rgba(26,29,33,0.08)!important;
+    background:rgba(23,23,23,0.08)!important;
     backdrop-filter:blur(5px) saturate(180%)!important;-webkit-backdrop-filter:blur(5px) saturate(180%)!important;
   }
   body.slk-ui[data-slk-header-view]:not([data-slk-header-view="chat"]).slk-header-compact #slk-header #slk-settings-btn {
@@ -22050,7 +22050,7 @@ body.slk-ui[data-slk-header-view="chat"] #slk-header > #slk-panel-back {display:
   }
   body.slk-ui[data-slk-header-view="chat"] #slk-header #slk-chat-back,
 body.slk-ui[data-slk-header-view="chat"] #slk-header #slk-chat-title {
-    background:rgba(26,29,33,0.22)!important;border:0!important;outline:0!important;
+    background:rgba(23,23,23,0.22)!important;border:0!important;outline:0!important;
     box-shadow:0 7px 22px rgba(0,0,0,0.208),0 1px 3px rgba(0,0,0,0.056)!important;
     backdrop-filter:blur(8px) saturate(180%)!important;-webkit-backdrop-filter:blur(8px) saturate(180%)!important;
     color:#d0cfd0!important;
@@ -22343,7 +22343,7 @@ body.slk-ui #completion_prompt_manager_popup #completion_prompt_manager_popup_ed
     /* v1.8.49: actual 3px inward white-to-transparent gradient, not blur.
        A nine-slice border image keeps rounded corners and line widths fixed.
        The transparent 1px layout border, geometry and hit areas stay intact. */
-    background:rgba(26,29,33,0.3)!important;
+    background:rgba(23,23,23,0.3)!important;
     background-clip:padding-box!important;
     border-color:transparent!important;
     box-shadow:0 4px 14px rgba(0,0,0,0.16)!important;
@@ -22705,10 +22705,10 @@ html body.slk-ui dialog.popup:where(.slk-hx28):not(.slk-z) .slk-native-sort:focu
     transition: background-color .15s ease !important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item:hover > .slk-pc-item-icon {
-    background: rgba(26,29,33,0.1) !important;
+    background: rgba(23,23,23,0.1) !important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.active > .slk-pc-item-icon {
-    background: rgba(26,29,33,0.22) !important;
+    background: rgba(23,23,23,0.22) !important;
   }
 }
 
@@ -22766,7 +22766,7 @@ html body.slk-ui dialog.popup:where(.slk-hx28):not(.slk-z) .slk-native-sort:focu
     width: 28px;
     height: 28px;
     box-sizing: border-box;
-    border: 1px solid rgba(26,29,33,0.25);
+    border: 1px solid rgba(23,23,23,0.25);
     border-radius: 10px;
   }
   html body.slk-ui.slk-pc #slk-pc-header-chrome .slk-pc-bot > img {
@@ -25897,7 +25897,7 @@ html body.slk-ui:not(.slk-pc) :is(#user-settings-block) :is(#slk-ustabs) > .slk-
     width:auto!important; min-width:max-content!important; max-width:none!important;
     height:auto!important; min-height:28px!important; max-height:none!important;
     padding:3px 8px!important; margin:0!important; border:0!important; border-radius:6px!important;
-    background:rgba(26,29,33,0.12)!important; color:#ffffff!important; -webkit-text-fill-color:#ffffff!important;
+    background:rgba(23,23,23,0.12)!important; color:#ffffff!important; -webkit-text-fill-color:#ffffff!important;
     font:600 12px/20px var(--slk-font, sans-serif)!important;
     white-space:nowrap!important; word-break:keep-all!important; overflow-wrap:normal!important;
     writing-mode:horizontal-tb!important; transform:none!important; text-decoration:none!important;
@@ -26296,7 +26296,7 @@ body.slk-ui #Backgrounds :is(.bg_folder_tile) .jg-button::before {
 body.slk-ui #Backgrounds :is(.bg_example) .jg-button:is(:active),
 body.slk-ui #Backgrounds :is(.bg_folder_tile) .jg-button:is(:hover),
 body.slk-ui #Backgrounds :is(.bg_folder_tile) .jg-button:is(:active) {
-        background-color: rgba(26,29,33,0.18) !important;
+        background-color: rgba(23,23,23,0.18) !important;
     }
     body.slk-ui #Backgrounds.bg-selection-mode #bg_menu_content .bg_example .jg-menu {
         display: none !important;
@@ -27507,10 +27507,10 @@ html body.slk-ui:not(.slk-pc):not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk
     width:40px!important;height:36px!important;min-height:36px!important;flex:0 0 36px!important;padding:0!important;gap:0!important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.slk-pc-utility > .slk-pc-item-icon {
-    width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;max-height:36px!important;flex:0 0 36px!important;border-radius:50%!important;background:rgba(26,29,33,0.2)!important;
+    width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;max-height:36px!important;flex:0 0 36px!important;border-radius:50%!important;background:rgba(23,23,23,0.2)!important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.slk-pc-utility:not(.slk-pc-persona):is(:hover) > .slk-pc-item-icon,
-html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.slk-pc-utility:not(.slk-pc-persona):is(.active) > .slk-pc-item-icon {background:rgba(26,29,33,0.32)!important;}
+html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.slk-pc-utility:not(.slk-pc-persona):is(.active) > .slk-pc-item-icon {background:rgba(23,23,23,0.32)!important;}
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.slk-pc-persona > .slk-pc-persona-avatar {
     position:relative!important;box-sizing:border-box!important;aspect-ratio:1 / 1!important;padding:0!important;width:32px!important;min-width:32px!important;max-width:32px!important;height:32px!important;min-height:32px!important;max-height:32px!important;flex:0 0 32px!important;border-radius:7px!important;overflow:visible!important;background:#ebc34e!important;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='13' r='7' fill='%23FFF8DF'/%3E%3Cpath d='M2 36v-3a16 12 0 0 1 32 0v3Z' fill='%23FFF8DF'/%3E%3C/svg%3E")!important;
@@ -27538,7 +27538,7 @@ html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.slk-pc-utility:not(.slk-pc-
   }
   html body.slk-ui[data-slk-header-view="chat"] #slk-header#slk-header > #slk-header-utilities,
   html body.slk-ui[data-slk-header-view].slk-header-compact #slk-header#slk-header > #slk-header-utilities {
-    border:0!important;background:rgba(26,29,33,0.08)!important;color:#d0cfd0!important;
+    border:0!important;background:rgba(23,23,23,0.08)!important;color:#d0cfd0!important;
     box-shadow:0 4px 16px rgba(0,0,0,0.16)!important;backdrop-filter:blur(5px) saturate(180%)!important;-webkit-backdrop-filter:blur(5px) saturate(180%)!important;
   }
   html body.slk-ui[data-slk-header-view="chat"] #slk-header#slk-header > #slk-chat-head {
@@ -27619,7 +27619,7 @@ html body.slk-ui[data-slk-header-view] #slk-header#slk-header #slk-header-utilit
         padding: 6px 12px !important;
         border: 0 !important;
         border-radius: 8px !important;
-        background: rgba(26,29,33,0.16) !important;
+        background: rgba(23,23,23,0.16) !important;
         color: #ffffff !important;
         -webkit-text-fill-color: #ffffff !important;
         font: 600 13px/18px var(--slk-font, sans-serif) !important;
@@ -27985,7 +27985,7 @@ html > body #slk-chat-reloading {
 /* v1.8.243 — :has() 868개를 slk-hxN 클래스로 (v1.8.244: 이름이 기존 slk-hN 상태 클래스와 겹쳐 slk-hxN 으로 바꿈) 바꿈(클래스는 slack.js slkHasClasses 가 붙임). 아이폰 사파리에서 화면이 바뀔 때마다 :has 를 다시 확인하느라 느려지던 문제 */
 /* v1.8.248 — 1.8.244 내용으로 되돌림(1.8.245~247 의 확장 팝업 키보드 대응 취소) */
 /* v1.8.249 — 다크 모드: 이 파일에서 tools/gen-dark.py 로 style-dark.css 를 만듦. 색을 바꾸면 다시 생성할 것 */
-:root { --slk-css-version: '1.8.249'; }
+:root { --slk-css-version: '1.8.250'; }
 
 /* ===== 다크 모드 파일 — style.css 에서 tools/gen-dark.py 로 자동 생성. 직접 고치지 말 것 ===== */
 html { color-scheme: dark; }
@@ -27998,4 +27998,12 @@ html {
   --slk-footer-tab-fg: #ababad;
   --slk-pill-bg: #2b2d31;
   --slk-pill-fg: #d1d2d3;
+}
+/* 위에 고정되는 헤더 버튼(뒤로·제목·설정·워크스페이스)만 배경보다 살짝 밝게 */
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-chat-back,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-chat-title,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-panel-back,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-ws,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-header-utilities {
+  background-color: rgba(255,255,255,.08) !important;
 }

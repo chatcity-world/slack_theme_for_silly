@@ -209,8 +209,7 @@ try { if (localStorage.getItem('slk-ui-enabled') === 'false') document.documentE
     })();
     // v1.8.249: 다크 모드 — 라이트(style.css)와 다크(style-dark.css) 중 하나만 불러옴(둘 다 겹쳐 쓰지 않아 가벼움)
     const colorMode = () => { try { return localStorage.getItem('slk-ui-color-mode') || 'light'; } catch { return 'light'; } };
-    const darkMq = matchMedia('(prefers-color-scheme: dark)');
-    const wantDark = () => { const m = colorMode(); return m === 'dark' || (m === 'system' && darkMq.matches); };
+    const wantDark = () => colorMode() === 'dark';
     const cssFile = () => (wantDark() ? 'style-dark.css' : 'style.css');
     // 실행 중 모드 바꾸기: 새 파일을 다 불러온 뒤에 예전 파일을 빼서 깜박임 없음
     let swapping = null;
@@ -234,7 +233,6 @@ try { if (localStorage.getItem('slk-ui-enabled') === 'false') document.documentE
         next.addEventListener('load', done); next.addEventListener('error', () => { if (next.sheet) done(); });
         (links.at(-1) || document.head.lastChild).after(next);
     };
-    darkMq.addEventListener?.('change', () => { if (colorMode() === 'system' && !disabled) window.slkApplyColorMode(); });
     // 스타일도 최신으로 (ST가 넣은 style.css 링크에 버전 붙이기)
     try {
         const cssPath = new URL('style.css', base).pathname;

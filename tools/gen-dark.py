@@ -14,6 +14,14 @@ html {
   --slk-pill-bg: #2b2d31;
   --slk-pill-fg: #d1d2d3;
 }
+/* 위에 고정되는 헤더 버튼(뒤로·제목·설정·워크스페이스)만 배경보다 살짝 밝게 */
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-chat-back,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-chat-title,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-panel-back,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-ws,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-header-utilities {
+  background-color: rgba(255,255,255,.08) !important;
+}
 '''
 src=open(sys.argv[1]).read()
 OUT=sys.argv[2]
@@ -82,7 +90,7 @@ def dark(rl,c):
         if neutral and L<0.3: return fmt(255,255,255,a)  # 검은 반투명 틴트/테두리 → 흰 반투명
         if neutral and L>0.9:
             if rl=='tx': return fmt(255,255,255,a)
-            return fmt(26,29,33,a+(1-a)*0.6 if a>=0.5 else a)  # 흰 유리 → 어두운 유리(어두운 배경에선 비침이 더 잘 보여 진하게)
+            return fmt(*PAGE_BG,a+(1-a)*0.6 if a>=0.5 else a)  # 흰 유리 → 페이지 배경과 같은 색의 유리(띠처럼 색이 달라 보이지 않게)
         # 색 있는 반투명: 그대로(조금 밝게)
         L2=max(L,0.6) if rl=='tx' else L
         r2,g2,b2=from_oklab(L2,A,B); return fmt(r2,g2,b2,a)
@@ -104,6 +112,7 @@ def dark(rl,c):
         else: L2=min(0.45,L+0.05) if L<0.3 else L
         r2,g2,b2=from_oklab(L2,A*0.4,B*0.4); return fmt(r2,g2,b2,a)
     return fmt(r,g,b,a)   # 보라·초록·파랑 버튼 등 강조 배경은 그대로
+_pb=dark('bg',(255,255,255,1.0)).lstrip('#'); PAGE_BG=(int(_pb[0:2],16),int(_pb[2:4],16),int(_pb[4:6],16))
 varmap={}
 def key(rl,c):
     k=re.sub(r'[^0-9a-z]+','_',c.lower()).strip('_')
