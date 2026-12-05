@@ -185,7 +185,10 @@ def inner(m):
 s2=re.sub(r'\{([^{}]*)\}',inner,s)
 for i,sg in enumerate(segs):
     if i%2==1: s2=s2.replace('\0COMMENT%d\0'%i,sg)
+# 다크에서 따로 정한 기본값(자동 변환 대신)
+FIXED={'var(--slk-dialogue-bg, #212121)':'var(--slk-dialogue-bg, #343434)'}
 if LITERAL:
+    for a_,b_ in FIXED.items(): s2=s2.replace(a_,b_)
     s2+=EXTRA
 open(OUT,'w').write(s2)
 print(stats,'vars',len(varmap))
