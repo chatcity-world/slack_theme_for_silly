@@ -1,3 +1,7 @@
+// v1.8.251 — 다크 모드면 시작 화면·상태바도 처음부터 다크 배경색(#171717)으로
+const SLK_EARLY_DARK = (() => { try { return localStorage.getItem('slk-ui-color-mode') === 'dark' && localStorage.getItem('slk-ui-enabled') !== 'false'; } catch { return false; } })();
+const SLK_SPLASH_BG = SLK_EARLY_DARK ? '#171717' : '#FFFFFF';
+if (SLK_EARLY_DARK) document.documentElement.classList.add('slk-dark');
 // v1.8.203 — Slack UI 를 끈 기기: 가능한 한 일찍 표시해서, 서버에 저장된 시작 화면 CSS 를 끔.
 try { if (localStorage.getItem('slk-ui-enabled') === 'false') document.documentElement.classList.add('slk-off'); } catch { /* noop */ }
 
@@ -43,7 +47,7 @@ try { if (localStorage.getItem('slk-ui-enabled') === 'false') document.documentE
         removed.clear();
     }
     window[key] = {set, restore};
-    if (allowed()) set('#FFFFFF');
+    if (allowed()) set(SLK_SPLASH_BG);
     // Also undo the early metadata change if the mobile viewport is left.
     mq.addEventListener?.('change', () => { if (!allowed()) restore(); });
 })();
@@ -65,15 +69,15 @@ try { if (localStorage.getItem('slk-ui-enabled') === 'false') document.documentE
     el.textContent = `:root { --slk-loader-icon:url(${JSON.stringify(icon)}); --slk-first-splash-icon:url(${JSON.stringify(firstIcon)}) !important; }
     @layer slk-splash-chrome {
  @media screen and (max-width:1000px) {
-    html.slk-splash-preloader, html.slk-splash-preloader > body, html.slk-splash-loader, html.slk-splash-loader > body { background:#fff!important; color-scheme:only light!important; }
-    html.slk-splash-preloader #preloader { position:fixed!important; inset:0!important; width:100%!important; height:100%!important; margin:0!important; background-color:#fff!important; color-scheme:only light!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
-    html.slk-splash-loader dialog[open]:has(#loader) { background:#fff!important; color-scheme:only light!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
+    html.slk-splash-preloader, html.slk-splash-preloader > body, html.slk-splash-loader, html.slk-splash-loader > body { background:${SLK_SPLASH_BG}!important; color-scheme:only ${SLK_EARLY_DARK ? "dark" : "light"}!important; }
+    html.slk-splash-preloader #preloader { position:fixed!important; inset:0!important; width:100%!important; height:100%!important; margin:0!important; background-color:${SLK_SPLASH_BG}!important; color-scheme:only ${SLK_EARLY_DARK ? "dark" : "light"}!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
+    html.slk-splash-loader dialog[open]:has(#loader) { background:${SLK_SPLASH_BG}!important; color-scheme:only ${SLK_EARLY_DARK ? "dark" : "light"}!important; backdrop-filter:none!important; -webkit-backdrop-filter:none!important; }
     html.slk-splash-loader dialog[open] #loader #load-spinner, html.slk-splash-preloader #preloader #load-spinner, #slk-splash-chrome-sample {
       display:block!important; position:fixed!important; inset:0 0 auto 0!important;
       width:100%!important; min-width:0!important; max-width:none!important;
       height:max(12px,env(safe-area-inset-top,0px))!important; min-height:12px!important; max-height:none!important;
       margin:0!important; padding:0!important; border:0!important; border-radius:0!important;
-      background:#fff!important; color:transparent!important; font-size:0!important;
+      background:${SLK_SPLASH_BG}!important; color:transparent!important; font-size:0!important;
       opacity:1!important; visibility:visible!important; box-shadow:none!important; text-shadow:none!important;
       transform:none!important; animation:none!important; transition:none!important; filter:none!important;
       backdrop-filter:none!important; -webkit-backdrop-filter:none!important;
@@ -93,10 +97,10 @@ try { if (localStorage.getItem('slk-ui-enabled') === 'false') document.documentE
   }
   html body #preloader::after { content: none !important; display: none !important; }
 }
-    #preloader, #loader, #loader.splash-screen, dialog:has(#loader), dialog:has(#loader)::backdrop { background:#fff !important; }
+    #preloader, #loader, #loader.splash-screen, dialog:has(#loader), dialog:has(#loader)::backdrop { background:${SLK_SPLASH_BG} !important; }
     /* v1.8.206: 사용자 지정 CSS 에서 옮겨 옴 — 로딩창(dialog)을 카드가 아닌 화면 전체 흰 바탕으로 */
     dialog:has(#loader) { border:0 !important; outline:0 !important; box-shadow:none !important; filter:none !important; inset:0 !important; width:100vw !important; height:100dvh !important; max-width:none !important; max-height:none !important; min-width:0 !important; min-height:0 !important; position:fixed !important; padding:0 !important; margin:0 !important; border-radius:0 !important; transform:none !important; translate:none !important; overflow:hidden !important; backdrop-filter:none !important; -webkit-backdrop-filter:none !important; }
-    dialog:has(#loader) :is(.popup-body,.popup-content) { background:#fff !important; box-shadow:none !important; border:0 !important; border-radius:0 !important; width:100% !important; height:100% !important; max-width:none !important; max-height:none !important; padding:0 !important; margin:0 !important; }
+    dialog:has(#loader) :is(.popup-body,.popup-content) { background:${SLK_SPLASH_BG} !important; box-shadow:none !important; border:0 !important; border-radius:0 !important; width:100% !important; height:100% !important; max-width:none !important; max-height:none !important; padding:0 !important; margin:0 !important; }
     dialog:has(#loader) .popup-controls { display:none !important; }
     #loader, #loader.splash-screen { display:block !important; width:100% !important; height:100% !important; transform:none !important; }
     #loader { position:relative !important; }
@@ -137,12 +141,12 @@ try { if (localStorage.getItem('slk-ui-enabled') === 'false') document.documentE
                 surface.setAttribute('aria-hidden', 'true');
             }
             if (surface.parentNode !== parent) parent.appendChild(surface);
-            window.__slkStatusChrome?.set('#FFFFFF');
+            window.__slkStatusChrome?.set(SLK_SPLASH_BG);
         } else if (surface?.isConnected) {
             surface.remove();
             // Live header owns color again when the splash is gone.
             const color = document.documentElement.dataset.slkStatusColor;
-            if (color && document.body?.classList.contains('slk-ui')) window.__slkStatusChrome?.set(color === 'purple' ? '#441848' : '#FFFFFF');
+            if (color && document.body?.classList.contains('slk-ui')) window.__slkStatusChrome?.set(color === 'purple' ? '#441848' : SLK_SPLASH_BG);
         }
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(sync); };

@@ -1931,7 +1931,7 @@ function slkLoadingEl() {
         transform: 'translate(-50%, -50%)', margin: '0', 'z-index': '2147483646',
         display: 'flex', 'align-items': 'center', gap: '8px', width: 'auto', height: 'auto',
         'max-width': 'calc(100vw - 48px)', padding: '8px 14px', border: '0', 'border-radius': '999px',
-        background: 'var(--slk-pill-bg, #FFFFFF)', color: 'var(--slk-pill-fg, #616061)', 'box-shadow': '0 4px 16px rgba(0,0,0,.16), 0 1px 3px rgba(0,0,0,.08)',
+        background: 'var(--slk-loadpill-bg, #FFFFFF)', color: 'var(--slk-loadpill-fg, #616061)', 'box-shadow': '0 4px 16px rgba(0,0,0,.16), 0 1px 3px rgba(0,0,0,.08)',
         'font-family': 'var(--slk-font, -apple-system, system-ui, sans-serif)', 'font-size': '12px', 'font-weight': '400',
         'line-height': '16px', 'white-space': 'nowrap', 'pointer-events': 'none', overflow: 'visible',
         opacity: '1', visibility: 'visible', 'box-sizing': 'border-box',
@@ -1942,13 +1942,13 @@ function slkLoadingEl() {
     spin.setAttribute('aria-hidden', 'true');
     for (const [k, v] of Object.entries({
         flex: '0 0 auto', width: '14px', height: '14px', 'box-sizing': 'border-box',
-        border: '2px solid rgba(29,28,29,.14)', 'border-top-color': '#4A154B', 'border-radius': '50%',
+        border: '2px solid var(--slk-loadpill-track, rgba(29,28,29,.14))', 'border-top-color': 'var(--slk-loadpill-spin, #4A154B)', 'border-radius': '50%',
         animation: 'slk-cr-spin .8s linear infinite',
     })) spin.style.setProperty(k, v, 'important');
     const text = document.createElement('div');
     text.className = 'slk-cr-t';
     text.textContent = '채팅 불러오는 중… 잠시만 기다려 주세요';
-    for (const [k, v] of Object.entries({ color: 'var(--slk-pill-fg, #616061)', 'font-size': '12px', 'font-weight': '400', 'line-height': '16px', overflow: 'hidden', 'text-overflow': 'ellipsis' }))
+    for (const [k, v] of Object.entries({ color: 'var(--slk-loadpill-fg, #616061)', 'font-size': '12px', 'font-weight': '400', 'line-height': '16px', overflow: 'hidden', 'text-overflow': 'ellipsis' }))
         text.style.setProperty(k, v, 'important');
     el.append(spin, text);
     if (!document.getElementById('slk-cr-kf')) {
@@ -2139,7 +2139,7 @@ function slkSyncStatusBar() {
     slkStatusActive = true;
     const light = body.dataset.slkHeaderView === 'chat' || body.classList.contains('slk-header-compact') || slkSplashIsVisible();
     const state = light ? 'light' : 'purple';
-    const desired = light ? (root.classList.contains('slk-dark') ? '#1a1a1a' : '#FFFFFF') : '#441848';
+    const desired = light ? (root.classList.contains('slk-dark') ? '#171717' : '#FFFFFF') : '#441848';
     if (root.dataset.slkStatusColor !== state) root.dataset.slkStatusColor = state;
     if (surface && surface.dataset.slkStatusColor !== state) surface.dataset.slkStatusColor = state;
     // Both the early loader and live view use the same metadata owner.

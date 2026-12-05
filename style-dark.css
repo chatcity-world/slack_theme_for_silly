@@ -840,7 +840,7 @@ body.slk-ui {
     }
 
     body.slk-ui .popup[open]::backdrop {
-        background: rgba(255,255,255,0.45) !important;
+        background: rgba(0,0,0,0.6) !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
     }
@@ -10343,7 +10343,7 @@ body.slk-ui #rm_extensions_block :is(#extensions_settings2) .inline-drawer:not(.
     /* 제목: 아래 그라데이션 위 작은 흰 글씨 (항상 보임) */
     body.slk-ui #Backgrounds .bg_example .BGSampleTitle {
         padding: 12px 8px 5px !important;
-        background: linear-gradient(transparent, rgba(255,255,255,0.6)) !important;
+        background: linear-gradient(transparent, rgba(0,0,0,0.7)) !important;
         border-radius: 0 0 10px 10px !important;
         color: #ffffff !important;
         font-family: var(--slk-font);
@@ -10362,7 +10362,7 @@ body.slk-ui #rm_extensions_block :is(#extensions_settings2) .inline-drawer:not(.
         width: 26px !important;
         height: 26px !important;
         border-radius: 50% !important;
-        background: rgba(255,255,255,0.35) !important;
+        background: rgba(0,0,0,0.5) !important;
         color: #ffffff !important;
         backdrop-filter: blur(8px) !important;
         -webkit-backdrop-filter: blur(8px) !important;
@@ -10384,7 +10384,7 @@ body.slk-ui #rm_extensions_block :is(#extensions_settings2) .inline-drawer:not(.
         padding: 2px !important;
         border: none !important;
         border-radius: 999px !important;
-        background: rgba(255,255,255,0.55) !important;
+        background: rgba(0,0,0,0.7) !important;
         backdrop-filter: blur(10px) !important;
         -webkit-backdrop-filter: blur(10px) !important;
     }
@@ -10413,7 +10413,7 @@ body.slk-ui #rm_extensions_block :is(#extensions_settings2) .inline-drawer:not(.
     body.slk-ui #Backgrounds .bg_folder_tile_overlay {
         color: #ffffff !important;
         font-size: 12px !important;
-        background: linear-gradient(transparent, rgba(255,255,255,0.6)) !important;
+        background: linear-gradient(transparent, rgba(0,0,0,0.7)) !important;
         border-radius: 0 0 10px 10px !important;
     }
 
@@ -11480,7 +11480,7 @@ html body.slk-ui #rm_extensions_block :is(#third_party_extension_button) > span 
         font-family: var(--slk-font) !important;
     }
     html body.slk-ui dialog.popup:where(.slk-hx28):not(.slk-z)::backdrop{
-        background: rgba(255,255,255,0.45) !important;
+        background: rgba(0,0,0,0.6) !important;
         backdrop-filter: blur(3px);
         -webkit-backdrop-filter: blur(3px);
     }
@@ -13723,7 +13723,7 @@ html body.slk-ui:not(#slk-a#slk-b#slk-c) #right-nav-panel #rm_characters_block .
         border: 0 !important;
         border-left: 0 !important;
         border-radius: 12px !important;
-        background: rgba(255,255,255,0.94) !important;
+        background: rgba(0,0,0,0.7) !important;
         background-image: none !important;
         -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
         backdrop-filter: blur(16px) saturate(160%) !important;
@@ -13854,7 +13854,7 @@ html body.slk-ui:not(#slk-a#slk-b#slk-c) #right-nav-panel #rm_characters_block .
     html body.slk-ui:not(#slk-a#slk-b#slk-c) .slk-notice {
         border: 0 !important;
         border-radius: 12px !important;
-        background: rgba(255,255,255,0.94) !important;
+        background: rgba(0,0,0,0.7) !important;
         background-image: none !important;
         -webkit-backdrop-filter: blur(16px) saturate(160%) !important;
         backdrop-filter: blur(16px) saturate(160%) !important;
@@ -15254,7 +15254,7 @@ html body.slk-ui:not(#slk-a#slk-b#slk-c) #chat .mes .tokenCounterDisplay:not(:em
 
     /* 2) 확장이 만든 팝업 = 슬랙 팝업 */
     html body.slk-ui .slk-modal-backdrop {
-        background: rgba(255,255,255,0.45) !important;
+        background: rgba(0,0,0,0.6) !important;
         -webkit-backdrop-filter: none !important;
         backdrop-filter: none !important;
     }
@@ -17270,7 +17270,7 @@ html body.slk-ui #select_chat_popup .chat_messages_num {
 /* === v1.5.4: Chat history — Slack-inspired modal, not a generic popup === */
 /* Scope all changes to the native past-chat overlay. Do not alter chat actions or other popups. */
 html body.slk-ui #shadow_select_chat_popup {
-    background: rgba(255,255,255,0.5) !important;
+    background: rgba(0,0,0,0.65) !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
     z-index: 4100 !important;
@@ -20085,7 +20085,7 @@ html > body.slk-ui #toast-container > div {
     border:0 !important;
     border-radius:12px !important;
     color:#ffffff !important;
-    background:rgba(255,255,255,0.96) !important;
+    background:rgba(0,0,0,0.7) !important;
     box-shadow:0 8px 24px rgba(0,0,0,0.352) !important;
     font:500 13px/1.45 var(--slk-font,'Spoqa Han Sans Neo',sans-serif) !important;
   }
@@ -23651,7 +23651,7 @@ html body.slk-ui:not(.slk-pc):not(#slk-a#slk-b#slk-c#slk-d#slk-e) #top-settings-
     --slk-pop-inset:20px; --slk-pop-gap:8px; --slk-pop-radius:16px;
     --slk-pop-field-radius:8px; --slk-pop-border:#403f40;
     --slk-pop-primary:#4a154b; --slk-pop-primary-hover:#622860;
-    --slk-pop-dim:rgba(255,255,255,0.45); --slk-pop-edge:24px;
+    --slk-pop-dim:rgba(0,0,0,0.6); --slk-pop-edge:24px;
   }
 }
 @media screen and (max-width:1000px) {
@@ -26262,7 +26262,7 @@ body.slk-ui #Backgrounds :is(.bg_folder_tile) .bg_folder_tile_menu {
         gap: 4px !important;
         padding: 3px !important;
         border-radius: 8px !important;
-        background: rgba(255,255,255,0.72) !important;
+        background: rgba(0,0,0,0.7) !important;
         backdrop-filter: none !important;
         -webkit-backdrop-filter: none !important;
         transform: translateY(-50%) !important;
@@ -27985,7 +27985,7 @@ html > body #slk-chat-reloading {
 /* v1.8.243 — :has() 868개를 slk-hxN 클래스로 (v1.8.244: 이름이 기존 slk-hN 상태 클래스와 겹쳐 slk-hxN 으로 바꿈) 바꿈(클래스는 slack.js slkHasClasses 가 붙임). 아이폰 사파리에서 화면이 바뀔 때마다 :has 를 다시 확인하느라 느려지던 문제 */
 /* v1.8.248 — 1.8.244 내용으로 되돌림(1.8.245~247 의 확장 팝업 키보드 대응 취소) */
 /* v1.8.249 — 다크 모드: 이 파일에서 tools/gen-dark.py 로 style-dark.css 를 만듦. 색을 바꾸면 다시 생성할 것 */
-:root { --slk-css-version: '1.8.250'; }
+:root { --slk-css-version: '1.8.251'; }
 
 /* ===== 다크 모드 파일 — style.css 에서 tools/gen-dark.py 로 자동 생성. 직접 고치지 말 것 ===== */
 html { color-scheme: dark; }
@@ -27996,14 +27996,28 @@ html {
   --slk-footer-tab-active-bg: #3b2a3d;
   --slk-footer-tab-active-fg: #f2e6f3;
   --slk-footer-tab-fg: #ababad;
-  --slk-pill-bg: #2b2d31;
-  --slk-pill-fg: #d1d2d3;
+  --slk-loadpill-bg: #2b2d31;
+  --slk-loadpill-fg: #d1d2d3;
+  --slk-loadpill-track: rgba(255,255,255,.14);
+  --slk-loadpill-spin: #d1d2d3;
 }
-/* 위에 고정되는 헤더 버튼(뒤로·제목·설정·워크스페이스)만 배경보다 살짝 밝게 */
-html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-chat-back,
-html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-chat-title,
-html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-panel-back,
-html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-ws,
-html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-header-utilities {
+/* 팝업·떠 있는 창: 라이트에선 흰 창+그림자로 구분되지만 다크에선 배경과 같은 색이라 경계가 안 보임 → 얇은 테두리 */
+html.slk-dark body.slk-ui dialog.popup,
+html.slk-dark body.slk-ui #movingDivs > div,
+html.slk-dark body.slk-ui .slk-modal,
+html.slk-dark body.slk-ui .slk-foreign-window {
+  outline: 1px solid rgba(255,255,255,.12) !important;
+  outline-offset: -1px !important;
+}
+/* 위에 고정되는 헤더 버튼(뒤로·제목·설정·워크스페이스)만 배경보다 살짝 밝게, 모두 같은 모양으로 */
+/* (채팅 헤더 규칙이 @layer slk-mobile-header-state 안의 !important 라, 같은 레이어에 넣어야 이김) */
+@layer slk-mobile-header-state {
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-chat-back,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-chat-title,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-panel-back,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-ws,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header-utilities {
   background-color: rgba(255,255,255,.08) !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25) !important;
+}
 }

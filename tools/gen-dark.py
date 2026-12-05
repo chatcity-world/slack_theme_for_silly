@@ -11,16 +11,30 @@ html {
   --slk-footer-tab-active-bg: #3b2a3d;
   --slk-footer-tab-active-fg: #f2e6f3;
   --slk-footer-tab-fg: #ababad;
-  --slk-pill-bg: #2b2d31;
-  --slk-pill-fg: #d1d2d3;
+  --slk-loadpill-bg: #2b2d31;
+  --slk-loadpill-fg: #d1d2d3;
+  --slk-loadpill-track: rgba(255,255,255,.14);
+  --slk-loadpill-spin: #d1d2d3;
 }
-/* 위에 고정되는 헤더 버튼(뒤로·제목·설정·워크스페이스)만 배경보다 살짝 밝게 */
-html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-chat-back,
-html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-chat-title,
-html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-panel-back,
-html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-ws,
-html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header #slk-header-utilities {
+/* 팝업·떠 있는 창: 라이트에선 흰 창+그림자로 구분되지만 다크에선 배경과 같은 색이라 경계가 안 보임 → 얇은 테두리 */
+html.slk-dark body.slk-ui dialog.popup,
+html.slk-dark body.slk-ui #movingDivs > div,
+html.slk-dark body.slk-ui .slk-modal,
+html.slk-dark body.slk-ui .slk-foreign-window {
+  outline: 1px solid rgba(255,255,255,.12) !important;
+  outline-offset: -1px !important;
+}
+/* 위에 고정되는 헤더 버튼(뒤로·제목·설정·워크스페이스)만 배경보다 살짝 밝게, 모두 같은 모양으로 */
+/* (채팅 헤더 규칙이 @layer slk-mobile-header-state 안의 !important 라, 같은 레이어에 넣어야 이김) */
+@layer slk-mobile-header-state {
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-chat-back,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-chat-title,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-panel-back,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-ws,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header-utilities {
   background-color: rgba(255,255,255,.08) !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,.25) !important;
+}
 }
 '''
 src=open(sys.argv[1]).read()
@@ -87,7 +101,9 @@ def dark(rl,c):
         if rl=='sh':
             if L>0.9: return fmt(255,255,255,a*0.08)   # 흰 빛 그림자 → 아주 약하게
             return fmt(0,0,0,min(1,a*1.6))             # 검은 그림자 → 조금 진하게
-        if neutral and L<0.3: return fmt(255,255,255,a)  # 검은 반투명 틴트/테두리 → 흰 반투명
+        if neutral and L<0.3:
+            if rl=='bg' and a>=0.3: return fmt(0,0,0,min(0.7,a+0.15))  # 팝업 뒤 어둡게 하는 막(딤)은 검게 유지
+            return fmt(255,255,255,a)  # 검은 반투명 틴트/테두리 → 흰 반투명
         if neutral and L>0.9:
             if rl=='tx': return fmt(255,255,255,a)
             return fmt(*PAGE_BG,a+(1-a)*0.6 if a>=0.5 else a)  # 흰 유리 → 페이지 배경과 같은 색의 유리(띠처럼 색이 달라 보이지 않게)
