@@ -552,6 +552,12 @@ function buildSlackUiExtensionSettings() {
                         <button type="button" id="slk-perf-copy" class="slk-preference-button">측정 결과 복사</button>
                         <button type="button" id="slk-perf-clear" class="slk-preference-button">지우기</button>
                     </div>
+                    <div class="slk-perf-desc" style="font-size:12px;line-height:17px;color:#616061;margin:10px 0 6px">실험(새로고침하면 원래대로): 테마 규칙 일부를 잠깐 빼고 재 봐요. 모양이 조금 깨질 수 있어요.</div>
+                    <div class="slk-header-image-options slk-perf-actions">
+                        <button type="button" class="slk-preference-button" data-slk-exp="has">실험 A</button>
+                        <button type="button" class="slk-preference-button" data-slk-exp="attr">실험 B</button>
+                        <button type="button" class="slk-preference-button" data-slk-exp="both">실험 C</button>
+                    </div>
                     <div id="slk-perf-status" role="status" aria-live="polite" hidden></div>
                 </section>
             </div>
@@ -576,6 +582,11 @@ function buildSlackUiExtensionSettings() {
             if (!n) { say('아직 측정된 게 없어요. 채팅을 하나 열고 화면이 다 뜬 뒤 다시 눌러 주세요.'); return; }
             say(await copyText(text) ? `복사했어요 (${n}번 측정). 대화창에 붙여 넣어 주세요.` : '복사하지 못했어요. 다시 눌러 주세요.');
         });
+        container.querySelectorAll('[data-slk-exp]').forEach(btn => btn.addEventListener('click', () => {
+            const kind = btn.dataset.slkExp;
+            const n = window.slkPerfExperiment?.(kind) ?? 0;
+            say(`실험 ${({ has: 'A', attr: 'B', both: 'C' })[kind]} 적용: 규칙 ${n}개를 뺐어요. 이제 지우기 → 69개짜리 채팅 열기 → 복사해 주세요.`);
+        }));
         container.querySelector('#slk-perf-clear').addEventListener('click', () => {
             window.slkPerfClear?.();
             say('측정 결과를 지웠어요.');
@@ -6571,7 +6582,7 @@ function slkConnectPromptManager() {
     }
     function begin(path) {
         if (cur) finish('다음 채팅 열기로 중단');
-        cur = { t0: now(), at: new Date().toLocaleString('ko-KR', { hour12: false }), path, marks: {}, ev: {}, render: {}, jank: { n: 0, max: 0, sum: 0 }, scripts: {}, lst: {}, cbs: {}, mos: {}, geo: { n: 0, ms: 0, by: {} }, longs: [], loafStyle: 0, loafN: 0, mesAdded: 0, lastMut: now(), lastBusy: now() };
+        cur = { t0: now(), at: new Date().toLocaleString('ko-KR', { hour12: false }) + (experiment ? ' 실험 ' + experiment : ''), path, marks: {}, ev: {}, render: {}, jank: { n: 0, max: 0, sum: 0 }, scripts: {}, lst: {}, cbs: {}, mos: {}, geo: { n: 0, ms: 0, by: {} }, longs: [], loafStyle: 0, loafN: 0, mesAdded: 0, lastMut: now(), lastBusy: now() };
         watchChat();
         cancelAnimationFrame(rafId); rafId = rawRaf(frame);
         clearInterval(quietTimer);
@@ -6789,6 +6800,32 @@ function slkConnectPromptManager() {
         cur.moTotal = (cur.moTotal || 0) + d;
     };
     window.__slkPerf = { begin, mark, response, finish, on: () => !!cur, mo: moRec };
+    // v1.8.241: 실험 — 테마 CSS 에서 특정 종류의 선택자만 잠깐 빼기(새로고침하면 원래대로)
+    let experiment = '';
+    window.slkPerfExperiment = (kind) => {
+        const re = kind === 'has' ? /:has\(/ : kind === 'attr' ? /\[class[*^$~|]?=/ : /:has\(|\[class[*^$~|]?=/;
+        let removed = 0;
+        const split = (sel) => { const out = []; let d = 0, st = 0; for (let i = 0; i < sel.length; i++) { const c = sel[i]; if (c === '(' || c === '[') d++; else if (c === ')' || c === ']') d--; else if (c === ',' && !d) { out.push(sel.slice(st, i)); st = i + 1; } } out.push(sel.slice(st)); return out; };
+        const walk = (list) => {
+            for (let i = list.cssRules.length - 1; i >= 0; i--) {
+                const r = list.cssRules[i];
+                if (r.cssRules && !(r instanceof CSSStyleRule)) { walk(r); continue; }
+                if (!(r instanceof CSSStyleRule)) continue;
+                const sels = split(r.selectorText);
+                const keep = sels.filter(x => !re.test(x));
+                if (keep.length === sels.length) continue;
+                removed += sels.length - keep.length;
+                if (!keep.length) list.deleteRule(i); else r.selectorText = keep.join(',');
+            }
+        };
+        for (const sh of document.styleSheets) {
+            const href = sh.href || '';
+            if (!/slack_theme_for_silly\/style\.css/.test(href)) continue;
+            try { walk(sh); } catch (e) { console.error('[Slack UI] experiment', e); }
+        }
+        experiment = (experiment ? experiment + '+' : '') + ({ has: 'A(:has 뺌)', attr: 'B([class*=] 뺌)', both: 'C(둘 다 뺌)' })[kind] + ` ${removed}개`;
+        return removed;
+    };
     window.slkPerfCount = () => runs.length + (cur ? 1 : 0);
     window.slkPerfClear = () => { runs = []; save(); };
     window.slkPerfReport = () => {
