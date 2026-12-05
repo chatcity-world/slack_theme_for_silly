@@ -4470,6 +4470,80 @@ function slkObserveChatContent(callback) {
 // v1.4.80 — Keep the original swipe controls in ONE parent, avoiding
 // competing absolute/grid positioning of .swipe_left versus .swipeRightBlock.
 // The original elements are moved, NOT cloned; SillyTavern handlers survive.
+// v1.8.238 — 근본 속도 개선: 화면 밖 메시지는 브라우저가 모양 계산·배치를 건너뛰게(content-visibility).
+// 테마 상태가 바뀌거나 다른 확장이 화면을 건드려 전체를 다시 계산할 때, 보이는 메시지만 계산함.
+// 높이는 한 번 그려진 실제 높이를 적어 둬서 스크롤이 튀지 않게 함.
+(function slkMessageContentVisibility() {
+    try { if (!CSS.supports('content-visibility', 'auto')) return; } catch (_) { return; }
+    const pending = new Set();
+    let scheduled = false;
+    const remeasure = new Set();
+    const apply = () => {
+        scheduled = false;
+        if (!document.body?.classList.contains('slk-ui')) { pending.clear(); remeasure.clear(); return; }
+        // 건너뛰는 동안 내용이 바뀐 메시지(이미지 로드·확장이 붙인 것 등)는 잠깐 그려서 높이를 다시 잼
+        const chatEl = document.getElementById('chat');
+        const stale = chatEl ? [...remeasure].filter(m => m.isConnected && m.style.contentVisibility === 'auto' && offscreen(m, chatEl)) : [];
+        for (const m of stale) { m.style.setProperty('content-visibility', 'visible', 'important'); pending.add(m); }
+        remeasure.clear();
+        const list = [];
+        for (const m of pending) if (m.isConnected && (!m.style.contentVisibility || m.style.contentVisibility === 'visible')) list.push(m);
+        pending.clear();
+        if (!list.length) return;
+        // contain-intrinsic-block-size 는 안쪽(content) 높이라 위아래 여백·테두리를 뺌
+        const heights = list.map(m => {
+            const h = m.offsetHeight;
+            if (!h) return -1;
+            const cs = getComputedStyle(m);
+            return h - (parseFloat(cs.paddingTop) || 0) - (parseFloat(cs.paddingBottom) || 0) - (parseFloat(cs.borderTopWidth) || 0) - (parseFloat(cs.borderBottomWidth) || 0);
+        });
+        list.forEach((m, i) => {
+            if (!(heights[i] >= 0)) return; // 읽기는 위에서 한 번에 끝냄(쓰고 나서 다시 읽으면 배치 계산이 반복됨)
+            // #chat 은 세로 flex 라, 건너뛴 메시지가 줄어들지 않게 flex-shrink 0 (보이는 메시지는 원래도 안 줄어듦)
+            m.style.setProperty('flex-shrink', '0', 'important');
+            m.style.setProperty('contain-intrinsic-block-size', `auto ${heights[i]}px`, 'important');
+            m.style.setProperty('content-visibility', 'auto', 'important');
+        });
+    };
+    const queue = (m) => {
+        pending.add(m);
+        if (!scheduled) { scheduled = true; requestAnimationFrame(apply); }
+    };
+    const offscreen = (m, chat) => {
+        const r = m.getBoundingClientRect(), c = chat.getBoundingClientRect();
+        return r.bottom < c.top - 50 || r.top > c.bottom + 50;
+    };
+    const touch = (m) => {
+        if (!m.style.contentVisibility || m.style.contentVisibility === 'visible') return;
+        remeasure.add(m); // 화면 안인지는 다음 프레임에 한 번에 확인(입력·스트리밍 중 강제 배치 계산을 피함)
+        if (!scheduled) { scheduled = true; requestAnimationFrame(apply); }
+    };
+    const start = () => {
+        const chat = document.getElementById('chat');
+        if (!chat) { setTimeout(start, 500); return; }
+        chat.querySelectorAll(':scope > .mes').forEach(queue);
+        new MutationObserver(list => {
+            for (const rec of list) {
+                if (rec.target === chat) { for (const n of rec.addedNodes) if (n.nodeType === 1 && n.classList?.contains('mes')) queue(n); continue; }
+                const m = rec.target.nodeType === 1 ? rec.target.closest?.('#chat > .mes') : rec.target.parentElement?.closest?.('#chat > .mes');
+                if (m) touch(m);
+            }
+        }).observe(chat, { childList: true, subtree: true, characterData: true });
+        // 이미지 등이 늦게 로드되면 높이가 바뀜
+        chat.addEventListener('load', e => { const m = e.target?.closest?.('#chat > .mes'); if (m) touch(m); }, true);
+        // 폭이 바뀌면(화면 회전·PC 창 크기) 다시 잼
+        let lastW = chat.clientWidth;
+        new ResizeObserver(() => {
+            const w = chat.clientWidth;
+            if (!w || Math.abs(w - lastW) < 1) return;
+            lastW = w;
+            chat.querySelectorAll(':scope > .mes').forEach(m => { if (m.style.contentVisibility) { m.style.setProperty('content-visibility', 'visible', 'important'); queue(m); } });
+        }).observe(chat);
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+    else start();
+})();
+
 (function slkGroupNativeSwipeControls() {
     const isEnabled = () => document.body.classList.contains('slk-ui');
     const syncMessage = (mes, enabled) => {
@@ -6420,6 +6494,32 @@ function slkConnectPromptManager() {
     try { const old = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(old)) runs = old.slice(-5); } catch (_) {}
     const save = () => { try { localStorage.setItem(KEY, JSON.stringify(runs.slice(-5))); } catch (_) {} };
     let cur = null, rafId = 0, quietTimer = 0, capTimer = 0, mo = null;
+    const rawRaf = window.requestAnimationFrame.bind(window);
+    // v1.8.238: 타이머·프레임 콜백 중 100ms 넘게 붙잡는 것 기록(측정 중일 때만)
+    const slowCb = (kind, fn, ctxThis, args) => {
+        const t = now();
+        try { return fn.apply(ctxThis, args); }
+        finally {
+            const d = now() - t;
+            if (cur && d > 100) {
+                let src = '';
+                try { src = labelOf(fn); } catch (_) {}
+                const k = kind + ' ← ' + src;
+                const e = cur.cbs[k] || (cur.cbs[k] = { n: 0, ms: 0, max: 0, at: Math.round(t - cur.t0) });
+                e.n++; e.ms += d; e.max = Math.max(e.max, d);
+            }
+        }
+    };
+    for (const [name, kind] of [['setTimeout', '타이머'], ['setInterval', '반복 타이머'], ['requestAnimationFrame', '프레임']]) {
+        const orig = window[name];
+        if (typeof orig !== 'function' || orig.__slkPerf) continue;
+        const w = function (fn, ...rest) {
+            if (typeof fn !== 'function') return orig.call(window, fn, ...rest);
+            return orig.call(window, function () { return cur ? slowCb(kind, fn, this, arguments) : fn.apply(this, arguments); }, ...rest);
+        };
+        w.__slkPerf = true;
+        try { window[name] = w; } catch (_) {}
+    }
     const short = (u) => {
         u = String(u || '');
         const m = u.match(/extensions\/(?:third-party\/)?([^/?#]+)/);
@@ -6432,9 +6532,10 @@ function slkConnectPromptManager() {
         if (cur.lastFrame) {
             const gap = ts - cur.lastFrame;
             if (gap > 50) { cur.jank.n++; cur.jank.sum += gap; cur.jank.max = Math.max(cur.jank.max, gap); cur.lastBusy = now(); }
+            if (gap > 250) { cur.longs.push([Math.round(cur.lastFrame - cur.t0), Math.round(gap)]); cur.longs.sort((a, b) => b[1] - a[1]); cur.longs.length = Math.min(cur.longs.length, 8); }
         }
         cur.lastFrame = ts;
-        rafId = requestAnimationFrame(frame);
+        rafId = rawRaf(frame);
     }
     function measureRender(kind) {
         if (!cur) return;
@@ -6463,9 +6564,9 @@ function slkConnectPromptManager() {
     }
     function begin(path) {
         if (cur) finish('다음 채팅 열기로 중단');
-        cur = { t0: now(), at: new Date().toLocaleString('ko-KR', { hour12: false }), path, marks: {}, ev: {}, render: {}, jank: { n: 0, max: 0, sum: 0 }, scripts: {}, loafStyle: 0, loafN: 0, mesAdded: 0, lastMut: now(), lastBusy: now() };
+        cur = { t0: now(), at: new Date().toLocaleString('ko-KR', { hour12: false }), path, marks: {}, ev: {}, render: {}, jank: { n: 0, max: 0, sum: 0 }, scripts: {}, lst: {}, cbs: {}, longs: [], loafStyle: 0, loafN: 0, mesAdded: 0, lastMut: now(), lastBusy: now() };
         watchChat();
-        cancelAnimationFrame(rafId); rafId = requestAnimationFrame(frame);
+        cancelAnimationFrame(rafId); rafId = rawRaf(frame);
         clearInterval(quietTimer);
         quietTimer = setInterval(() => {
             if (!cur) return;
@@ -6493,11 +6594,50 @@ function slkConnectPromptManager() {
         try {
             const ctx = window.SillyTavern?.getContext?.();
             r.msgs = Array.isArray(ctx?.chat) ? ctx.chat.length : undefined;
+            if (Array.isArray(ctx?.chat)) {
+                const t = now();
+                r.chatKB = Math.round(JSON.stringify(ctx.chat).length / 1024);
+                let sw = 0, extraKB = 0;
+                for (const m of ctx.chat) { sw += Array.isArray(m?.swipes) ? m.swipes.length : 0; }
+                try { extraKB = Math.round(JSON.stringify(ctx.chat.map(m => m?.extra || null)).length / 1024); } catch (_) {}
+                r.swipes = sw; r.extraKB = extraKB; r.sizeMs = Math.round(now() - t);
+            }
         } catch (_) {}
         try { r.chatNodes = document.getElementById('chat')?.getElementsByTagName('*').length; r.allNodes = document.getElementsByTagName('*').length; } catch (_) {}
         try { r.mesShown = document.querySelectorAll('#chat .mes').length; } catch (_) {}
         delete r.lastFrame; delete r.lastMut; delete r.lastBusy; delete r.t0;
         runs.push(r); runs = runs.slice(-5); save();
+    }
+    const labels = new WeakMap();
+    function labelOf(fn) {
+        let l = labels.get(fn);
+        if (l) return l;
+        let src = '';
+        try { src = Function.prototype.toString.call(fn).replace(/\s+/g, ' '); } catch (_) {}
+        l = ((fn.name ? fn.name + ' ' : '') + src.slice(0, 110)).trim() || '(이름 없음)';
+        labels.set(fn, l);
+        return l;
+    }
+    let activeLabel = '';
+    function timedListener(fn, name, run) {
+        if (typeof fn !== 'function') return fn;
+        return function () {
+            const key = name + ' ← ' + labelOf(fn);
+            const t = now(), prev = activeLabel;
+            activeLabel = key;
+            const rec = (sync, total) => {
+                const e = run.lst[key] || (run.lst[key] = { n: 0, sync: 0, total: 0 });
+                if (sync != null) { e.n++; e.sync += sync; }
+                if (total != null) e.total += total;
+            };
+            let out;
+            try { out = fn.apply(this, arguments); }
+            finally { activeLabel = prev; }
+            const sync = now() - t;
+            if (out && typeof out.then === 'function') { rec(sync, null); return Promise.resolve(out).finally(() => rec(null, now() - t)); }
+            rec(sync, sync);
+            return out;
+        };
     }
     // 이벤트 처리 시간(실리태번 + 모든 확장의 리스너 합)
     function hookEmit() {
@@ -6515,8 +6655,13 @@ function slkConnectPromptManager() {
                 if (!cur) return orig.apply(this, arguments);
                 const t = now(), run = cur;
                 const rec = (d) => { const e = run.ev[name] || (run.ev[name] = { n: 0, ms: 0, max: 0 }); e.n++; e.ms += d; e.max = Math.max(e.max, d); };
+                // v1.8.238: 리스너(실리태번·각 확장)마다 시간 재기 — emit 이 시작할 때 목록을 복사하므로 그 순간만 감싼 목록으로 바꿔 둠
+                const list = this.events?.[name];
+                const swap = Array.isArray(list) && list.length;
+                if (swap) this.events[name] = list.map(fn => timedListener(fn, name, run));
                 let out;
-                try { out = orig.apply(this, arguments); } catch (e) { rec(now() - t); throw e; }
+                try { out = orig.apply(this, arguments); } catch (e) { if (swap && this.events[name] !== list) this.events[name] = list; rec(now() - t); throw e; }
+                if (swap) this.events[name] = list;
                 if (out && typeof out.then === 'function') return out.finally(() => rec(now() - t));
                 rec(now() - t);
                 return out;
@@ -6558,6 +6703,18 @@ function slkConnectPromptManager() {
         L.push('시간표(요청 시작부터): ' + Object.entries(r.marks).sort((a, b) => a[1] - b[1]).map(([k, v]) => `${k} ${v}`).join(' → '));
         const ev = Object.entries(r.ev).sort((a, b) => b[1].ms - a[1].ms).slice(0, 10);
         if (ev.length) L.push('이벤트 처리(실리태번+확장): ' + ev.map(([k, v]) => `${k} ${v.n}회 ${ms(v.ms)}${v.n > 1 ? ` (최대 ${ms(v.max)})` : ''}`).join(', '));
+        if (r.chatKB != null) L.push(`채팅 데이터: ${r.chatKB}KB (그중 extra ${r.extraKB}KB), 스와이프 합 ${r.swipes}개`);
+        const ls = Object.entries(r.lst || {}).filter(([, v]) => v.sync >= 5 || v.total >= 20).sort((a, b) => Math.max(b[1].sync, b[1].total) - Math.max(a[1].sync, a[1].total)).slice(0, 12);
+        if (ls.length) {
+            L.push('리스너별(바로 실행 / 끝날 때까지):');
+            for (const [k, v] of ls) L.push(`  ${ms(v.sync)} / ${ms(v.total)}${v.n > 1 ? ` (${v.n}회)` : ''}  ${k}`);
+        }
+        const cb = Object.entries(r.cbs || {}).sort((a, b) => b[1].ms - a[1].ms).slice(0, 8);
+        if (cb.length) {
+            L.push('100ms 넘게 붙잡은 타이머·프레임 콜백:');
+            for (const [k, v] of cb) L.push(`  ${ms(v.ms)}${v.n > 1 ? ` (${v.n}회, 최대 ${ms(v.max)})` : ''} @${v.at}  ${k}`);
+        }
+        if (r.longs?.length) L.push('긴 멈춤(시작 시각: 길이): ' + r.longs.slice().sort((a, b) => a[0] - b[0]).map(([a, g]) => `${a}: ${ms(g)}`).join(', '));
         const rd = Object.entries(r.render);
         if (rd.length) L.push('모양 계산+배치: ' + rd.map(([k, v]) => `${k} ${v.n}회 ${ms(v.ms)} (최대 ${ms(v.max)})`).join(', '));
         L.push(`화면 멈춤(50ms 넘는 프레임): ${r.jank.n}번, 합 ${ms(r.jank.sum)}, 가장 긴 것 ${ms(r.jank.max)}`);
