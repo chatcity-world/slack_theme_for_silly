@@ -4582,14 +4582,19 @@ function slkObserveChatContent(callback) {
     const pending = new Set();
     let scheduled = false;
     const remeasure = new Set();
-    // v1.8.245: 확장 팝업(테마가 slk-foreign-modal-open 을 붙이는 창)이 떠 있는 동안은 건너뛰기를 끔.
-    // 아이폰에서 그 팝업 위로 채팅 글자가 비쳐 보이고, 입력칸을 눌러도 키보드가 안 올라오던 문제.
-    const paused = () => document.documentElement.classList.contains('slk-foreign-modal-open');
-    let wasPaused = false;
-    new MutationObserver(() => {
-        const p = paused();
-        if (p === wasPaused) return;
-        wasPaused = p;
+    // v1.8.245~246: 확장 팝업의 입력칸에 글자를 넣는 동안만 건너뛰기를 끔.
+    // 아이폰에서 그때 팝업 위로 채팅 글자가 비쳐 보이고 키보드가 안 올라오던 문제.
+    // (1.8.245 는 팝업이 '떠 있다'고 판단되는 동안 계속 꺼서, 늘 떠 있는 확장 창이 있으면 느려졌음)
+    const typingField = () => {
+        const ae = document.activeElement;
+        return !!ae?.matches?.('input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]),textarea,[contenteditable=""],[contenteditable="true"]') &&
+            !!ae.closest?.('.slk-foreign-window,.slk-modal,.slk-foreign-overlay');
+    };
+    let isPaused = false;
+    const paused = () => isPaused;
+    const setPaused = (p) => {
+        if (p === isPaused) return;
+        isPaused = p;
         const chat = document.getElementById('chat');
         if (!chat) return;
         if (p) {
@@ -4597,7 +4602,9 @@ function slkObserveChatContent(callback) {
         } else {
             chat.querySelectorAll(':scope > .mes').forEach(queue);
         }
-    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+    };
+    document.addEventListener('focusin', () => { if (typingField()) setPaused(true); }, true);
+    document.addEventListener('focusout', () => setTimeout(() => setPaused(typingField()), 0), true);
     const apply = () => {
         scheduled = false;
         if (!document.body?.classList.contains('slk-ui')) { pending.clear(); remeasure.clear(); return; }
