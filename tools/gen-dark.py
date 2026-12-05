@@ -16,23 +16,21 @@ html {
   --slk-loadpill-track: rgba(255,255,255,.14);
   --slk-loadpill-spin: #d1d2d3;
 }
-/* 팝업·떠 있는 창: 라이트에선 흰 창+그림자로 구분되지만 다크에선 배경과 같은 색이라 경계가 안 보임 → 얇은 테두리 */
-html.slk-dark body.slk-ui dialog.popup,
-html.slk-dark body.slk-ui #movingDivs > div,
-html.slk-dark body.slk-ui .slk-modal,
-html.slk-dark body.slk-ui .slk-foreign-window {
-  outline: 1px solid rgba(255,255,255,.12) !important;
-  outline-offset: -1px !important;
+/* 팝업·떠 있는 창: 라이트에선 흰 창+그림자로 구분되지만 다크에선 배경과 같은 색이라 경계가 안 보임
+   → 창 바탕을 한 단계 밝게(--slk-surface 를 쓰는 안쪽도 같이) + 얇은 밝은 테두리 */
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f) dialog.popup,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f) #movingDivs > div,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f) .slk-modal,
+html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f) .slk-foreign-window {
+  --slk-surface: #222224;
+  background-color: #222224 !important;
+  box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 18px 48px rgba(0,0,0,.55) !important;
 }
-/* 위에 고정되는 헤더 버튼(뒤로·제목·설정·워크스페이스)만 배경보다 살짝 밝게, 모두 같은 모양으로 */
-/* (채팅 헤더 규칙이 @layer slk-mobile-header-state 안의 !important 라, 같은 레이어에 넣어야 이김) */
+/* 채팅 헤더의 떠 있는 버튼 그림자: 진한 검은 번짐 대신 옅게 (채팅 헤더 규칙이 @layer 안이라 같은 레이어에) */
 @layer slk-mobile-header-state {
 html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-chat-back,
 html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-chat-title,
-html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-panel-back,
-html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-ws,
 html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-header-utilities {
-  background-color: rgba(255,255,255,.08) !important;
   box-shadow: 0 4px 16px rgba(0,0,0,.25) !important;
 }
 }
@@ -106,7 +104,9 @@ def dark(rl,c):
             return fmt(255,255,255,a)  # 검은 반투명 틴트/테두리 → 흰 반투명
         if neutral and L>0.9:
             if rl=='tx': return fmt(255,255,255,a)
-            return fmt(*PAGE_BG,a+(1-a)*0.6 if a>=0.5 else a)  # 흰 유리 → 페이지 배경과 같은 색의 유리(띠처럼 색이 달라 보이지 않게)
+            if a>=0.5: return fmt(*PAGE_BG,a+(1-a)*0.6)  # 진한 흰 유리(헤더 뒤 띠 등) → 페이지 배경과 같은 색
+            if a>=0.05: return fmt(255,255,255,min(a,0.08))  # 옅은 흰 유리(떠 있는 버튼) → 배경보다 살짝 밝게
+            return fmt(*PAGE_BG,a)
         # 색 있는 반투명: 그대로(조금 밝게)
         L2=max(L,0.6) if rl=='tx' else L
         r2,g2,b2=from_oklab(L2,A,B); return fmt(r2,g2,b2,a)
