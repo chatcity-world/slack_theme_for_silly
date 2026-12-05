@@ -26,24 +26,17 @@ const MutationObserver = (() => {
                     deferred.set(observer, job);
                     return;
                 }
-                // v1.8.240: 속도 측정 중이면 Slack UI 감시자마다 걸린 시간 기록
-                const perf = window.__slkPerf;
-                if (perf?.on?.()) {
-                    const t = performance.now();
-                    try { callback(records, observer); } finally { perf.mo(callback, performance.now() - t, records.length); }
-                    return;
-                }
                 callback(records, observer);
             });
         }
         disconnect() { deferred.delete(this); return super.disconnect(); }
     };
 })();
-// v1.8.243 — 아이폰 사파리 속도: 테마 CSS 의 :has() 를 모두 클래스(slk-hN)로 바꿈.
+// v1.8.243 — 아이폰 사파리 속도: 테마 CSS 의 :has() 를 모두 클래스(slk-hxN)로 바꿈. (slk-hN 은 예전부터 있던 body/html 상태 클래스라 이름을 따로 씀)
 // 사파리는 화면이 조금 바뀔 때마다 :has() 규칙을 그 자리에서 다시 확인해서, 메시지를 많이 건드리는 작업이
 // 수십 배 느려졌음(69개 채팅 17초 → :has 빼면 0.9초). 같은 조건을 여기서 한 프레임에 한 번만 계산해 클래스로 붙임.
 (function slkHasClasses() {
-    const RULES = [["slk-h0", ".drawer:has(.drawer-icon.openIcon)"], ["slk-h1", ".recentChat:has(+ .showMoreChats)"], ["slk-h2", "li.completion_prompt_manager_prompt:has(.drag-handle.ui-sortable-handle)"], ["slk-h3", ".range-block:has(> .editor_maximize)"], ["slk-h4", ".checkbox_label:has(> input[type=\"radio\"])"], ["slk-h5", ".wide100p:has(#connection_profiles)"], ["slk-h6", ".flex-container:has(> label[for=\"vertexai_auth_mode\"])"], ["slk-h7", ".flex-container:has(> .manage-api-keys)"], ["slk-h8", ".flex-container:has(> .api_button)"], ["slk-h9", ".flex-container:has(> #connection_profiles)"], ["slk-h10", ".inline-drawer:has(> .inline-drawer-toggle .inline-drawer-icon.up)"], ["slk-h11", ".flex-container:has(> select[data-preset-manager-for])"], ["slk-h12", ".flex-container:has(> .flexAuto)"], ["slk-h13", ".flex-container:has(> .flex1 > textarea)"], ["slk-h14", ".flex-container:has(> .flex1 > div > textarea)"], ["slk-h15", ".flex-container.alignItemsBaseline:has(> .checkbox_label)"], ["slk-h16", ".range-block:has(> .inline-drawer)"], ["slk-h17", ".world_entry:has(.killSwitch.fa-toggle-off)"], ["slk-h18", ".world_entry_thin_controls:has(> .killSwitch)"], ["slk-h19", ".world_entry_form_control:has(input[name=\"automationId\"])"], ["slk-h20", ".flex-container:has(> h4)"], ["slk-h21", ".flex-container:has(#extensions_url)"], ["slk-h22", "#send_form:has(#send_textarea:not(:placeholder-shown))"], ["slk-h23", ".flex-container:has(> label[for=\"swipes-checkbox\"])"], ["slk-h24", ".flex-container:has(> #movingUIModeCheckBlock)"], ["slk-h25", ".flex-container:has(.neo-range-slider)"], ["slk-h26", ".flexBasis48p:has(> .neo-range-slider)"], ["slk-h27", ".avatar_container_states:has(.menu_button:not(.slk-inl-none))"], ["slk-h28", "dialog.popup:has(.extensions_info:not(:where(.regex_editor *)))"], ["slk-h29", ".world_entry_form_control:has(> input[name=\"depth\"].slk-inl-vhidden)"], ["slk-h30", ".world_entry_form_control:has(> input[name=\"depth\"]:disabled)"], ["slk-h31", ".world_entry_form_control:has(> input[name=\"depth\"])"], ["slk-h32", ".world_entry_form_control:has(select[name=\"useGroupScoring\"])"], ["slk-h33", ".world_entry_form_control:has(input[name=\"delayUntilRecursionLevel\"])"], ["slk-h34", ".flex-container:has(> .user_stats_button)"], ["slk-h35", "#HotSwapWrapper:has(.avatar, img)"], ["slk-h36", "div:has(.toast-title)"], ["slk-h37", "label.slk-x-switch-label:has(> input[type=\"checkbox\"]:checked)"], ["slk-h38", ".mes:has(#curEditTextarea)"], ["slk-h39", "a:has(> .fa-circle-question)"], ["slk-h40", ".notes-link:has(.note-link-span)"], ["slk-h41", ".inline-drawer:has(#creator_notes_spoiler, #creator_notes_empty)"], ["slk-h42", ".mes:has(.timestamp:not(:empty))"], ["slk-h43", "div:has(> h4.standoutHeader)"], ["slk-h44", "div:has(> :is(b, strong, h4, h5):first-child + :is(div, p, span))"], ["slk-h45", "section:has(> :is(b, strong, h4, h5):first-child + :is(div, p, span))"], ["slk-h46", "div:has(> select[data-preset-manager-for])"], ["slk-h47", "div:has(> :is(h4, h3).standoutHeader)"], ["slk-h48", "#PersonaManagement:has(#user_avatar_block.gridView)"], ["slk-h49", "#rm_print_characters_pagination:has(#bulkEditButton.bulk_edit_mode)"], ["slk-h50", "*:has(> i:only-child)"], ["slk-h51", "*:has(> svg:only-child)"], ["slk-h52", "div:has(> :is(input, textarea, button, .menu_button))"], ["slk-h53", "section:has(> :is(input, textarea, button, .menu_button))"], ["slk-h54", "button.menu_button:has(.fa-box-open)"], ["slk-h55", "button.menu_button:has(.fa-chevron-up)"], ["slk-h56", "*:has(#completion_prompt_manager_popup_entry_form_injection_trigger)"], ["slk-h57", "*:has(#completion_prompt_manager_popup_entry_form_injection_position)"], ["slk-h58", "dialog:has(#loader)"], ["slk-h59", "dialog.popup:has(input[name=\"exclude\"])"], ["slk-h60", ".flex-container.flexFlowColumn.flexNoGap:has(> label.checkbox_label)"], ["slk-h61", ".flex-container.flexFlowColumn:has(> label.checkbox_label)"], ["slk-h62", "label.checkbox_label:has(input:checked)"], ["slk-h63", "button:has(+ .popup-button-ok)"], ["slk-h64", ".flex-container:has(> #extensions_url)"], ["slk-h65", ".flex-container.wide100p:has(> #extensions_url)"], ["slk-h66", ".popup-controls:has(> .popup-button-custom)"], ["slk-h67", ".select2-selection__rendered:has(.select2-selection__choice)"], ["slk-h68", "#completion_prompt_manager_popup.slk-prompt-portal:has(> #completion_prompt_manager_popup_inspect.slk-inl-flex)"], ["slk-h69", "dialog.popup:has(.popup-button-custom)"], ["slk-h70", "button:has(> :is(i,svg):only-child)"], ["slk-h71", "input:has(> :is(i,svg):only-child)"], ["slk-h72", ".menu_button:has(> :is(i,svg):only-child)"], ["slk-h73", ".flex-container:has(> label)"], ["slk-h74", ".flex-container:has(> :is(input,select,textarea))"], ["slk-h75", ".popup:has(> .popup-body)"], ["slk-h76", "*:has(#loader)"], ["slk-h77", ".slk-modal:has(#loader)"], ["slk-h78", "*:has(.extensions_info:not(:where(.regex_editor *)),input[name=\"exclude\"])"], ["slk-h79", "*:has(.maximized_textarea)"], ["slk-h80", "*:has(> :is(i,svg):only-child)"], ["slk-h81", ".drawer-content#WorldInfo:has(> .flex-container.alignitemscenter.gap10px > h3,> h3)"], ["slk-h82", "*:has(> :is(h2,h3,h4))"], ["slk-h83", "*:has(> .user_stats_button)"], ["slk-h84", "a:has(> :is(.fa-circle-question,.fa-question-circle,.note-link-span))"], ["slk-h85", ".notes-link:has(> :is(.fa-circle-question,.fa-question-circle,.note-link-span))"], ["slk-h86", "h3:has(> a.notes-link)"], ["slk-h87", ".wide100p:has(> .flex-container > #connection_profiles)"], ["slk-h88", "div:has(>select)"], ["slk-h89", ".select2-dropdown:has(#select2-world_editor_select-results)"], ["slk-h90", "#CharListButtonAndHotSwaps:has(> .slk-char-header-actions)"], ["slk-h91", "*:has(#loader,.cropper-container)"], ["slk-h92", ".flex-container:has(>#open_regex_editor)"], ["slk-h93", "label[for=\"regex_bulk_edit\"]:has(#regex_bulk_edit:checked)"], ["slk-h94", ".flex-container:has(>#regex_presets)"], ["slk-h95", ".regex-script-label:has(.disable_regex:checked)"], ["slk-h96", ".regex-script-label:has(input[name=\"regex_expand\"]:checked)"], ["slk-h97", ".regex_settings:has(#regex_bulk_edit:checked)"], ["slk-h98", "label.checkbox:has(>.disable_regex)"], ["slk-h99", "*:has(.enable_scoped:checked)"], ["slk-h100", ".inline-drawer-toggle:has(> .inline-drawer-icon.up)"], ["slk-h101", "dialog.popup:has(.regex_editor,.regex-debugger-container,input[name=\"regex_import_target\"])"], ["slk-h102", ".flex-container:has(> .wi-enter-footer-text)"], ["slk-h103", ".flex-container:has(input[name=\"min_depth\"])"], ["slk-h104", "label:has(> select[name=\"substitute_regex\"])"], ["slk-h105", "label:has(> input:is([type=\"checkbox\"],[type=\"radio\"]))"], ["slk-h106", "label:has(>input[name=\"regex_import_target\"])"], ["slk-h107", "label:has(>input:is([type=\"checkbox\"],[type=\"radio\"]):checked)"], ["slk-h108", "label:has(>input[name=\"regex_import_target\"]:checked)"], ["slk-h109", ".inline-drawer-toggle:has(:is(#character_names_display,#continue_postfix_display))"], ["slk-h110", "label.checkbox_label:has(> input[type=\"checkbox\"])"], ["slk-h111", ".range-block:has(> #logit_bias_openai)"], ["slk-h112", ".flex-container:has(> label > :is(#reasoning_auto_parse,#reasoning_add_to_prompts))"], ["slk-h113", "label:has(> :is(#reasoning_auto_parse,#reasoning_auto_expand,#reasoning_show_hidden,#reasoning_add_to_prompts))"], ["slk-h114", ".flex-container:has(> #reasoning_max_additions)"], ["slk-h115", ".inline-drawer:has(> .inline-drawer-toggle :is(#character_names_display,#continue_postfix_display))"], ["slk-h116", ".range-block:has(> label.checkbox_label > input[type=\"checkbox\"])"], ["slk-h117", "dialog.popup:has(#extension_branch_name, .popup-content [data-i18n=\"Enter the Git URL of the extension to install\"])"], ["slk-h118", "#right-nav-panel[data-slk-view=\"group\"]:has(#rm_group_submit:not(.slk-inl-none))"], ["slk-h119", "#rm_PinAndTabs:has(#rm_button_selected_ch h2:not(:empty))"], ["slk-h120", "#avatar-and-name-block:has(> #name_div:not(.displayNone):not([hidden]):not(.slk-inl-none))"], ["slk-h121", "small:has(#result_info_permanent_tokens)"], ["slk-h122", "#wiTopBlock:has(#slk-wi-dd.is-open)"], ["slk-h123", "#WIMultiSelector:has(#slk-wi-dd.is-open)"], ["slk-h124", ".range-block-range:has(#slk-wi-dd.is-open)"], ["slk-h125", "#wi-holder:has(#slk-wi-dd.is-open)"], ["slk-h126", "#nonQRFormItems:has(> #rightSendForm > #send_but:is(.displayNone,[hidden],[style*=\"display: none\"],[style*=\"display:none\"]))"], ["slk-h127", ".flex-container:has(> label[for$=\"_interval\"])"]];
+    const RULES = [["slk-hx0", ".drawer:has(.drawer-icon.openIcon)"], ["slk-hx1", ".recentChat:has(+ .showMoreChats)"], ["slk-hx2", "li.completion_prompt_manager_prompt:has(.drag-handle.ui-sortable-handle)"], ["slk-hx3", ".range-block:has(> .editor_maximize)"], ["slk-hx4", ".checkbox_label:has(> input[type=\"radio\"])"], ["slk-hx5", ".wide100p:has(#connection_profiles)"], ["slk-hx6", ".flex-container:has(> label[for=\"vertexai_auth_mode\"])"], ["slk-hx7", ".flex-container:has(> .manage-api-keys)"], ["slk-hx8", ".flex-container:has(> .api_button)"], ["slk-hx9", ".flex-container:has(> #connection_profiles)"], ["slk-hx10", ".inline-drawer:has(> .inline-drawer-toggle .inline-drawer-icon.up)"], ["slk-hx11", ".flex-container:has(> select[data-preset-manager-for])"], ["slk-hx12", ".flex-container:has(> .flexAuto)"], ["slk-hx13", ".flex-container:has(> .flex1 > textarea)"], ["slk-hx14", ".flex-container:has(> .flex1 > div > textarea)"], ["slk-hx15", ".flex-container.alignItemsBaseline:has(> .checkbox_label)"], ["slk-hx16", ".range-block:has(> .inline-drawer)"], ["slk-hx17", ".world_entry:has(.killSwitch.fa-toggle-off)"], ["slk-hx18", ".world_entry_thin_controls:has(> .killSwitch)"], ["slk-hx19", ".world_entry_form_control:has(input[name=\"automationId\"])"], ["slk-hx20", ".flex-container:has(> h4)"], ["slk-hx21", ".flex-container:has(#extensions_url)"], ["slk-hx22", "#send_form:has(#send_textarea:not(:placeholder-shown))"], ["slk-hx23", ".flex-container:has(> label[for=\"swipes-checkbox\"])"], ["slk-hx24", ".flex-container:has(> #movingUIModeCheckBlock)"], ["slk-hx25", ".flex-container:has(.neo-range-slider)"], ["slk-hx26", ".flexBasis48p:has(> .neo-range-slider)"], ["slk-hx27", ".avatar_container_states:has(.menu_button:not(.slk-inl-none))"], ["slk-hx28", "dialog.popup:has(.extensions_info:not(:where(.regex_editor *)))"], ["slk-hx29", ".world_entry_form_control:has(> input[name=\"depth\"].slk-inl-vhidden)"], ["slk-hx30", ".world_entry_form_control:has(> input[name=\"depth\"]:disabled)"], ["slk-hx31", ".world_entry_form_control:has(> input[name=\"depth\"])"], ["slk-hx32", ".world_entry_form_control:has(select[name=\"useGroupScoring\"])"], ["slk-hx33", ".world_entry_form_control:has(input[name=\"delayUntilRecursionLevel\"])"], ["slk-hx34", ".flex-container:has(> .user_stats_button)"], ["slk-hx35", "#HotSwapWrapper:has(.avatar, img)"], ["slk-hx36", "div:has(.toast-title)"], ["slk-hx37", "label.slk-x-switch-label:has(> input[type=\"checkbox\"]:checked)"], ["slk-hx38", ".mes:has(#curEditTextarea)"], ["slk-hx39", "a:has(> .fa-circle-question)"], ["slk-hx40", ".notes-link:has(.note-link-span)"], ["slk-hx41", ".inline-drawer:has(#creator_notes_spoiler, #creator_notes_empty)"], ["slk-hx42", ".mes:has(.timestamp:not(:empty))"], ["slk-hx43", "div:has(> h4.standoutHeader)"], ["slk-hx44", "div:has(> :is(b, strong, h4, h5):first-child + :is(div, p, span))"], ["slk-hx45", "section:has(> :is(b, strong, h4, h5):first-child + :is(div, p, span))"], ["slk-hx46", "div:has(> select[data-preset-manager-for])"], ["slk-hx47", "div:has(> :is(h4, h3).standoutHeader)"], ["slk-hx48", "#PersonaManagement:has(#user_avatar_block.gridView)"], ["slk-hx49", "#rm_print_characters_pagination:has(#bulkEditButton.bulk_edit_mode)"], ["slk-hx50", "*:has(> i:only-child)"], ["slk-hx51", "*:has(> svg:only-child)"], ["slk-hx52", "div:has(> :is(input, textarea, button, .menu_button))"], ["slk-hx53", "section:has(> :is(input, textarea, button, .menu_button))"], ["slk-hx54", "button.menu_button:has(.fa-box-open)"], ["slk-hx55", "button.menu_button:has(.fa-chevron-up)"], ["slk-hx56", "*:has(#completion_prompt_manager_popup_entry_form_injection_trigger)"], ["slk-hx57", "*:has(#completion_prompt_manager_popup_entry_form_injection_position)"], ["slk-hx58", "dialog:has(#loader)"], ["slk-hx59", "dialog.popup:has(input[name=\"exclude\"])"], ["slk-hx60", ".flex-container.flexFlowColumn.flexNoGap:has(> label.checkbox_label)"], ["slk-hx61", ".flex-container.flexFlowColumn:has(> label.checkbox_label)"], ["slk-hx62", "label.checkbox_label:has(input:checked)"], ["slk-hx63", "button:has(+ .popup-button-ok)"], ["slk-hx64", ".flex-container:has(> #extensions_url)"], ["slk-hx65", ".flex-container.wide100p:has(> #extensions_url)"], ["slk-hx66", ".popup-controls:has(> .popup-button-custom)"], ["slk-hx67", ".select2-selection__rendered:has(.select2-selection__choice)"], ["slk-hx68", "#completion_prompt_manager_popup.slk-prompt-portal:has(> #completion_prompt_manager_popup_inspect.slk-inl-flex)"], ["slk-hx69", "dialog.popup:has(.popup-button-custom)"], ["slk-hx70", "button:has(> :is(i,svg):only-child)"], ["slk-hx71", "input:has(> :is(i,svg):only-child)"], ["slk-hx72", ".menu_button:has(> :is(i,svg):only-child)"], ["slk-hx73", ".flex-container:has(> label)"], ["slk-hx74", ".flex-container:has(> :is(input,select,textarea))"], ["slk-hx75", ".popup:has(> .popup-body)"], ["slk-hx76", "*:has(#loader)"], ["slk-hx77", ".slk-modal:has(#loader)"], ["slk-hx78", "*:has(.extensions_info:not(:where(.regex_editor *)),input[name=\"exclude\"])"], ["slk-hx79", "*:has(.maximized_textarea)"], ["slk-hx80", "*:has(> :is(i,svg):only-child)"], ["slk-hx81", ".drawer-content#WorldInfo:has(> .flex-container.alignitemscenter.gap10px > h3,> h3)"], ["slk-hx82", "*:has(> :is(h2,h3,h4))"], ["slk-hx83", "*:has(> .user_stats_button)"], ["slk-hx84", "a:has(> :is(.fa-circle-question,.fa-question-circle,.note-link-span))"], ["slk-hx85", ".notes-link:has(> :is(.fa-circle-question,.fa-question-circle,.note-link-span))"], ["slk-hx86", "h3:has(> a.notes-link)"], ["slk-hx87", ".wide100p:has(> .flex-container > #connection_profiles)"], ["slk-hx88", "div:has(>select)"], ["slk-hx89", ".select2-dropdown:has(#select2-world_editor_select-results)"], ["slk-hx90", "#CharListButtonAndHotSwaps:has(> .slk-char-header-actions)"], ["slk-hx91", "*:has(#loader,.cropper-container)"], ["slk-hx92", ".flex-container:has(>#open_regex_editor)"], ["slk-hx93", "label[for=\"regex_bulk_edit\"]:has(#regex_bulk_edit:checked)"], ["slk-hx94", ".flex-container:has(>#regex_presets)"], ["slk-hx95", ".regex-script-label:has(.disable_regex:checked)"], ["slk-hx96", ".regex-script-label:has(input[name=\"regex_expand\"]:checked)"], ["slk-hx97", ".regex_settings:has(#regex_bulk_edit:checked)"], ["slk-hx98", "label.checkbox:has(>.disable_regex)"], ["slk-hx99", "*:has(.enable_scoped:checked)"], ["slk-hx100", ".inline-drawer-toggle:has(> .inline-drawer-icon.up)"], ["slk-hx101", "dialog.popup:has(.regex_editor,.regex-debugger-container,input[name=\"regex_import_target\"])"], ["slk-hx102", ".flex-container:has(> .wi-enter-footer-text)"], ["slk-hx103", ".flex-container:has(input[name=\"min_depth\"])"], ["slk-hx104", "label:has(> select[name=\"substitute_regex\"])"], ["slk-hx105", "label:has(> input:is([type=\"checkbox\"],[type=\"radio\"]))"], ["slk-hx106", "label:has(>input[name=\"regex_import_target\"])"], ["slk-hx107", "label:has(>input:is([type=\"checkbox\"],[type=\"radio\"]):checked)"], ["slk-hx108", "label:has(>input[name=\"regex_import_target\"]:checked)"], ["slk-hx109", ".inline-drawer-toggle:has(:is(#character_names_display,#continue_postfix_display))"], ["slk-hx110", "label.checkbox_label:has(> input[type=\"checkbox\"])"], ["slk-hx111", ".range-block:has(> #logit_bias_openai)"], ["slk-hx112", ".flex-container:has(> label > :is(#reasoning_auto_parse,#reasoning_add_to_prompts))"], ["slk-hx113", "label:has(> :is(#reasoning_auto_parse,#reasoning_auto_expand,#reasoning_show_hidden,#reasoning_add_to_prompts))"], ["slk-hx114", ".flex-container:has(> #reasoning_max_additions)"], ["slk-hx115", ".inline-drawer:has(> .inline-drawer-toggle :is(#character_names_display,#continue_postfix_display))"], ["slk-hx116", ".range-block:has(> label.checkbox_label > input[type=\"checkbox\"])"], ["slk-hx117", "dialog.popup:has(#extension_branch_name, .popup-content [data-i18n=\"Enter the Git URL of the extension to install\"])"], ["slk-hx118", "#right-nav-panel[data-slk-view=\"group\"]:has(#rm_group_submit:not(.slk-inl-none))"], ["slk-hx119", "#rm_PinAndTabs:has(#rm_button_selected_ch h2:not(:empty))"], ["slk-hx120", "#avatar-and-name-block:has(> #name_div:not(.displayNone):not([hidden]):not(.slk-inl-none))"], ["slk-hx121", "small:has(#result_info_permanent_tokens)"], ["slk-hx122", "#wiTopBlock:has(#slk-wi-dd.is-open)"], ["slk-hx123", "#WIMultiSelector:has(#slk-wi-dd.is-open)"], ["slk-hx124", ".range-block-range:has(#slk-wi-dd.is-open)"], ["slk-hx125", "#wi-holder:has(#slk-wi-dd.is-open)"], ["slk-hx126", "#nonQRFormItems:has(> #rightSendForm > #send_but:is(.displayNone,[hidden],[style*=\"display: none\"],[style*=\"display:none\"]))"], ["slk-hx127", ".flex-container:has(> label[for$=\"_interval\"])"]];
     // 각 규칙: [클래스, 대상(core), 인자 목록[[결합자, 나머지]], 전체 질의]
     const splitTop = (s) => { const out = []; let d = 0, st = 0, q = ''; for (let i = 0; i < s.length; i++) { const c = s[i]; if (q) { if (c === q) q = ''; continue; } if (c === '"' || c === "'") q = c; else if (c === '(' || c === '[') d++; else if (c === ')' || c === ']') d--; else if (c === ',' && !d) { out.push(s.slice(st, i)); st = i + 1; } } out.push(s.slice(st)); return out.map(x => x.trim()).filter(Boolean); };
     const hasComb = (s) => { let d = 0, q = ''; for (let i = 0; i < s.length; i++) { const c = s[i]; if (q) { if (c === q) q = ''; continue; } if (c === '"' || c === "'") q = c; else if (c === '(' || c === '[') d++; else if (c === ')' || c === ']') d--; else if (!d && (c === ' ' || c === '>' || c === '+' || c === '~')) return true; } return false; };
@@ -69,7 +62,8 @@ const MutationObserver = (() => {
         for (const m of txt.matchAll(/(?:^|[\s>+~,(])([a-zA-Z][\w-]*)/g)) f.add(m[1].toLowerCase());
         const structural = /:(only-child|first-child|last-child|empty|nth-)|[+~]/.test(arg);
         const stateful = /:(checked|placeholder-shown|disabled|enabled)/.test(query);
-        return { cls, core, query, parts, f, structural, stateful, cur: new Set() };
+        const chat = /\.mes\b/.test(core); // 채팅 메시지에 붙는 규칙(.mes:has(...))
+        return { cls, core, query, parts, f, structural, stateful, chat, cur: new Set() };
     });
     function compute(r) {
         const want = new Set();
@@ -109,7 +103,7 @@ const MutationObserver = (() => {
     }
     // 바뀐 것들의 특징을 모아 두었다가 다음 프레임에 관련 규칙만 다시 계산
     const feats = new Set();
-    let anyChild = false, stateDirty = false, all = false, queued = false;
+    let anyChild = false, stateDirty = false, chatDirty = false, all = false, queued = false;
     const addFeats = (el, deep) => {
         if (!el || el.nodeType !== 1) return;
         const one = (e) => {
@@ -123,12 +117,14 @@ const MutationObserver = (() => {
     };
     const run = () => {
         queued = false;
-        const f = new Set(feats), ch = anyChild, st = stateDirty, everything = all || f.has('*');
-        feats.clear(); anyChild = false; stateDirty = false; all = false;
-        evaluate(everything ? null : (r) => (st && r.stateful) || (ch && r.structural) || [...r.f].some(x => f.has(x)));
+        const f = new Set(feats), ch = anyChild, st = stateDirty, cd = chatDirty, everything = all || f.has('*');
+        feats.clear(); anyChild = false; stateDirty = false; chatDirty = false; all = false;
+        evaluate(everything ? null : (r) => (cd && r.chat) || (st && r.stateful) || (ch && r.structural) || [...r.f].some(x => f.has(x)));
     };
     const schedule = () => { if (queued) return; queued = true; requestAnimationFrame(run); };
-    const inText = (n) => { const el = n?.nodeType === 1 ? n : n?.parentElement; return !!el?.closest?.('#chat .mes_text'); };
+    const elOf = (n) => (n?.nodeType === 1 ? n : n?.parentElement);
+    const inText = (n) => !!elOf(n)?.closest?.('#chat .mes_text');
+    const inChat = (n) => !!elOf(n)?.closest?.('#chat');
     const start = () => {
         evaluate();
         mo = new MutationObserver(records => {
@@ -137,12 +133,23 @@ const MutationObserver = (() => {
                 // 메시지 본문 안에서만 바뀐 건 무시(스트리밍·확장의 본문 꾸미기마다 계산하지 않게)
                 if (inText(rec.target)) continue;
                 hit = true;
+                // 채팅 안(메시지 추가·꾸미기)은 메시지용 규칙만 다시 계산 — 메시지마다 수천 개 요소를 훑지 않게
+                if (inChat(rec.target)) { chatDirty = true; continue; }
                 if (rec.type === 'attributes') {
-                    if (rec.target === document.body || rec.target === document.documentElement) all = true;
-                    addFeats(rec.target, false);
+                    // 테마를 켜는 순간에만 전체 계산(body 의 상태 클래스는 :has 조건과 상관없음)
+                    if (rec.target === document.body && rec.attributeName === 'class' && /(^|\s)slk-ui(\s|$)/.test(rec.oldValue || '') !== document.body.classList.contains('slk-ui')) all = true;
+                    // 바뀐 것만: 속성 이름, (class 면) 새로 생기거나 빠진 클래스, (id 면) 예전·지금 id
                     feats.add('[' + rec.attributeName);
-                    if (rec.attributeName === 'class' && rec.oldValue) for (const c of rec.oldValue.split(/\s+/)) if (c) feats.add('.' + c);
-                    if (rec.attributeName === 'id' && rec.oldValue) feats.add('#' + rec.oldValue);
+                    if (rec.attributeName === 'disabled') stateDirty = true;
+                    if (rec.attributeName === 'class') {
+                        const before = new Set((rec.oldValue || '').split(/\s+/).filter(Boolean));
+                        const now = rec.target.classList;
+                        for (const c of now) if (!before.has(c)) feats.add('.' + c);
+                        for (const c of before) if (!now.contains(c)) feats.add('.' + c);
+                    } else if (rec.attributeName === 'id') {
+                        if (rec.oldValue) feats.add('#' + rec.oldValue);
+                        if (rec.target.id) feats.add('#' + rec.target.id);
+                    }
                 } else {
                     anyChild = true;
                     for (const n of rec.addedNodes) addFeats(n, true);
@@ -160,7 +167,6 @@ const MutationObserver = (() => {
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
     else start();
     window.__slkHasEvaluate = evaluate;
-    window.__slkHasProfile = () => rules.map(r => { const t = performance.now(); compute(r); return [Math.round((performance.now() - t) * 10) / 10, r.query]; }).sort((a, b) => b[0] - a[0]).slice(0, 15);
 })();
 
 // v1.8.212 — 확장이 띄우는 알림(토스트)·진행 표시줄인지: 팝업 처리(크기 조절, 탭바 숨김) 대상에서 제외
@@ -669,56 +675,9 @@ function buildSlackUiExtensionSettings() {
                     </div>
                     <div id="slk-theme-font-status" role="status" aria-live="polite" hidden></div>
                 </section>
-                <section id="slk-perf-settings" class="slk-preference-section" aria-label="속도 측정">
-                    <div class="slk-preference-heading">속도 측정 (임시)</div>
-                    <div class="slk-perf-desc" style="font-size:12px;line-height:17px;color:#616061;margin:2px 0 8px">느린 채팅을 한 번 연 뒤, 화면이 다 뜨면 복사해서 보내 주세요. 최근 5번까지 이 기기에만 저장돼요.</div>
-                    <div class="slk-header-image-options slk-perf-actions">
-                        <button type="button" id="slk-perf-copy" class="slk-preference-button">측정 결과 복사</button>
-                        <button type="button" id="slk-perf-clear" class="slk-preference-button">지우기</button>
-                    </div>
-                    <div class="slk-perf-desc" style="font-size:12px;line-height:17px;color:#616061;margin:10px 0 6px">실험(새로고침하면 원래대로): 테마 규칙 일부를 잠깐 빼고 재 봐요. 모양이 조금 깨질 수 있어요.</div>
-                    <div class="slk-header-image-options slk-perf-actions">
-                        <button type="button" class="slk-preference-button" data-slk-exp="has">실험 A</button>
-                        <button type="button" class="slk-preference-button" data-slk-exp="attr">실험 B</button>
-                        <button type="button" class="slk-preference-button" data-slk-exp="both">실험 C</button>
-                        <button type="button" class="slk-preference-button" data-slk-exp="child">실험 D</button>
-                        <button type="button" class="slk-preference-button" data-slk-exp="desc">실험 E</button>
-                        <button type="button" class="slk-preference-button" data-slk-exp="icon">실험 F</button>
-                    </div>
-                    <div id="slk-perf-status" role="status" aria-live="polite" hidden></div>
-                </section>
             </div>
         </div>`;
     list.appendChild(container);
-
-    // v1.8.237: 임시 속도 측정 결과 복사 / 지우기 (원인 찾으면 뺄 것)
-    {
-        const status = container.querySelector('#slk-perf-status');
-        const say = (msg) => { status.textContent = msg; status.hidden = false; clearTimeout(say.t); say.t = setTimeout(() => { status.hidden = true; }, 5000); };
-        const copyText = async (text) => {
-            try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
-            const ta = document.createElement('textarea');
-            ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
-            document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
-            let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
-            ta.remove(); return ok;
-        };
-        container.querySelector('#slk-perf-copy').addEventListener('click', async () => {
-            const text = window.slkPerfReport?.() || '';
-            const n = window.slkPerfCount?.() || 0;
-            if (!n) { say('아직 측정된 게 없어요. 채팅을 하나 열고 화면이 다 뜬 뒤 다시 눌러 주세요.'); return; }
-            say(await copyText(text) ? `복사했어요 (${n}번 측정). 대화창에 붙여 넣어 주세요.` : '복사하지 못했어요. 다시 눌러 주세요.');
-        });
-        container.querySelectorAll('[data-slk-exp]').forEach(btn => btn.addEventListener('click', () => {
-            const kind = btn.dataset.slkExp;
-            const n = window.slkPerfExperiment?.(kind) ?? 0;
-            say(`실험 ${({ has: 'A', attr: 'B', both: 'C', child: 'D', desc: 'E', icon: 'F' })[kind]} 적용: 규칙 ${n}개를 뺐어요. 이제 지우기 → 69개짜리 채팅 열기 → 복사해 주세요.`);
-        }));
-        container.querySelector('#slk-perf-clear').addEventListener('click', () => {
-            window.slkPerfClear?.();
-            say('측정 결과를 지웠어요.');
-        });
-    }
 
     const header = container.querySelector('.inline-drawer-toggle');
     const content = container.querySelector('.inline-drawer-content');
@@ -6576,15 +6535,13 @@ function slkConnectPromptManager() {
                 try { slkChatLoadWatch.start(); } catch (e) { add('loading-ui-error', { error: String(e).slice(0, 160) }); }
                 // v1.8.225: 안내가 화면에 한 번 그려진 다음에 요청을 보냄(응답 뒤엔 실리태번이 바빠서 화면을 못 그림)
                 const self = this, args = arguments, t0 = performance.now();
-                try { window.__slkPerf?.begin(path); } catch (_) {}
                 return new Promise(resolve => {
                     let done = false;
                     const go = () => { if (!done) { done = true; resolve(); } };
                     requestAnimationFrame(() => setTimeout(go, 0));
                     setTimeout(go, 120);
-                }).then(() => { try { window.__slkPerf?.mark('요청 보냄'); } catch (_) {} return original.apply(self, args); }).then(res => {
+                }).then(() => original.apply(self, args)).then(res => {
                     add('res', { path, status: res.status, ms: Math.round(performance.now() - t0), size: res.headers?.get?.('content-length') || undefined });
-                    try { window.__slkPerf?.response(res); } catch (_) {}
                     return res;
                 }, err => { add('res-error', { path, ms: Math.round(performance.now() - t0), error: String(err).slice(0, 160) }); throw err; });
             }
@@ -6629,345 +6586,6 @@ function slkConnectPromptManager() {
 
 
 
-})();
-
-// v1.8.237 — 임시 속도 측정: 채팅을 열 때 어디서 시간이 걸리는지 단계별로 기록 (원인 찾으면 뺄 것)
-(function slkPerfProbe() {
-    const KEY = 'slk-perf-log';
-    const now = () => performance.now();
-    let runs = [];
-    try { const old = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(old)) runs = old.slice(-5); } catch (_) {}
-    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(runs.slice(-5))); } catch (_) {} };
-    let cur = null, rafId = 0, quietTimer = 0, capTimer = 0, mo = null;
-    const rawRaf = window.requestAnimationFrame.bind(window);
-    // v1.8.238: 타이머·프레임 콜백 중 100ms 넘게 붙잡는 것 기록(측정 중일 때만)
-    const slowCb = (kind, fn, ctxThis, args) => {
-        const t = now();
-        try { return fn.apply(ctxThis, args); }
-        finally {
-            const d = now() - t;
-            if (cur && d > 100) {
-                let src = '';
-                try { src = labelOf(fn); } catch (_) {}
-                const k = kind + ' ← ' + src;
-                const e = cur.cbs[k] || (cur.cbs[k] = { n: 0, ms: 0, max: 0, at: Math.round(t - cur.t0) });
-                e.n++; e.ms += d; e.max = Math.max(e.max, d);
-            }
-        }
-    };
-    for (const [name, kind] of [['setTimeout', '타이머'], ['setInterval', '반복 타이머'], ['requestAnimationFrame', '프레임']]) {
-        const orig = window[name];
-        if (typeof orig !== 'function' || orig.__slkPerf) continue;
-        const w = function (fn, ...rest) {
-            if (typeof fn !== 'function') return orig.call(window, fn, ...rest);
-            return orig.call(window, function () { return cur ? slowCb(kind, fn, this, arguments) : fn.apply(this, arguments); }, ...rest);
-        };
-        w.__slkPerf = true;
-        try { window[name] = w; } catch (_) {}
-    }
-    const short = (u) => {
-        u = String(u || '');
-        const m = u.match(/extensions\/(?:third-party\/)?([^/?#]+)/);
-        if (m) return 'ext:' + decodeURIComponent(m[1]);
-        return (u.split('?')[0].split('/').pop() || u || '(알 수 없음)').slice(0, 60);
-    };
-    function mark(name) { if (cur && cur.marks[name] == null) cur.marks[name] = Math.round(now() - cur.t0); }
-    function frame(ts) {
-        if (!cur) return;
-        if (cur.lastFrame) {
-            const gap = ts - cur.lastFrame;
-            if (gap > 50) { cur.jank.n++; cur.jank.sum += gap; cur.jank.max = Math.max(cur.jank.max, gap); cur.lastBusy = now(); }
-            if (gap > 250) { cur.longs.push([Math.round(cur.lastFrame - cur.t0), Math.round(gap)]); cur.longs.sort((a, b) => b[1] - a[1]); cur.longs.length = Math.min(cur.longs.length, 8); }
-        }
-        cur.lastFrame = ts;
-        rafId = rawRaf(frame);
-    }
-    function measureRender(kind) {
-        if (!cur) return;
-        const chat = document.getElementById('chat');
-        const t = now();
-        try { chat?.getBoundingClientRect(); void document.body.offsetHeight; } catch (_) {}
-        const d = now() - t;
-        const r = cur.render[kind] || (cur.render[kind] = { n: 0, ms: 0, max: 0 });
-        r.n++; r.ms += d; r.max = Math.max(r.max, d);
-    }
-    function watchChat() {
-        const chat = document.getElementById('chat');
-        if (!chat || mo) return;
-        mo = new MutationObserver(list => {
-            if (!cur) return;
-            let added = 0;
-            for (const m of list) for (const n of m.addedNodes) if (n.nodeType === 1 && n.classList?.contains('mes')) added++;
-            cur.lastMut = now();
-            if (added) {
-                cur.mesAdded += added;
-                mark('첫 메시지 표시');
-                measureRender('메시지 추가 직후');
-            }
-        });
-        mo.observe(chat, { childList: true, subtree: true });
-    }
-    function begin(path) {
-        if (cur) finish('다음 채팅 열기로 중단');
-        cur = { t0: now(), at: new Date().toLocaleString('ko-KR', { hour12: false }) + (experiment ? ' 실험 ' + experiment : ''), path, marks: {}, ev: {}, render: {}, jank: { n: 0, max: 0, sum: 0 }, scripts: {}, lst: {}, cbs: {}, mos: {}, geo: { n: 0, ms: 0, by: {} }, longs: [], loafStyle: 0, loafN: 0, mesAdded: 0, lastMut: now(), lastBusy: now() };
-        watchChat();
-        cancelAnimationFrame(rafId); rafId = rawRaf(frame);
-        clearInterval(quietTimer);
-        quietTimer = setInterval(() => {
-            if (!cur) return;
-            const t = now();
-            if (cur.marks.CHAT_LOADED != null && t - cur.lastMut > 2000 && t - cur.lastBusy > 2000) finish('안정');
-        }, 500);
-        clearTimeout(capTimer);
-        capTimer = setTimeout(() => finish('40초 넘음'), 40000);
-    }
-    function response(res) {
-        mark('응답 도착');
-        if (!cur || !res || typeof res.json !== 'function') return;
-        const size = res.headers?.get?.('content-length');
-        if (size) cur.bytes = Number(size);
-        const orig = res.json.bind(res);
-        res.json = () => orig().then(v => { mark('응답 읽기 끝'); if (Array.isArray(v)) cur && (cur.serverMsgs = v.length); return v; });
-        const origText = res.text.bind(res);
-        res.text = () => origText().then(v => { mark('응답 읽기 끝'); if (cur && !cur.bytes) cur.bytes = v.length; return v; });
-    }
-    function finish(reason) {
-        if (!cur) return;
-        const r = cur; cur = null;
-        cancelAnimationFrame(rafId); clearInterval(quietTimer); clearTimeout(capTimer);
-        r.marks['끝(' + reason + ')'] = reason === '안정' ? Math.max(Math.round(Math.max(r.lastMut, r.lastBusy) - r.t0), r.marks.CHAT_LOADED || 0) : Math.round(now() - r.t0);
-        try {
-            const ctx = window.SillyTavern?.getContext?.();
-            r.msgs = Array.isArray(ctx?.chat) ? ctx.chat.length : undefined;
-            if (Array.isArray(ctx?.chat)) {
-                const t = now();
-                r.chatKB = Math.round(JSON.stringify(ctx.chat).length / 1024);
-                let sw = 0, extraKB = 0;
-                for (const m of ctx.chat) { sw += Array.isArray(m?.swipes) ? m.swipes.length : 0; }
-                try { extraKB = Math.round(JSON.stringify(ctx.chat.map(m => m?.extra || null)).length / 1024); } catch (_) {}
-                r.swipes = sw; r.extraKB = extraKB; r.sizeMs = Math.round(now() - t);
-            }
-        } catch (_) {}
-        try { r.chatNodes = document.getElementById('chat')?.getElementsByTagName('*').length; r.allNodes = document.getElementsByTagName('*').length; } catch (_) {}
-        try { r.mesShown = document.querySelectorAll('#chat .mes').length; } catch (_) {}
-        delete r.lastFrame; delete r.lastMut; delete r.lastBusy; delete r.t0;
-        runs.push(r); runs = runs.slice(-5); save();
-    }
-    const labels = new WeakMap();
-    function labelOf(fn) {
-        let l = labels.get(fn);
-        if (l) return l;
-        let src = '';
-        try { src = Function.prototype.toString.call(fn).replace(/\s+/g, ' '); } catch (_) {}
-        l = ((fn.name ? fn.name + ' ' : '') + src.slice(0, 110)).trim() || '(이름 없음)';
-        labels.set(fn, l);
-        return l;
-    }
-    let activeLabel = '';
-    function timedListener(fn, name, run) {
-        if (typeof fn !== 'function') return fn;
-        return function () {
-            const key = name + ' ← ' + labelOf(fn);
-            const t = now(), prev = activeLabel;
-            activeLabel = key;
-            const rec = (sync, total) => {
-                const e = run.lst[key] || (run.lst[key] = { n: 0, sync: 0, total: 0 });
-                if (sync != null) { e.n++; e.sync += sync; }
-                if (total != null) e.total += total;
-            };
-            let out;
-            try { out = fn.apply(this, arguments); }
-            finally { activeLabel = prev; }
-            const sync = now() - t;
-            if (out && typeof out.then === 'function') { rec(sync, null); return Promise.resolve(out).finally(() => rec(null, now() - t)); }
-            rec(sync, sync);
-            return out;
-        };
-    }
-    // v1.8.239: 화면 크기·모양을 읽는 호출(브라우저가 그 자리에서 모양 계산·배치를 강제로 하게 됨)을
-    // 누가 몇 번, 몇 ms 했는지 — 테마가 켜져 있을 때 그 계산이 비싸지는지 보려고
-    const srcOf = () => {
-        // 0: srcOf, 1: geoRec, 2: 감싼 함수 → 3번째부터가 실제로 읽은 코드
-        const st = String(new Error().stack || '').split('\n').filter(l => /(https?|file):\/\//.test(l));
-        for (const line of st.slice(3)) {
-            const m = line.match(/((?:https?|file):\/\/[^\s)]+)/);
-            if (!m) continue;
-            const k = short(m[1].replace(/:\d+(:\d+)?$/, ''));
-            if (/^jquery/i.test(k)) continue;
-            return k;
-        }
-        return '(알 수 없음)';
-    };
-    const geoRec = (api, d) => {
-        if (!cur) return;
-        const g = cur.geo;
-        g.n++; g.ms += d;
-        if (d < 0.3) return;
-        const k = api + ' · ' + srcOf();
-        const e = g.by[k] || (g.by[k] = { n: 0, ms: 0, max: 0 });
-        e.n++; e.ms += d; e.max = Math.max(e.max, d);
-    };
-    const geoWrap = (proto, name, getter) => {
-        try {
-            const d = Object.getOwnPropertyDescriptor(proto, name);
-            if (!d) return;
-            if (getter && d.get) {
-                const orig = d.get;
-                Object.defineProperty(proto, name, { configurable: true, enumerable: d.enumerable, set: d.set, get() { if (!cur) return orig.call(this); const t = now(); try { return orig.call(this); } finally { geoRec(name, now() - t); } } });
-            } else if (!getter && typeof d.value === 'function') {
-                const orig = d.value;
-                proto[name] = function () { const self = this === undefined ? window : this; if (!cur) return orig.apply(self, arguments); const t = now(); try { return orig.apply(self, arguments); } finally { geoRec(name, now() - t); } };
-            }
-        } catch (_) {}
-    };
-    geoWrap(Element.prototype, 'getBoundingClientRect');
-    geoWrap(Element.prototype, 'getClientRects');
-    for (const n of ['offsetTop', 'offsetLeft', 'offsetWidth', 'offsetHeight', 'innerText']) geoWrap(HTMLElement.prototype, n, true);
-    for (const n of ['clientWidth', 'clientHeight', 'scrollHeight', 'scrollWidth', 'scrollTop']) geoWrap(Element.prototype, n, true);
-    geoWrap(window, 'getComputedStyle');
-    // 이벤트 처리 시간(실리태번 + 모든 확장의 리스너 합)
-    function hookEmit() {
-        const ctx = window.SillyTavern?.getContext?.();
-        const es = ctx?.eventSource;
-        const types = ctx?.eventTypes || ctx?.event_types;
-        if (!es || !types || es.__slkPerf) return !!es?.__slkPerf;
-        es.__slkPerf = true;
-        if (types.CHAT_CHANGED) es.on(types.CHAT_CHANGED, () => mark('CHAT_CHANGED'));
-        if (types.CHAT_LOADED) es.on(types.CHAT_LOADED, () => mark('CHAT_LOADED'));
-        for (const fn of ['emit', 'emitAndWait']) {
-            const orig = es[fn];
-            if (typeof orig !== 'function') continue;
-            es[fn] = function (name) {
-                if (!cur) return orig.apply(this, arguments);
-                const t = now(), run = cur;
-                const rec = (d) => { const e = run.ev[name] || (run.ev[name] = { n: 0, ms: 0, max: 0 }); e.n++; e.ms += d; e.max = Math.max(e.max, d); };
-                // v1.8.238: 리스너(실리태번·각 확장)마다 시간 재기 — emit 이 시작할 때 목록을 복사하므로 그 순간만 감싼 목록으로 바꿔 둠
-                const list = this.events?.[name];
-                const swap = Array.isArray(list) && list.length;
-                if (swap) this.events[name] = list.map(fn => timedListener(fn, name, run));
-                let out;
-                try { out = orig.apply(this, arguments); } catch (e) { if (swap && this.events[name] !== list) this.events[name] = list; rec(now() - t); throw e; }
-                if (swap) this.events[name] = list;
-                if (out && typeof out.then === 'function') return out.finally(() => rec(now() - t));
-                rec(now() - t);
-                return out;
-            };
-        }
-        return true;
-    }
-    let tries = 0;
-    const timer = setInterval(() => { if (hookEmit() || ++tries > 120) clearInterval(timer); }, 500);
-    // 스크립트별 시간 (안드로이드 크롬 등 지원 기기만)
-    let LOAF = false;
-    try {
-        LOAF = !!PerformanceObserver.supportedEntryTypes?.includes('long-animation-frame');
-        if (PerformanceObserver.supportedEntryTypes?.includes('long-animation-frame')) {
-            new PerformanceObserver(list => {
-                if (!cur) return;
-                for (const e of list.getEntries()) {
-                    cur.loafN++;
-                    if (e.styleAndLayoutStart) cur.loafStyle += Math.max(0, e.startTime + e.duration - e.styleAndLayoutStart);
-                    for (const sc of e.scripts || []) {
-                        const k = short(sc.sourceURL) + (sc.invoker ? ' · ' + String(sc.invoker).slice(0, 50) : '');
-                        cur.scripts[k] = (cur.scripts[k] || 0) + sc.duration;
-                        if (sc.forcedStyleAndLayoutDuration) cur.scripts['  └ 강제 모양계산 ' + short(sc.sourceURL)] = (cur.scripts['  └ 강제 모양계산 ' + short(sc.sourceURL)] || 0) + sc.forcedStyleAndLayoutDuration;
-                    }
-                }
-            }).observe({ type: 'long-animation-frame', buffered: false });
-        } else if (PerformanceObserver.supportedEntryTypes?.includes('longtask')) {
-            new PerformanceObserver(list => {
-                if (!cur) return;
-                for (const e of list.getEntries()) { cur.scripts['긴 작업(출처 모름)'] = (cur.scripts['긴 작업(출처 모름)'] || 0) + e.duration; }
-            }).observe({ type: 'longtask', buffered: false });
-        }
-    } catch (_) {}
-    const ms = (v) => Math.round(v) + 'ms';
-    function fmt(r, i) {
-        const L = [];
-        L.push(`#${i + 1} ${r.at}  (${r.path})`);
-        L.push(`채팅: 저장된 메시지 ${r.msgs ?? '?'}개 / 화면에 ${r.mesShown ?? '?'}개, 채팅 안 요소 ${r.chatNodes ?? '?'}개, 전체 요소 ${r.allNodes ?? '?'}개${r.bytes ? `, 파일 ${Math.round(r.bytes / 1024)}KB` : ''}`);
-        L.push('시간표(요청 시작부터): ' + Object.entries(r.marks).sort((a, b) => a[1] - b[1]).map(([k, v]) => `${k} ${v}`).join(' → '));
-        const ev = Object.entries(r.ev).sort((a, b) => b[1].ms - a[1].ms).slice(0, 10);
-        if (ev.length) L.push('이벤트 처리(실리태번+확장): ' + ev.map(([k, v]) => `${k} ${v.n}회 ${ms(v.ms)}${v.n > 1 ? ` (최대 ${ms(v.max)})` : ''}`).join(', '));
-        if (r.chatKB != null) L.push(`채팅 데이터: ${r.chatKB}KB (그중 extra ${r.extraKB}KB), 스와이프 합 ${r.swipes}개`);
-        const ls = Object.entries(r.lst || {}).filter(([, v]) => v.sync >= 5 || v.total >= 20).sort((a, b) => Math.max(b[1].sync, b[1].total) - Math.max(a[1].sync, a[1].total)).slice(0, 12);
-        if (ls.length) {
-            L.push('리스너별(바로 실행 / 끝날 때까지):');
-            for (const [k, v] of ls) L.push(`  ${ms(v.sync)} / ${ms(v.total)}${v.n > 1 ? ` (${v.n}회)` : ''}  ${k}`);
-        }
-        const cb = Object.entries(r.cbs || {}).sort((a, b) => b[1].ms - a[1].ms).slice(0, 8);
-        if (cb.length) {
-            L.push('100ms 넘게 붙잡은 타이머·프레임 콜백:');
-            for (const [k, v] of cb) L.push(`  ${ms(v.ms)}${v.n > 1 ? ` (${v.n}회, 최대 ${ms(v.max)})` : ''} @${v.at}  ${k}`);
-        }
-        if (r.mos) {
-            L.push(`Slack UI 감시자(변경 감지) 처리: 합 ${ms(r.moTotal || 0)}`);
-            for (const [k, v] of Object.entries(r.mos).sort((a, b) => b[1].ms - a[1].ms).slice(0, 10)) if (v.ms >= 5) L.push(`  ${ms(v.ms)} (${v.n}회, 최대 ${ms(v.max)}, 변경 ${v.recs}건)  ${k}`);
-        }
-        if (r.geo) {
-            L.push(`크기·모양 읽기(강제 계산): ${r.geo.n}회, 합 ${ms(r.geo.ms)}`);
-            for (const [k, v] of Object.entries(r.geo.by).sort((a, b) => b[1].ms - a[1].ms).slice(0, 10)) L.push(`  ${ms(v.ms)} (${v.n}회, 최대 ${ms(v.max)})  ${k}`);
-        }
-        if (r.longs?.length) L.push('긴 멈춤(시작 시각: 길이): ' + r.longs.slice().sort((a, b) => a[0] - b[0]).map(([a, g]) => `${a}: ${ms(g)}`).join(', '));
-        const rd = Object.entries(r.render);
-        if (rd.length) L.push('모양 계산+배치: ' + rd.map(([k, v]) => `${k} ${v.n}회 ${ms(v.ms)} (최대 ${ms(v.max)})`).join(', '));
-        L.push(`화면 멈춤(50ms 넘는 프레임): ${r.jank.n}번, 합 ${ms(r.jank.sum)}, 가장 긴 것 ${ms(r.jank.max)}`);
-        const sc = Object.entries(r.scripts).sort((a, b) => b[1] - a[1]).slice(0, 15);
-        if (sc.length) {
-            L.push(`스크립트별(긴 프레임 ${r.loafN}개, 그중 모양 계산 ${ms(r.loafStyle)}):`);
-            for (const [k, v] of sc) L.push(`  ${k}: ${ms(v)}`);
-        } else L.push(LOAF ? '스크립트별: 긴 프레임 없음' : '스크립트별: 이 기기는 지원 안 함');
-        return L.join('\n');
-    }
-    const moRec = (fn, d, n) => {
-        if (!cur) return;
-        const k = labelOf(fn);
-        const e = cur.mos[k] || (cur.mos[k] = { n: 0, ms: 0, max: 0, recs: 0 });
-        e.n++; e.ms += d; e.max = Math.max(e.max, d); e.recs += n;
-        cur.moTotal = (cur.moTotal || 0) + d;
-    };
-    window.__slkPerf = { begin, mark, response, finish, on: () => !!cur, mo: moRec };
-    // v1.8.241: 실험 — 테마 CSS 에서 특정 종류의 선택자만 잠깐 빼기(새로고침하면 원래대로)
-    let experiment = '';
-    window.slkPerfExperiment = (kind) => {
-        const re = ({
-            has: /:has\(/, attr: /\[class[*^$~|]?=/, both: /:has\(|\[class[*^$~|]?=/,
-            child: /:has\(\s*[>+~]/,                      // D: 바로 아래/옆 요소를 보는 :has
-            desc: /:has\(\s*[^>+~\s]/,                   // E: 안쪽 아무 데나 보는 :has
-            icon: /:has\(\s*>\s*:is\(i,\s*svg\):only-child\)/, // F: 아이콘만 든 버튼 판별
-        })[kind];
-        let removed = 0;
-        const split = (sel) => { const out = []; let d = 0, st = 0; for (let i = 0; i < sel.length; i++) { const c = sel[i]; if (c === '(' || c === '[') d++; else if (c === ')' || c === ']') d--; else if (c === ',' && !d) { out.push(sel.slice(st, i)); st = i + 1; } } out.push(sel.slice(st)); return out; };
-        const walk = (list) => {
-            for (let i = list.cssRules.length - 1; i >= 0; i--) {
-                const r = list.cssRules[i];
-                if (r.cssRules && !(r instanceof CSSStyleRule)) { walk(r); continue; }
-                if (!(r instanceof CSSStyleRule)) continue;
-                const sels = split(r.selectorText);
-                const keep = sels.filter(x => !re.test(x));
-                if (keep.length === sels.length) continue;
-                removed += sels.length - keep.length;
-                if (!keep.length) list.deleteRule(i); else r.selectorText = keep.join(',');
-            }
-        };
-        for (const sh of document.styleSheets) {
-            const href = sh.href || '';
-            if (!/slack_theme_for_silly\/style\.css/.test(href)) continue;
-            try { walk(sh); } catch (e) { console.error('[Slack UI] experiment', e); }
-        }
-        experiment = (experiment ? experiment + '+' : '') + ({ has: 'A(:has 뺌)', attr: 'B([class*=] 뺌)', both: 'C(둘 다 뺌)', child: 'D(:has(> 뺌)', desc: 'E(:has(안쪽) 뺌)', icon: 'F(아이콘 버튼 :has 뺌)' })[kind] + ` ${removed}개`;
-        return removed;
-    };
-    window.slkPerfCount = () => runs.length + (cur ? 1 : 0);
-    window.slkPerfClear = () => { runs = []; save(); };
-    window.slkPerfReport = () => {
-        if (cur) finish('복사 시점까지');
-        const ver = getComputedStyle(document.documentElement).getPropertyValue('--slk-css-version').replace(/['"\s]/g, '');
-        const head = `Slack UI ${ver} 속도 측정 (${runs.length}번)\n기기: ${navigator.userAgent}\n화면: ${innerWidth}x${innerHeight} @${devicePixelRatio}\n`;
-        let exts = [];
-        try { exts = [...new Set([...document.querySelectorAll('script[src*="extensions/"], link[href*="extensions/"]')].map(e => short(e.src || e.href)))]; } catch (_) {}
-        return head + `확장: ${exts.join(', ') || '?'}\n\n` + runs.map(fmt).join('\n\n');
-    };
 })();
 
 // v1.8.172 — ⋯ 메뉴의 '분기'와 '체크포인트'는 새 채팅 파일을 만들고 그쪽으로 넘어갑니다.
