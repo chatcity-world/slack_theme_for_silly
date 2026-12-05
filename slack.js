@@ -39,6 +39,130 @@ const MutationObserver = (() => {
         disconnect() { deferred.delete(this); return super.disconnect(); }
     };
 })();
+// v1.8.243 — 아이폰 사파리 속도: 테마 CSS 의 :has() 를 모두 클래스(slk-hN)로 바꿈.
+// 사파리는 화면이 조금 바뀔 때마다 :has() 규칙을 그 자리에서 다시 확인해서, 메시지를 많이 건드리는 작업이
+// 수십 배 느려졌음(69개 채팅 17초 → :has 빼면 0.9초). 같은 조건을 여기서 한 프레임에 한 번만 계산해 클래스로 붙임.
+(function slkHasClasses() {
+    const RULES = [["slk-h0", ".drawer:has(.drawer-icon.openIcon)"], ["slk-h1", ".recentChat:has(+ .showMoreChats)"], ["slk-h2", "li.completion_prompt_manager_prompt:has(.drag-handle.ui-sortable-handle)"], ["slk-h3", ".range-block:has(> .editor_maximize)"], ["slk-h4", ".checkbox_label:has(> input[type=\"radio\"])"], ["slk-h5", ".wide100p:has(#connection_profiles)"], ["slk-h6", ".flex-container:has(> label[for=\"vertexai_auth_mode\"])"], ["slk-h7", ".flex-container:has(> .manage-api-keys)"], ["slk-h8", ".flex-container:has(> .api_button)"], ["slk-h9", ".flex-container:has(> #connection_profiles)"], ["slk-h10", ".inline-drawer:has(> .inline-drawer-toggle .inline-drawer-icon.up)"], ["slk-h11", ".flex-container:has(> select[data-preset-manager-for])"], ["slk-h12", ".flex-container:has(> .flexAuto)"], ["slk-h13", ".flex-container:has(> .flex1 > textarea)"], ["slk-h14", ".flex-container:has(> .flex1 > div > textarea)"], ["slk-h15", ".flex-container.alignItemsBaseline:has(> .checkbox_label)"], ["slk-h16", ".range-block:has(> .inline-drawer)"], ["slk-h17", ".world_entry:has(.killSwitch.fa-toggle-off)"], ["slk-h18", ".world_entry_thin_controls:has(> .killSwitch)"], ["slk-h19", ".world_entry_form_control:has(input[name=\"automationId\"])"], ["slk-h20", ".flex-container:has(> h4)"], ["slk-h21", ".flex-container:has(#extensions_url)"], ["slk-h22", "#send_form:has(#send_textarea:not(:placeholder-shown))"], ["slk-h23", ".flex-container:has(> label[for=\"swipes-checkbox\"])"], ["slk-h24", ".flex-container:has(> #movingUIModeCheckBlock)"], ["slk-h25", ".flex-container:has(.neo-range-slider)"], ["slk-h26", ".flexBasis48p:has(> .neo-range-slider)"], ["slk-h27", ".avatar_container_states:has(.menu_button:not(.slk-inl-none))"], ["slk-h28", "dialog.popup:has(.extensions_info:not(:where(.regex_editor *)))"], ["slk-h29", ".world_entry_form_control:has(> input[name=\"depth\"].slk-inl-vhidden)"], ["slk-h30", ".world_entry_form_control:has(> input[name=\"depth\"]:disabled)"], ["slk-h31", ".world_entry_form_control:has(> input[name=\"depth\"])"], ["slk-h32", ".world_entry_form_control:has(select[name=\"useGroupScoring\"])"], ["slk-h33", ".world_entry_form_control:has(input[name=\"delayUntilRecursionLevel\"])"], ["slk-h34", ".flex-container:has(> .user_stats_button)"], ["slk-h35", "#HotSwapWrapper:has(.avatar, img)"], ["slk-h36", "div:has(.toast-title)"], ["slk-h37", "label.slk-x-switch-label:has(> input[type=\"checkbox\"]:checked)"], ["slk-h38", ".mes:has(#curEditTextarea)"], ["slk-h39", "a:has(> .fa-circle-question)"], ["slk-h40", ".notes-link:has(.note-link-span)"], ["slk-h41", ".inline-drawer:has(#creator_notes_spoiler, #creator_notes_empty)"], ["slk-h42", ".mes:has(.timestamp:not(:empty))"], ["slk-h43", "div:has(> h4.standoutHeader)"], ["slk-h44", "div:has(> :is(b, strong, h4, h5):first-child + :is(div, p, span))"], ["slk-h45", "section:has(> :is(b, strong, h4, h5):first-child + :is(div, p, span))"], ["slk-h46", "div:has(> select[data-preset-manager-for])"], ["slk-h47", "div:has(> :is(h4, h3).standoutHeader)"], ["slk-h48", "#PersonaManagement:has(#user_avatar_block.gridView)"], ["slk-h49", "#rm_print_characters_pagination:has(#bulkEditButton.bulk_edit_mode)"], ["slk-h50", "*:has(> i:only-child)"], ["slk-h51", "*:has(> svg:only-child)"], ["slk-h52", "div:has(> :is(input, textarea, button, .menu_button))"], ["slk-h53", "section:has(> :is(input, textarea, button, .menu_button))"], ["slk-h54", "button.menu_button:has(.fa-box-open)"], ["slk-h55", "button.menu_button:has(.fa-chevron-up)"], ["slk-h56", "*:has(#completion_prompt_manager_popup_entry_form_injection_trigger)"], ["slk-h57", "*:has(#completion_prompt_manager_popup_entry_form_injection_position)"], ["slk-h58", "dialog:has(#loader)"], ["slk-h59", "dialog.popup:has(input[name=\"exclude\"])"], ["slk-h60", ".flex-container.flexFlowColumn.flexNoGap:has(> label.checkbox_label)"], ["slk-h61", ".flex-container.flexFlowColumn:has(> label.checkbox_label)"], ["slk-h62", "label.checkbox_label:has(input:checked)"], ["slk-h63", "button:has(+ .popup-button-ok)"], ["slk-h64", ".flex-container:has(> #extensions_url)"], ["slk-h65", ".flex-container.wide100p:has(> #extensions_url)"], ["slk-h66", ".popup-controls:has(> .popup-button-custom)"], ["slk-h67", ".select2-selection__rendered:has(.select2-selection__choice)"], ["slk-h68", "#completion_prompt_manager_popup.slk-prompt-portal:has(> #completion_prompt_manager_popup_inspect.slk-inl-flex)"], ["slk-h69", "dialog.popup:has(.popup-button-custom)"], ["slk-h70", "button:has(> :is(i,svg):only-child)"], ["slk-h71", "input:has(> :is(i,svg):only-child)"], ["slk-h72", ".menu_button:has(> :is(i,svg):only-child)"], ["slk-h73", ".flex-container:has(> label)"], ["slk-h74", ".flex-container:has(> :is(input,select,textarea))"], ["slk-h75", ".popup:has(> .popup-body)"], ["slk-h76", "*:has(#loader)"], ["slk-h77", ".slk-modal:has(#loader)"], ["slk-h78", "*:has(.extensions_info:not(:where(.regex_editor *)),input[name=\"exclude\"])"], ["slk-h79", "*:has(.maximized_textarea)"], ["slk-h80", "*:has(> :is(i,svg):only-child)"], ["slk-h81", ".drawer-content#WorldInfo:has(> .flex-container.alignitemscenter.gap10px > h3,> h3)"], ["slk-h82", "*:has(> :is(h2,h3,h4))"], ["slk-h83", "*:has(> .user_stats_button)"], ["slk-h84", "a:has(> :is(.fa-circle-question,.fa-question-circle,.note-link-span))"], ["slk-h85", ".notes-link:has(> :is(.fa-circle-question,.fa-question-circle,.note-link-span))"], ["slk-h86", "h3:has(> a.notes-link)"], ["slk-h87", ".wide100p:has(> .flex-container > #connection_profiles)"], ["slk-h88", "div:has(>select)"], ["slk-h89", ".select2-dropdown:has(#select2-world_editor_select-results)"], ["slk-h90", "#CharListButtonAndHotSwaps:has(> .slk-char-header-actions)"], ["slk-h91", "*:has(#loader,.cropper-container)"], ["slk-h92", ".flex-container:has(>#open_regex_editor)"], ["slk-h93", "label[for=\"regex_bulk_edit\"]:has(#regex_bulk_edit:checked)"], ["slk-h94", ".flex-container:has(>#regex_presets)"], ["slk-h95", ".regex-script-label:has(.disable_regex:checked)"], ["slk-h96", ".regex-script-label:has(input[name=\"regex_expand\"]:checked)"], ["slk-h97", ".regex_settings:has(#regex_bulk_edit:checked)"], ["slk-h98", "label.checkbox:has(>.disable_regex)"], ["slk-h99", "*:has(.enable_scoped:checked)"], ["slk-h100", ".inline-drawer-toggle:has(> .inline-drawer-icon.up)"], ["slk-h101", "dialog.popup:has(.regex_editor,.regex-debugger-container,input[name=\"regex_import_target\"])"], ["slk-h102", ".flex-container:has(> .wi-enter-footer-text)"], ["slk-h103", ".flex-container:has(input[name=\"min_depth\"])"], ["slk-h104", "label:has(> select[name=\"substitute_regex\"])"], ["slk-h105", "label:has(> input:is([type=\"checkbox\"],[type=\"radio\"]))"], ["slk-h106", "label:has(>input[name=\"regex_import_target\"])"], ["slk-h107", "label:has(>input:is([type=\"checkbox\"],[type=\"radio\"]):checked)"], ["slk-h108", "label:has(>input[name=\"regex_import_target\"]:checked)"], ["slk-h109", ".inline-drawer-toggle:has(:is(#character_names_display,#continue_postfix_display))"], ["slk-h110", "label.checkbox_label:has(> input[type=\"checkbox\"])"], ["slk-h111", ".range-block:has(> #logit_bias_openai)"], ["slk-h112", ".flex-container:has(> label > :is(#reasoning_auto_parse,#reasoning_add_to_prompts))"], ["slk-h113", "label:has(> :is(#reasoning_auto_parse,#reasoning_auto_expand,#reasoning_show_hidden,#reasoning_add_to_prompts))"], ["slk-h114", ".flex-container:has(> #reasoning_max_additions)"], ["slk-h115", ".inline-drawer:has(> .inline-drawer-toggle :is(#character_names_display,#continue_postfix_display))"], ["slk-h116", ".range-block:has(> label.checkbox_label > input[type=\"checkbox\"])"], ["slk-h117", "dialog.popup:has(#extension_branch_name, .popup-content [data-i18n=\"Enter the Git URL of the extension to install\"])"], ["slk-h118", "#right-nav-panel[data-slk-view=\"group\"]:has(#rm_group_submit:not(.slk-inl-none))"], ["slk-h119", "#rm_PinAndTabs:has(#rm_button_selected_ch h2:not(:empty))"], ["slk-h120", "#avatar-and-name-block:has(> #name_div:not(.displayNone):not([hidden]):not(.slk-inl-none))"], ["slk-h121", "small:has(#result_info_permanent_tokens)"], ["slk-h122", "#wiTopBlock:has(#slk-wi-dd.is-open)"], ["slk-h123", "#WIMultiSelector:has(#slk-wi-dd.is-open)"], ["slk-h124", ".range-block-range:has(#slk-wi-dd.is-open)"], ["slk-h125", "#wi-holder:has(#slk-wi-dd.is-open)"], ["slk-h126", "#nonQRFormItems:has(> #rightSendForm > #send_but:is(.displayNone,[hidden],[style*=\"display: none\"],[style*=\"display:none\"]))"], ["slk-h127", ".flex-container:has(> label[for$=\"_interval\"])"]];
+    // 각 규칙: [클래스, 대상(core), 인자 목록[[결합자, 나머지]], 전체 질의]
+    const splitTop = (s) => { const out = []; let d = 0, st = 0, q = ''; for (let i = 0; i < s.length; i++) { const c = s[i]; if (q) { if (c === q) q = ''; continue; } if (c === '"' || c === "'") q = c; else if (c === '(' || c === '[') d++; else if (c === ')' || c === ']') d--; else if (c === ',' && !d) { out.push(s.slice(st, i)); st = i + 1; } } out.push(s.slice(st)); return out.map(x => x.trim()).filter(Boolean); };
+    const hasComb = (s) => { let d = 0, q = ''; for (let i = 0; i < s.length; i++) { const c = s[i]; if (q) { if (c === q) q = ''; continue; } if (c === '"' || c === "'") q = c; else if (c === '(' || c === '[') d++; else if (c === ')' || c === ']') d--; else if (!d && (c === ' ' || c === '>' || c === '+' || c === '~')) return true; } return false; };
+    const rules = RULES.map(([cls, query]) => {
+        const i = query.indexOf(':has(');
+        const core = query.slice(0, i) || '*';
+        const arg = query.slice(i + 5, -1);
+        const parts = splitTop(arg).map(a => {
+            const m = a.match(/^([>+~])\s*/);
+            const comb = m ? m[1] : ' ';
+            const rest = m ? a.slice(m[0].length) : a;
+            let q = rest;
+            const im = rest.match(/^:is\((.*)\)([^()]*)$/);
+            if (im && !hasComb(rest)) q = splitTop(im[1]).map(x => x + im[2]).join(',');
+            return { comb, rest: q, simple: !hasComb(rest) };
+        });
+        // 이 규칙의 결과를 바꿀 수 있는 것들(태그·클래스·id·속성 이름). 바뀐 요소에 이것들이 없으면 다시 계산 안 함
+        const f = new Set();
+        const txt = query.replace(/"[^"]*"|'[^']*'/g, '');
+        for (const m of txt.matchAll(/\.(-?[_a-zA-Z][\w-]*)/g)) f.add('.' + m[1]);
+        for (const m of txt.matchAll(/#(-?[_a-zA-Z][\w-]*)/g)) f.add('#' + m[1]);
+        for (const m of txt.matchAll(/\[\s*([\w-]+)/g)) f.add('[' + m[1]);
+        for (const m of txt.matchAll(/(?:^|[\s>+~,(])([a-zA-Z][\w-]*)/g)) f.add(m[1].toLowerCase());
+        const structural = /:(only-child|first-child|last-child|empty|nth-)|[+~]/.test(arg);
+        const stateful = /:(checked|placeholder-shown|disabled|enabled)/.test(query);
+        return { cls, core, query, parts, f, structural, stateful, cur: new Set() };
+    });
+    function compute(r) {
+        const want = new Set();
+        for (const p of r.parts) {
+            let list;
+            try { list = document.querySelectorAll(p.rest); } catch (_) { continue; }
+            for (const m of list) {
+                if (p.comb === '>' && p.simple) { const e = m.parentElement; if (e) want.add(e); continue; }
+                if (p.comb === '+' && p.simple) { const e = m.previousElementSibling; if (e) want.add(e); continue; }
+                if (p.comb === '~' && p.simple) { for (let e = m.previousElementSibling; e; e = e.previousElementSibling) want.add(e); continue; }
+                for (let e = m.parentElement; e && e !== document.documentElement; e = e.parentElement) {
+                    if (want.has(e) && p.simple && p.comb === ' ') break;
+                    want.add(e);
+                }
+            }
+        }
+        const out = new Set();
+        const exact = r.parts.every(p => p.simple && p.comb !== '~');
+        for (const e of want) {
+            try {
+                if (exact ? (r.core === '*' || e.matches(r.core)) : e.matches(r.query)) out.add(e);
+            } catch (_) {}
+        }
+        return out;
+    }
+    let mo = null;
+    function evaluate(only) {
+        if (!document.body?.classList.contains('slk-ui')) return;
+        for (const r of rules) {
+            if (only && !only(r)) continue;
+            const next = compute(r);
+            for (const e of r.cur) if (!next.has(e) || !e.isConnected) e.classList.remove(r.cls);
+            for (const e of next) if (!r.cur.has(e)) e.classList.add(r.cls);
+            r.cur = next;
+        }
+        mo?.takeRecords(); // 우리가 붙인 클래스 변경은 다시 계산하지 않음
+    }
+    // 바뀐 것들의 특징을 모아 두었다가 다음 프레임에 관련 규칙만 다시 계산
+    const feats = new Set();
+    let anyChild = false, stateDirty = false, all = false, queued = false;
+    const addFeats = (el, deep) => {
+        if (!el || el.nodeType !== 1) return;
+        const one = (e) => {
+            feats.add(e.localName);
+            if (e.id) feats.add('#' + e.id);
+            for (const c of e.classList) feats.add('.' + c);
+            for (const a of e.attributes) feats.add('[' + a.name);
+        };
+        one(el);
+        if (deep && el.firstElementChild) { const all = el.getElementsByTagName('*'); for (let i = 0; i < all.length && i < 3000; i++) one(all[i]); if (all.length >= 3000) feats.add('*'); }
+    };
+    const run = () => {
+        queued = false;
+        const f = new Set(feats), ch = anyChild, st = stateDirty, everything = all || f.has('*');
+        feats.clear(); anyChild = false; stateDirty = false; all = false;
+        evaluate(everything ? null : (r) => (st && r.stateful) || (ch && r.structural) || [...r.f].some(x => f.has(x)));
+    };
+    const schedule = () => { if (queued) return; queued = true; requestAnimationFrame(run); };
+    const inText = (n) => { const el = n?.nodeType === 1 ? n : n?.parentElement; return !!el?.closest?.('#chat .mes_text'); };
+    const start = () => {
+        evaluate();
+        mo = new MutationObserver(records => {
+            let hit = false;
+            for (const rec of records) {
+                // 메시지 본문 안에서만 바뀐 건 무시(스트리밍·확장의 본문 꾸미기마다 계산하지 않게)
+                if (inText(rec.target)) continue;
+                hit = true;
+                if (rec.type === 'attributes') {
+                    if (rec.target === document.body || rec.target === document.documentElement) all = true;
+                    addFeats(rec.target, false);
+                    feats.add('[' + rec.attributeName);
+                    if (rec.attributeName === 'class' && rec.oldValue) for (const c of rec.oldValue.split(/\s+/)) if (c) feats.add('.' + c);
+                    if (rec.attributeName === 'id' && rec.oldValue) feats.add('#' + rec.oldValue);
+                } else {
+                    anyChild = true;
+                    for (const n of rec.addedNodes) addFeats(n, true);
+                    for (const n of rec.removedNodes) addFeats(n, true);
+                }
+            }
+            if (hit) schedule();
+        });
+        mo.observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeOldValue: true, attributeFilter: ['class', 'id', 'style', 'hidden', 'name', 'type', 'for', 'disabled', 'data-slk-view', 'data-preset-manager-for', 'data-i18n'] });
+        // 체크·입력 상태(:checked, :placeholder-shown)는 속성 변경이 아니라 이벤트로 알 수 있음
+        for (const ev of ['input', 'change', 'click']) document.addEventListener(ev, () => { stateDirty = true; schedule(); }, true);
+        // 테마를 켜는 순간 등: 전체 다시
+        window.addEventListener('slk-has-refresh', () => { all = true; schedule(); });
+    };
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start, { once: true });
+    else start();
+    window.__slkHasEvaluate = evaluate;
+    window.__slkHasProfile = () => rules.map(r => { const t = performance.now(); compute(r); return [Math.round((performance.now() - t) * 10) / 10, r.query]; }).sort((a, b) => b[0] - a[0]).slice(0, 15);
+})();
+
 // v1.8.212 — 확장이 띄우는 알림(토스트)·진행 표시줄인지: 팝업 처리(크기 조절, 탭바 숨김) 대상에서 제외
 const SLK_TOASTY = '[class*="toast" i],[id*="toast" i],[class*="snack" i],[class*="notif" i],[class*="notice" i],[role="status"],[role="alert"],[aria-live]';
 function slkLooksLikeToast(el, rect, full) {
