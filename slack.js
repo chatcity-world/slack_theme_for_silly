@@ -6564,7 +6564,7 @@ function slkConnectPromptManager() {
     }
     function begin(path) {
         if (cur) finish('다음 채팅 열기로 중단');
-        cur = { t0: now(), at: new Date().toLocaleString('ko-KR', { hour12: false }), path, marks: {}, ev: {}, render: {}, jank: { n: 0, max: 0, sum: 0 }, scripts: {}, lst: {}, cbs: {}, longs: [], loafStyle: 0, loafN: 0, mesAdded: 0, lastMut: now(), lastBusy: now() };
+        cur = { t0: now(), at: new Date().toLocaleString('ko-KR', { hour12: false }), path, marks: {}, ev: {}, render: {}, jank: { n: 0, max: 0, sum: 0 }, scripts: {}, lst: {}, cbs: {}, geo: { n: 0, ms: 0, by: {} }, longs: [], loafStyle: 0, loafN: 0, mesAdded: 0, lastMut: now(), lastBusy: now() };
         watchChat();
         cancelAnimationFrame(rafId); rafId = rawRaf(frame);
         clearInterval(quietTimer);
@@ -6639,6 +6639,47 @@ function slkConnectPromptManager() {
             return out;
         };
     }
+    // v1.8.239: 화면 크기·모양을 읽는 호출(브라우저가 그 자리에서 모양 계산·배치를 강제로 하게 됨)을
+    // 누가 몇 번, 몇 ms 했는지 — 테마가 켜져 있을 때 그 계산이 비싸지는지 보려고
+    const srcOf = () => {
+        // 0: srcOf, 1: geoRec, 2: 감싼 함수 → 3번째부터가 실제로 읽은 코드
+        const st = String(new Error().stack || '').split('\n').filter(l => /(https?|file):\/\//.test(l));
+        for (const line of st.slice(3)) {
+            const m = line.match(/((?:https?|file):\/\/[^\s)]+)/);
+            if (!m) continue;
+            const k = short(m[1].replace(/:\d+(:\d+)?$/, ''));
+            if (/^jquery/i.test(k)) continue;
+            return k;
+        }
+        return '(알 수 없음)';
+    };
+    const geoRec = (api, d) => {
+        if (!cur) return;
+        const g = cur.geo;
+        g.n++; g.ms += d;
+        if (d < 0.3) return;
+        const k = api + ' · ' + srcOf();
+        const e = g.by[k] || (g.by[k] = { n: 0, ms: 0, max: 0 });
+        e.n++; e.ms += d; e.max = Math.max(e.max, d);
+    };
+    const geoWrap = (proto, name, getter) => {
+        try {
+            const d = Object.getOwnPropertyDescriptor(proto, name);
+            if (!d) return;
+            if (getter && d.get) {
+                const orig = d.get;
+                Object.defineProperty(proto, name, { configurable: true, enumerable: d.enumerable, set: d.set, get() { if (!cur) return orig.call(this); const t = now(); try { return orig.call(this); } finally { geoRec(name, now() - t); } } });
+            } else if (!getter && typeof d.value === 'function') {
+                const orig = d.value;
+                proto[name] = function () { const self = this === undefined ? window : this; if (!cur) return orig.apply(self, arguments); const t = now(); try { return orig.apply(self, arguments); } finally { geoRec(name, now() - t); } };
+            }
+        } catch (_) {}
+    };
+    geoWrap(Element.prototype, 'getBoundingClientRect');
+    geoWrap(Element.prototype, 'getClientRects');
+    for (const n of ['offsetTop', 'offsetLeft', 'offsetWidth', 'offsetHeight', 'innerText']) geoWrap(HTMLElement.prototype, n, true);
+    for (const n of ['clientWidth', 'clientHeight', 'scrollHeight', 'scrollWidth', 'scrollTop']) geoWrap(Element.prototype, n, true);
+    geoWrap(window, 'getComputedStyle');
     // 이벤트 처리 시간(실리태번 + 모든 확장의 리스너 합)
     function hookEmit() {
         const ctx = window.SillyTavern?.getContext?.();
@@ -6713,6 +6754,10 @@ function slkConnectPromptManager() {
         if (cb.length) {
             L.push('100ms 넘게 붙잡은 타이머·프레임 콜백:');
             for (const [k, v] of cb) L.push(`  ${ms(v.ms)}${v.n > 1 ? ` (${v.n}회, 최대 ${ms(v.max)})` : ''} @${v.at}  ${k}`);
+        }
+        if (r.geo) {
+            L.push(`크기·모양 읽기(강제 계산): ${r.geo.n}회, 합 ${ms(r.geo.ms)}`);
+            for (const [k, v] of Object.entries(r.geo.by).sort((a, b) => b[1].ms - a[1].ms).slice(0, 10)) L.push(`  ${ms(v.ms)} (${v.n}회, 최대 ${ms(v.max)})  ${k}`);
         }
         if (r.longs?.length) L.push('긴 멈춤(시작 시각: 길이): ' + r.longs.slice().sort((a, b) => a[0] - b[0]).map(([a, g]) => `${a}: ${ms(g)}`).join(', '));
         const rd = Object.entries(r.render);
