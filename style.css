@@ -27982,4 +27982,4 @@ html > body #slk-chat-reloading {
     }
 }
 /* v1.8.235 — 성능: 선택자 안의 :is()/:where() 목록을 한 항목씩 풀어 씀(브라우저가 상관없는 규칙을 바로 건너뛰게). 우선순위는 :not(#slk-z) 등으로 그대로 맞춤, 겉모습 변화 없음 */
-:root { --slk-css-version: '1.8.241'; }
+:root { --slk-css-version: '1.8.242'; }

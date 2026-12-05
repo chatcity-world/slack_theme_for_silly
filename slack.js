@@ -557,6 +557,9 @@ function buildSlackUiExtensionSettings() {
                         <button type="button" class="slk-preference-button" data-slk-exp="has">실험 A</button>
                         <button type="button" class="slk-preference-button" data-slk-exp="attr">실험 B</button>
                         <button type="button" class="slk-preference-button" data-slk-exp="both">실험 C</button>
+                        <button type="button" class="slk-preference-button" data-slk-exp="child">실험 D</button>
+                        <button type="button" class="slk-preference-button" data-slk-exp="desc">실험 E</button>
+                        <button type="button" class="slk-preference-button" data-slk-exp="icon">실험 F</button>
                     </div>
                     <div id="slk-perf-status" role="status" aria-live="polite" hidden></div>
                 </section>
@@ -585,7 +588,7 @@ function buildSlackUiExtensionSettings() {
         container.querySelectorAll('[data-slk-exp]').forEach(btn => btn.addEventListener('click', () => {
             const kind = btn.dataset.slkExp;
             const n = window.slkPerfExperiment?.(kind) ?? 0;
-            say(`실험 ${({ has: 'A', attr: 'B', both: 'C' })[kind]} 적용: 규칙 ${n}개를 뺐어요. 이제 지우기 → 69개짜리 채팅 열기 → 복사해 주세요.`);
+            say(`실험 ${({ has: 'A', attr: 'B', both: 'C', child: 'D', desc: 'E', icon: 'F' })[kind]} 적용: 규칙 ${n}개를 뺐어요. 이제 지우기 → 69개짜리 채팅 열기 → 복사해 주세요.`);
         }));
         container.querySelector('#slk-perf-clear').addEventListener('click', () => {
             window.slkPerfClear?.();
@@ -6803,7 +6806,12 @@ function slkConnectPromptManager() {
     // v1.8.241: 실험 — 테마 CSS 에서 특정 종류의 선택자만 잠깐 빼기(새로고침하면 원래대로)
     let experiment = '';
     window.slkPerfExperiment = (kind) => {
-        const re = kind === 'has' ? /:has\(/ : kind === 'attr' ? /\[class[*^$~|]?=/ : /:has\(|\[class[*^$~|]?=/;
+        const re = ({
+            has: /:has\(/, attr: /\[class[*^$~|]?=/, both: /:has\(|\[class[*^$~|]?=/,
+            child: /:has\(\s*[>+~]/,                      // D: 바로 아래/옆 요소를 보는 :has
+            desc: /:has\(\s*[^>+~\s]/,                   // E: 안쪽 아무 데나 보는 :has
+            icon: /:has\(\s*>\s*:is\(i,\s*svg\):only-child\)/, // F: 아이콘만 든 버튼 판별
+        })[kind];
         let removed = 0;
         const split = (sel) => { const out = []; let d = 0, st = 0; for (let i = 0; i < sel.length; i++) { const c = sel[i]; if (c === '(' || c === '[') d++; else if (c === ')' || c === ']') d--; else if (c === ',' && !d) { out.push(sel.slice(st, i)); st = i + 1; } } out.push(sel.slice(st)); return out; };
         const walk = (list) => {
@@ -6823,7 +6831,7 @@ function slkConnectPromptManager() {
             if (!/slack_theme_for_silly\/style\.css/.test(href)) continue;
             try { walk(sh); } catch (e) { console.error('[Slack UI] experiment', e); }
         }
-        experiment = (experiment ? experiment + '+' : '') + ({ has: 'A(:has 뺌)', attr: 'B([class*=] 뺌)', both: 'C(둘 다 뺌)' })[kind] + ` ${removed}개`;
+        experiment = (experiment ? experiment + '+' : '') + ({ has: 'A(:has 뺌)', attr: 'B([class*=] 뺌)', both: 'C(둘 다 뺌)', child: 'D(:has(> 뺌)', desc: 'E(:has(안쪽) 뺌)', icon: 'F(아이콘 버튼 :has 뺌)' })[kind] + ` ${removed}개`;
         return removed;
     };
     window.slkPerfCount = () => runs.length + (cur ? 1 : 0);
