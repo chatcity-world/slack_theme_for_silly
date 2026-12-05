@@ -370,18 +370,24 @@ function slkApplyHeaderImage() {
 function applySlackUiSettings() {
     document.body.classList.toggle('slk-ui', SLK_UI_SETTINGS.enabled);
     document.body.classList.remove('slk-dark'); // Remove any older saved dark-mode class.
-    document.body.style.setProperty('--slk-chat-font-size', `${SLK_UI_SETTINGS.fontSize}px`);
-    document.body.style.setProperty('--slk-chat-line-height', String(SLK_UI_SETTINGS.lineHeight));
-    document.body.style.setProperty('--slk-chat-letter-spacing-adjust', `${SLK_UI_SETTINGS.letterSpacing}px`);
-    document.body.classList.toggle('slk-dialogue-custom', Boolean(SLK_UI_SETTINGS.dialogueColor));
-    if (SLK_UI_SETTINGS.dialogueColor) document.body.style.setProperty('--slk-dialogue-bg', SLK_UI_SETTINGS.dialogueColor);
-    else document.body.style.removeProperty('--slk-dialogue-bg');
+    // v1.8.253: 값이 같으면 건드리지 않음 — body 의 변수를 바꾸면 화면 전체(2만 개 요소)를 다시 계산함
+    const setVar = (el, name, value) => {
+        if (value) { if (el.style.getPropertyValue(name) !== value) el.style.setProperty(name, value); }
+        else if (el.style.getPropertyValue(name)) el.style.removeProperty(name);
+    };
+    setVar(document.body, '--slk-chat-font-size', `${SLK_UI_SETTINGS.fontSize}px`);
+    setVar(document.body, '--slk-chat-line-height', String(SLK_UI_SETTINGS.lineHeight));
+    setVar(document.body, '--slk-chat-letter-spacing-adjust', `${SLK_UI_SETTINGS.letterSpacing}px`);
+    // 대사 배경·글자 색은 채팅 안에서만 쓰므로 #chat 에만 둠(색을 고르는 동안 화면 전체를 다시 계산하지 않게)
+    const inkHost = document.getElementById('chat') || document.body;
+    if (inkHost !== document.body) for (const n of ['--slk-dialogue-bg', '--slk-ink-narration', '--slk-ink-dialogue', '--slk-ink-ascii', '--slk-ink-code']) setVar(document.body, n, '');
+    if (document.body.classList.contains('slk-dialogue-custom') !== Boolean(SLK_UI_SETTINGS.dialogueColor)) document.body.classList.toggle('slk-dialogue-custom', Boolean(SLK_UI_SETTINGS.dialogueColor));
+    setVar(inkHost, '--slk-dialogue-bg', SLK_UI_SETTINGS.dialogueColor || '');
     // The three ink colors are independent. Empty values keep the native theme colors.
     for (const [pref, slug] of [['narrationInk', 'narration'], ['dialogueInk', 'dialogue'], ['asciiInk', 'ascii'], ['codeInk', 'code']]) {
         const color = SLK_UI_SETTINGS[pref];
-        document.body.classList.toggle(`slk-ink-${slug}`, Boolean(color));
-        if (color) document.body.style.setProperty(`--slk-ink-${slug}`, color);
-        else document.body.style.removeProperty(`--slk-ink-${slug}`);
+        if (document.body.classList.contains(`slk-ink-${slug}`) !== Boolean(color)) document.body.classList.toggle(`slk-ink-${slug}`, Boolean(color));
+        setVar(inkHost, `--slk-ink-${slug}`, color || '');
     }
     slkApplyHeaderImage();
     if (!SLK_UI_SETTINGS.enabled) {
@@ -800,7 +806,12 @@ function buildSlackUiExtensionSettings() {
         syncColorFields();
         applySlackUiSettings();
     };
-    colorPicker.addEventListener('input', () => setDialogueColor(colorPicker.value.toUpperCase()));
+    // v1.8.253: 색 고르는 창을 끄는 동안 input 이 연달아 오므로 한 프레임에 한 번만 적용
+    let dialogueRaf = 0;
+    colorPicker.addEventListener('input', () => {
+        if (dialogueRaf) return;
+        dialogueRaf = requestAnimationFrame(() => { dialogueRaf = 0; setDialogueColor(colorPicker.value.toUpperCase()); });
+    });
     // Never apply, normalize, or validate while the user is typing.
     // Commit only after the input loses focus (e.g. dismissing the iOS keyboard).
     colorHex.addEventListener('input', () => {
@@ -847,7 +858,11 @@ function buildSlackUiExtensionSettings() {
             drawInkFields(row);
             applySlackUiSettings();
         };
-        picker.addEventListener('input', () => setInk(picker.value.toUpperCase()));
+        let inkRaf = 0;
+        picker.addEventListener('input', () => {
+            if (inkRaf) return;
+            inkRaf = requestAnimationFrame(() => { inkRaf = 0; setInk(picker.value.toUpperCase()); });
+        });
         // Preserve the exact typed text while the keyboard is open.
         // Validate and apply only after editing is finished.
         hex.addEventListener('input', () => {

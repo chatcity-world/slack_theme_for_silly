@@ -27985,7 +27985,7 @@ html > body #slk-chat-reloading {
 /* v1.8.243 — :has() 868개를 slk-hxN 클래스로 (v1.8.244: 이름이 기존 slk-hN 상태 클래스와 겹쳐 slk-hxN 으로 바꿈) 바꿈(클래스는 slack.js slkHasClasses 가 붙임). 아이폰 사파리에서 화면이 바뀔 때마다 :has 를 다시 확인하느라 느려지던 문제 */
 /* v1.8.248 — 1.8.244 내용으로 되돌림(1.8.245~247 의 확장 팝업 키보드 대응 취소) */
 /* v1.8.249 — 다크 모드: 이 파일에서 tools/gen-dark.py 로 style-dark.css 를 만듦. 색을 바꾸면 다시 생성할 것 */
-:root { --slk-css-version: '1.8.252'; }
+:root { --slk-css-version: '1.8.253'; }
 
 /* ===== 다크 모드 파일 — style.css 에서 tools/gen-dark.py 로 자동 생성. 직접 고치지 말 것 ===== */
 html { color-scheme: dark; }
@@ -28010,6 +28010,15 @@ html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f) .slk-foreign
   --slk-surface: #222224;
   background-color: #222224 !important;
   box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 18px 48px rgba(0,0,0,.55) !important;
+}
+/* 입력창 펼친 상태: 라이트용 흰색 그라데이션 테두리 그림(border-image)이 다크에서 두꺼운 흰 테두리로 보임 → 얇은 선으로 */
+@layer slk-composer-profile-spacing {
+ @media screen and (max-width:1000px) {
+  html.slk-dark body.slk-ui.slk-composing #form_sheld #send_form.slk-compose-open {
+    border-image: none !important;
+    border-color: rgba(255,255,255,.10) !important;
+  }
+ }
 }
 /* 채팅 헤더의 떠 있는 버튼 그림자: 진한 검은 번짐 대신 옅게 (채팅 헤더 규칙이 @layer 안이라 같은 레이어에) */
 @layer slk-mobile-header-state {

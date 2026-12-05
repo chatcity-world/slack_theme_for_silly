@@ -26,6 +26,15 @@ html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f) .slk-foreign
   background-color: #222224 !important;
   box-shadow: 0 0 0 1px rgba(255,255,255,.12), 0 18px 48px rgba(0,0,0,.55) !important;
 }
+/* 입력창 펼친 상태: 라이트용 흰색 그라데이션 테두리 그림(border-image)이 다크에서 두꺼운 흰 테두리로 보임 → 얇은 선으로 */
+@layer slk-composer-profile-spacing {
+ @media screen and (max-width:1000px) {
+  html.slk-dark body.slk-ui.slk-composing #form_sheld #send_form.slk-compose-open {
+    border-image: none !important;
+    border-color: rgba(255,255,255,.10) !important;
+  }
+ }
+}
 /* 채팅 헤더의 떠 있는 버튼 그림자: 진한 검은 번짐 대신 옅게 (채팅 헤더 규칙이 @layer 안이라 같은 레이어에) */
 @layer slk-mobile-header-state {
 html.slk-dark body.slk-ui:not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk-h#slk-i#slk-j) #slk-chat-back,
