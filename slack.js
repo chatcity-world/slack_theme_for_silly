@@ -4582,9 +4582,26 @@ function slkObserveChatContent(callback) {
     const pending = new Set();
     let scheduled = false;
     const remeasure = new Set();
+    // v1.8.245: 확장 팝업(테마가 slk-foreign-modal-open 을 붙이는 창)이 떠 있는 동안은 건너뛰기를 끔.
+    // 아이폰에서 그 팝업 위로 채팅 글자가 비쳐 보이고, 입력칸을 눌러도 키보드가 안 올라오던 문제.
+    const paused = () => document.documentElement.classList.contains('slk-foreign-modal-open');
+    let wasPaused = false;
+    new MutationObserver(() => {
+        const p = paused();
+        if (p === wasPaused) return;
+        wasPaused = p;
+        const chat = document.getElementById('chat');
+        if (!chat) return;
+        if (p) {
+            for (const m of chat.querySelectorAll(':scope > .mes')) if (m.style.contentVisibility === 'auto') m.style.setProperty('content-visibility', 'visible', 'important');
+        } else {
+            chat.querySelectorAll(':scope > .mes').forEach(queue);
+        }
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
     const apply = () => {
         scheduled = false;
         if (!document.body?.classList.contains('slk-ui')) { pending.clear(); remeasure.clear(); return; }
+        if (paused()) { remeasure.clear(); return; } // 팝업이 닫히면 위 감시자가 다시 넣음
         // 건너뛰는 동안 내용이 바뀐 메시지(이미지 로드·확장이 붙인 것 등)는 잠깐 그려서 높이를 다시 잼
         const chatEl = document.getElementById('chat');
         const stale = chatEl ? [...remeasure].filter(m => m.isConnected && m.style.contentVisibility === 'auto' && offscreen(m, chatEl)) : [];
