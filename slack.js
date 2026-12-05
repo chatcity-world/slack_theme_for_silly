@@ -573,6 +573,14 @@ function buildSlackUiExtensionSettings() {
                         <span class="slk-setting-switch-track" aria-hidden="true"></span>
                     </label>
                 </div>
+                <section class="slk-preference-section slk-logo-preference slk-color-mode-preference" aria-label="화면 모드 설정">
+                    <div class="slk-preference-heading">화면 모드</div>
+                    <div class="slk-header-image-options" role="radiogroup" aria-label="화면 모드">
+                        <label><input type="radio" name="slk-color-mode" value="light"><span>라이트</span></label>
+                        <label><input type="radio" name="slk-color-mode" value="dark"><span>다크</span></label>
+                        <label><input type="radio" name="slk-color-mode" value="system"><span>기기 설정</span></label>
+                    </div>
+                </section>
                 <section class="slk-preference-section slk-logo-preference" aria-label="로고 이미지 설정">
                     <div class="slk-preference-heading">로고 이미지</div>
                     <div class="slk-header-image-options" role="radiogroup" aria-label="로고 이미지 종류">
@@ -862,6 +870,18 @@ function buildSlackUiExtensionSettings() {
     });
     // The registered image is SillyTavern's own logo, already replaced by the user.
     // Never store or require a separate Slack UI upload.
+    // v1.8.249: 화면 모드(라이트/다크/기기 설정) — index.js 의 slkApplyColorMode 가 스타일 파일을 바꿔 끼움
+    {
+        let mode = 'light';
+        try { mode = localStorage.getItem('slk-ui-color-mode') || 'light'; } catch { /* noop */ }
+        const radios = container.querySelectorAll('input[name="slk-color-mode"]');
+        radios.forEach(r => { r.checked = r.value === mode; });
+        radios.forEach(r => r.addEventListener('change', () => {
+            if (!r.checked) return;
+            try { localStorage.setItem('slk-ui-color-mode', r.value); } catch { /* noop */ }
+            window.slkApplyColorMode?.();
+        }));
+    }
     const modes = container.querySelectorAll('input[name="slk-header-image-mode"]');
     const syncAvatarFields = () => {
         modes.forEach(radio => { radio.checked = radio.value === SLK_UI_SETTINGS.headerImageMode; });
@@ -1905,7 +1925,7 @@ function slkLoadingEl() {
         transform: 'translate(-50%, -50%)', margin: '0', 'z-index': '2147483646',
         display: 'flex', 'align-items': 'center', gap: '8px', width: 'auto', height: 'auto',
         'max-width': 'calc(100vw - 48px)', padding: '8px 14px', border: '0', 'border-radius': '999px',
-        background: '#FFFFFF', color: '#616061', 'box-shadow': '0 4px 16px rgba(0,0,0,.16), 0 1px 3px rgba(0,0,0,.08)',
+        background: 'var(--slk-pill-bg, #FFFFFF)', color: 'var(--slk-pill-fg, #616061)', 'box-shadow': '0 4px 16px rgba(0,0,0,.16), 0 1px 3px rgba(0,0,0,.08)',
         'font-family': 'var(--slk-font, -apple-system, system-ui, sans-serif)', 'font-size': '12px', 'font-weight': '400',
         'line-height': '16px', 'white-space': 'nowrap', 'pointer-events': 'none', overflow: 'visible',
         opacity: '1', visibility: 'visible', 'box-sizing': 'border-box',
@@ -1922,7 +1942,7 @@ function slkLoadingEl() {
     const text = document.createElement('div');
     text.className = 'slk-cr-t';
     text.textContent = '채팅 불러오는 중… 잠시만 기다려 주세요';
-    for (const [k, v] of Object.entries({ color: '#616061', 'font-size': '12px', 'font-weight': '400', 'line-height': '16px', overflow: 'hidden', 'text-overflow': 'ellipsis' }))
+    for (const [k, v] of Object.entries({ color: 'var(--slk-pill-fg, #616061)', 'font-size': '12px', 'font-weight': '400', 'line-height': '16px', overflow: 'hidden', 'text-overflow': 'ellipsis' }))
         text.style.setProperty(k, v, 'important');
     el.append(spin, text);
     if (!document.getElementById('slk-cr-kf')) {
@@ -2113,7 +2133,7 @@ function slkSyncStatusBar() {
     slkStatusActive = true;
     const light = body.dataset.slkHeaderView === 'chat' || body.classList.contains('slk-header-compact') || slkSplashIsVisible();
     const state = light ? 'light' : 'purple';
-    const desired = light ? '#FFFFFF' : '#441848';
+    const desired = light ? (root.classList.contains('slk-dark') ? '#1a1a1a' : '#FFFFFF') : '#441848';
     if (root.dataset.slkStatusColor !== state) root.dataset.slkStatusColor = state;
     if (surface && surface.dataset.slkStatusColor !== state) surface.dataset.slkStatusColor = state;
     // Both the early loader and live view use the same metadata owner.
@@ -2732,11 +2752,11 @@ if (SLK_UI_SETTINGS.enabled) {
                 : isFooterDrawerOpen(document.querySelector(btn.dataset.drawer));
             if (btn.getAttribute('aria-pressed') !== String(active)) btn.setAttribute('aria-pressed', String(active));
             slkSyncNavGlyph(btn, active);
-            const bg = active ? '#EFEAF0' : 'transparent';
-            const fg = active ? '#4A154B' : '#616061';
-            // CSSOM serializes hex colors to rgb(); compare canonical values.
-            const bgCss = active ? 'rgb(239, 234, 240)' : 'transparent';
-            const fgCss = active ? 'rgb(74, 21, 75)' : 'rgb(97, 96, 97)';
+            // v1.8.249: 다크 모드에서 바꿀 수 있게 변수로(없으면 원래 색)
+            const bg = active ? 'var(--slk-footer-tab-active-bg, #EFEAF0)' : 'transparent';
+            const fg = active ? 'var(--slk-footer-tab-active-fg, #4A154B)' : 'var(--slk-footer-tab-fg, #616061)';
+            const bgCss = bg;
+            const fgCss = fg;
             if (![bg, bgCss].includes(btn.style.getPropertyValue('background')) || btn.style.getPropertyPriority('background') !== 'important') btn.style.setProperty('background', bg, 'important');
             if (![fg, fgCss].includes(btn.style.getPropertyValue('color')) || btn.style.getPropertyPriority('color') !== 'important') btn.style.setProperty('color', fg, 'important');
         }
@@ -2785,7 +2805,7 @@ if (SLK_UI_SETTINGS.enabled) {
                     'min-width': '0', 'max-width': '52px', 'height': '44px',
                     'margin': '0', 'padding': '0', 'border': '0',
                     'border-radius': '999px', 'background': 'transparent',
-                    'color': '#616061', 'box-shadow': 'none',
+                    'color': 'var(--slk-footer-tab-fg, #616061)', 'box-shadow': 'none',
                     'appearance': 'none', '-webkit-appearance': 'none',
                     'opacity': '1', 'visibility': 'visible', 'pointer-events': 'auto',
                     'cursor': 'pointer'
@@ -2822,10 +2842,11 @@ if (SLK_UI_SETTINGS.enabled) {
             'margin': '0', 'padding': '0 6px',
             'align-items': 'center', 'justify-content': 'space-around',
             'flex-direction': 'row', 'overflow': 'visible',
-            'border': '1px solid rgba(255,255,255,.75)',
+            // v1.8.249: 다크 모드(style-dark.css)에서 바꿀 수 있게 변수로 — 없으면 원래 값
+            'border': '1px solid var(--slk-footer-border, rgba(255,255,255,.75))',
             'border-radius': '999px',
-            'background': 'rgba(255,255,255,.22)',
-            'box-shadow': '0 8px 28px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.65)',
+            'background': 'var(--slk-footer-bg, rgba(255,255,255,.22))',
+            'box-shadow': 'var(--slk-footer-shadow, 0 8px 28px rgba(0,0,0,.10), inset 0 1px 0 rgba(255,255,255,.65))',
             'backdrop-filter': 'blur(14px) saturate(200%)',
             '-webkit-backdrop-filter': 'blur(14px) saturate(200%)',
             'transform': 'none', 'filter': 'none', 'z-index': '2147483646'

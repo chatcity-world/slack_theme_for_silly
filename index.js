@@ -207,13 +207,42 @@ try { if (localStorage.getItem('slk-ui-enabled') === 'false') document.documentE
         try { return localStorage.getItem('slk-ui-enabled') === 'false'; }
         catch { return false; }
     })();
+    // v1.8.249: 다크 모드 — 라이트(style.css)와 다크(style-dark.css) 중 하나만 불러옴(둘 다 겹쳐 쓰지 않아 가벼움)
+    const colorMode = () => { try { return localStorage.getItem('slk-ui-color-mode') || 'light'; } catch { return 'light'; } };
+    const darkMq = matchMedia('(prefers-color-scheme: dark)');
+    const wantDark = () => { const m = colorMode(); return m === 'dark' || (m === 'system' && darkMq.matches); };
+    const cssFile = () => (wantDark() ? 'style-dark.css' : 'style.css');
+    // 실행 중 모드 바꾸기: 새 파일을 다 불러온 뒤에 예전 파일을 빼서 깜박임 없음
+    let swapping = null;
+    window.slkApplyColorMode = () => {
+        const file = cssFile();
+        document.documentElement.classList.toggle('slk-dark', file === 'style-dark.css');
+        const paths = ['style.css', 'style-dark.css'].map(f => new URL(f, base).pathname);
+        const links = [...document.querySelectorAll('link[rel="stylesheet"]')].filter(l => { try { return paths.includes(new URL(l.href, location.href).pathname); } catch { return false; } });
+        const target = new URL(file, base).pathname;
+        if (links.some(l => !l.disabled && new URL(l.href, location.href).pathname === target)) {
+            for (const l of links) if (new URL(l.href, location.href).pathname !== target) l.remove();
+            return;
+        }
+        if (swapping) swapping.remove();
+        const next = document.createElement('link');
+        next.rel = 'stylesheet';
+        const href = new URL(file, base); href.searchParams.set('v', v); next.href = href.href;
+        swapping = next;
+        // 파일 안의 @import(웹폰트 등)가 실패하면 load 대신 error 가 나도 시트 자체는 읽혔으니 똑같이 바꿔 끼움
+        const done = () => { if (swapping !== next) return; swapping = null; for (const l of links) l.remove(); window.dispatchEvent(new Event('slk-has-refresh')); };
+        next.addEventListener('load', done); next.addEventListener('error', () => { if (next.sheet) done(); });
+        (links.at(-1) || document.head.lastChild).after(next);
+    };
+    darkMq.addEventListener?.('change', () => { if (colorMode() === 'system' && !disabled) window.slkApplyColorMode(); });
     // 스타일도 최신으로 (ST가 넣은 style.css 링크에 버전 붙이기)
     try {
         const cssPath = new URL('style.css', base).pathname;
+        if (!disabled) document.documentElement.classList.toggle('slk-dark', wantDark());
         const link = [...document.querySelectorAll('link[rel="stylesheet"]')].find(l => {
             try { return new URL(l.href, location.href).pathname === cssPath; } catch { return false; }
         });
-        const href = new URL('style.css', base); href.searchParams.set('v', v);
+        const href = new URL(disabled ? 'style.css' : cssFile(), base); href.searchParams.set('v', v);
         if (link) {
             link.disabled = disabled;
             if (!disabled && !link.href.includes('v=' + v)) link.href = href.href;
