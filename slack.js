@@ -538,9 +538,42 @@ function buildSlackUiExtensionSettings() {
                     </div>
                     <div id="slk-theme-font-status" role="status" aria-live="polite" hidden></div>
                 </section>
+                <section id="slk-perf-settings" class="slk-preference-section" aria-label="속도 측정">
+                    <div class="slk-preference-heading">속도 측정 (임시)</div>
+                    <div class="slk-perf-desc" style="font-size:12px;line-height:17px;color:#616061;margin:2px 0 8px">느린 채팅을 한 번 연 뒤, 화면이 다 뜨면 복사해서 보내 주세요. 최근 5번까지 이 기기에만 저장돼요.</div>
+                    <div class="slk-header-image-options slk-perf-actions">
+                        <button type="button" id="slk-perf-copy" class="slk-preference-button">측정 결과 복사</button>
+                        <button type="button" id="slk-perf-clear" class="slk-preference-button">지우기</button>
+                    </div>
+                    <div id="slk-perf-status" role="status" aria-live="polite" hidden></div>
+                </section>
             </div>
         </div>`;
     list.appendChild(container);
+
+    // v1.8.237: 임시 속도 측정 결과 복사 / 지우기 (원인 찾으면 뺄 것)
+    {
+        const status = container.querySelector('#slk-perf-status');
+        const say = (msg) => { status.textContent = msg; status.hidden = false; clearTimeout(say.t); say.t = setTimeout(() => { status.hidden = true; }, 5000); };
+        const copyText = async (text) => {
+            try { await navigator.clipboard.writeText(text); return true; } catch (_) {}
+            const ta = document.createElement('textarea');
+            ta.value = text; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+            document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, text.length);
+            let ok = false; try { ok = document.execCommand('copy'); } catch (_) {}
+            ta.remove(); return ok;
+        };
+        container.querySelector('#slk-perf-copy').addEventListener('click', async () => {
+            const text = window.slkPerfReport?.() || '';
+            const n = window.slkPerfCount?.() || 0;
+            if (!n) { say('아직 측정된 게 없어요. 채팅을 하나 열고 화면이 다 뜬 뒤 다시 눌러 주세요.'); return; }
+            say(await copyText(text) ? `복사했어요 (${n}번 측정). 대화창에 붙여 넣어 주세요.` : '복사하지 못했어요. 다시 눌러 주세요.');
+        });
+        container.querySelector('#slk-perf-clear').addEventListener('click', () => {
+            window.slkPerfClear?.();
+            say('측정 결과를 지웠어요.');
+        });
+    }
 
     const header = container.querySelector('.inline-drawer-toggle');
     const content = container.querySelector('.inline-drawer-content');
@@ -6324,13 +6357,15 @@ function slkConnectPromptManager() {
                 try { slkChatLoadWatch.start(); } catch (e) { add('loading-ui-error', { error: String(e).slice(0, 160) }); }
                 // v1.8.225: 안내가 화면에 한 번 그려진 다음에 요청을 보냄(응답 뒤엔 실리태번이 바빠서 화면을 못 그림)
                 const self = this, args = arguments, t0 = performance.now();
+                try { window.__slkPerf?.begin(path); } catch (_) {}
                 return new Promise(resolve => {
                     let done = false;
                     const go = () => { if (!done) { done = true; resolve(); } };
                     requestAnimationFrame(() => setTimeout(go, 0));
                     setTimeout(go, 120);
-                }).then(() => original.apply(self, args)).then(res => {
+                }).then(() => { try { window.__slkPerf?.mark('요청 보냄'); } catch (_) {} return original.apply(self, args); }).then(res => {
                     add('res', { path, status: res.status, ms: Math.round(performance.now() - t0), size: res.headers?.get?.('content-length') || undefined });
+                    try { window.__slkPerf?.response(res); } catch (_) {}
                     return res;
                 }, err => { add('res-error', { path, ms: Math.round(performance.now() - t0), error: String(err).slice(0, 160) }); throw err; });
             }
@@ -6375,6 +6410,175 @@ function slkConnectPromptManager() {
 
 
 
+})();
+
+// v1.8.237 — 임시 속도 측정: 채팅을 열 때 어디서 시간이 걸리는지 단계별로 기록 (원인 찾으면 뺄 것)
+(function slkPerfProbe() {
+    const KEY = 'slk-perf-log';
+    const now = () => performance.now();
+    let runs = [];
+    try { const old = JSON.parse(localStorage.getItem(KEY) || '[]'); if (Array.isArray(old)) runs = old.slice(-5); } catch (_) {}
+    const save = () => { try { localStorage.setItem(KEY, JSON.stringify(runs.slice(-5))); } catch (_) {} };
+    let cur = null, rafId = 0, quietTimer = 0, capTimer = 0, mo = null;
+    const short = (u) => {
+        u = String(u || '');
+        const m = u.match(/extensions\/(?:third-party\/)?([^/?#]+)/);
+        if (m) return 'ext:' + decodeURIComponent(m[1]);
+        return (u.split('?')[0].split('/').pop() || u || '(알 수 없음)').slice(0, 60);
+    };
+    function mark(name) { if (cur && cur.marks[name] == null) cur.marks[name] = Math.round(now() - cur.t0); }
+    function frame(ts) {
+        if (!cur) return;
+        if (cur.lastFrame) {
+            const gap = ts - cur.lastFrame;
+            if (gap > 50) { cur.jank.n++; cur.jank.sum += gap; cur.jank.max = Math.max(cur.jank.max, gap); cur.lastBusy = now(); }
+        }
+        cur.lastFrame = ts;
+        rafId = requestAnimationFrame(frame);
+    }
+    function measureRender(kind) {
+        if (!cur) return;
+        const chat = document.getElementById('chat');
+        const t = now();
+        try { chat?.getBoundingClientRect(); void document.body.offsetHeight; } catch (_) {}
+        const d = now() - t;
+        const r = cur.render[kind] || (cur.render[kind] = { n: 0, ms: 0, max: 0 });
+        r.n++; r.ms += d; r.max = Math.max(r.max, d);
+    }
+    function watchChat() {
+        const chat = document.getElementById('chat');
+        if (!chat || mo) return;
+        mo = new MutationObserver(list => {
+            if (!cur) return;
+            let added = 0;
+            for (const m of list) for (const n of m.addedNodes) if (n.nodeType === 1 && n.classList?.contains('mes')) added++;
+            cur.lastMut = now();
+            if (added) {
+                cur.mesAdded += added;
+                mark('첫 메시지 표시');
+                measureRender('메시지 추가 직후');
+            }
+        });
+        mo.observe(chat, { childList: true, subtree: true });
+    }
+    function begin(path) {
+        if (cur) finish('다음 채팅 열기로 중단');
+        cur = { t0: now(), at: new Date().toLocaleString('ko-KR', { hour12: false }), path, marks: {}, ev: {}, render: {}, jank: { n: 0, max: 0, sum: 0 }, scripts: {}, loafStyle: 0, loafN: 0, mesAdded: 0, lastMut: now(), lastBusy: now() };
+        watchChat();
+        cancelAnimationFrame(rafId); rafId = requestAnimationFrame(frame);
+        clearInterval(quietTimer);
+        quietTimer = setInterval(() => {
+            if (!cur) return;
+            const t = now();
+            if (cur.marks.CHAT_LOADED != null && t - cur.lastMut > 2000 && t - cur.lastBusy > 2000) finish('안정');
+        }, 500);
+        clearTimeout(capTimer);
+        capTimer = setTimeout(() => finish('40초 넘음'), 40000);
+    }
+    function response(res) {
+        mark('응답 도착');
+        if (!cur || !res || typeof res.json !== 'function') return;
+        const size = res.headers?.get?.('content-length');
+        if (size) cur.bytes = Number(size);
+        const orig = res.json.bind(res);
+        res.json = () => orig().then(v => { mark('응답 읽기 끝'); if (Array.isArray(v)) cur && (cur.serverMsgs = v.length); return v; });
+        const origText = res.text.bind(res);
+        res.text = () => origText().then(v => { mark('응답 읽기 끝'); if (cur && !cur.bytes) cur.bytes = v.length; return v; });
+    }
+    function finish(reason) {
+        if (!cur) return;
+        const r = cur; cur = null;
+        cancelAnimationFrame(rafId); clearInterval(quietTimer); clearTimeout(capTimer);
+        r.marks['끝(' + reason + ')'] = reason === '안정' ? Math.max(Math.round(Math.max(r.lastMut, r.lastBusy) - r.t0), r.marks.CHAT_LOADED || 0) : Math.round(now() - r.t0);
+        try {
+            const ctx = window.SillyTavern?.getContext?.();
+            r.msgs = Array.isArray(ctx?.chat) ? ctx.chat.length : undefined;
+        } catch (_) {}
+        try { r.chatNodes = document.getElementById('chat')?.getElementsByTagName('*').length; r.allNodes = document.getElementsByTagName('*').length; } catch (_) {}
+        try { r.mesShown = document.querySelectorAll('#chat .mes').length; } catch (_) {}
+        delete r.lastFrame; delete r.lastMut; delete r.lastBusy; delete r.t0;
+        runs.push(r); runs = runs.slice(-5); save();
+    }
+    // 이벤트 처리 시간(실리태번 + 모든 확장의 리스너 합)
+    function hookEmit() {
+        const ctx = window.SillyTavern?.getContext?.();
+        const es = ctx?.eventSource;
+        const types = ctx?.eventTypes || ctx?.event_types;
+        if (!es || !types || es.__slkPerf) return !!es?.__slkPerf;
+        es.__slkPerf = true;
+        if (types.CHAT_CHANGED) es.on(types.CHAT_CHANGED, () => mark('CHAT_CHANGED'));
+        if (types.CHAT_LOADED) es.on(types.CHAT_LOADED, () => mark('CHAT_LOADED'));
+        for (const fn of ['emit', 'emitAndWait']) {
+            const orig = es[fn];
+            if (typeof orig !== 'function') continue;
+            es[fn] = function (name) {
+                if (!cur) return orig.apply(this, arguments);
+                const t = now(), run = cur;
+                const rec = (d) => { const e = run.ev[name] || (run.ev[name] = { n: 0, ms: 0, max: 0 }); e.n++; e.ms += d; e.max = Math.max(e.max, d); };
+                let out;
+                try { out = orig.apply(this, arguments); } catch (e) { rec(now() - t); throw e; }
+                if (out && typeof out.then === 'function') return out.finally(() => rec(now() - t));
+                rec(now() - t);
+                return out;
+            };
+        }
+        return true;
+    }
+    let tries = 0;
+    const timer = setInterval(() => { if (hookEmit() || ++tries > 120) clearInterval(timer); }, 500);
+    // 스크립트별 시간 (안드로이드 크롬 등 지원 기기만)
+    let LOAF = false;
+    try {
+        LOAF = !!PerformanceObserver.supportedEntryTypes?.includes('long-animation-frame');
+        if (PerformanceObserver.supportedEntryTypes?.includes('long-animation-frame')) {
+            new PerformanceObserver(list => {
+                if (!cur) return;
+                for (const e of list.getEntries()) {
+                    cur.loafN++;
+                    if (e.styleAndLayoutStart) cur.loafStyle += Math.max(0, e.startTime + e.duration - e.styleAndLayoutStart);
+                    for (const sc of e.scripts || []) {
+                        const k = short(sc.sourceURL) + (sc.invoker ? ' · ' + String(sc.invoker).slice(0, 50) : '');
+                        cur.scripts[k] = (cur.scripts[k] || 0) + sc.duration;
+                        if (sc.forcedStyleAndLayoutDuration) cur.scripts['  └ 강제 모양계산 ' + short(sc.sourceURL)] = (cur.scripts['  └ 강제 모양계산 ' + short(sc.sourceURL)] || 0) + sc.forcedStyleAndLayoutDuration;
+                    }
+                }
+            }).observe({ type: 'long-animation-frame', buffered: false });
+        } else if (PerformanceObserver.supportedEntryTypes?.includes('longtask')) {
+            new PerformanceObserver(list => {
+                if (!cur) return;
+                for (const e of list.getEntries()) { cur.scripts['긴 작업(출처 모름)'] = (cur.scripts['긴 작업(출처 모름)'] || 0) + e.duration; }
+            }).observe({ type: 'longtask', buffered: false });
+        }
+    } catch (_) {}
+    const ms = (v) => Math.round(v) + 'ms';
+    function fmt(r, i) {
+        const L = [];
+        L.push(`#${i + 1} ${r.at}  (${r.path})`);
+        L.push(`채팅: 저장된 메시지 ${r.msgs ?? '?'}개 / 화면에 ${r.mesShown ?? '?'}개, 채팅 안 요소 ${r.chatNodes ?? '?'}개, 전체 요소 ${r.allNodes ?? '?'}개${r.bytes ? `, 파일 ${Math.round(r.bytes / 1024)}KB` : ''}`);
+        L.push('시간표(요청 시작부터): ' + Object.entries(r.marks).sort((a, b) => a[1] - b[1]).map(([k, v]) => `${k} ${v}`).join(' → '));
+        const ev = Object.entries(r.ev).sort((a, b) => b[1].ms - a[1].ms).slice(0, 10);
+        if (ev.length) L.push('이벤트 처리(실리태번+확장): ' + ev.map(([k, v]) => `${k} ${v.n}회 ${ms(v.ms)}${v.n > 1 ? ` (최대 ${ms(v.max)})` : ''}`).join(', '));
+        const rd = Object.entries(r.render);
+        if (rd.length) L.push('모양 계산+배치: ' + rd.map(([k, v]) => `${k} ${v.n}회 ${ms(v.ms)} (최대 ${ms(v.max)})`).join(', '));
+        L.push(`화면 멈춤(50ms 넘는 프레임): ${r.jank.n}번, 합 ${ms(r.jank.sum)}, 가장 긴 것 ${ms(r.jank.max)}`);
+        const sc = Object.entries(r.scripts).sort((a, b) => b[1] - a[1]).slice(0, 15);
+        if (sc.length) {
+            L.push(`스크립트별(긴 프레임 ${r.loafN}개, 그중 모양 계산 ${ms(r.loafStyle)}):`);
+            for (const [k, v] of sc) L.push(`  ${k}: ${ms(v)}`);
+        } else L.push(LOAF ? '스크립트별: 긴 프레임 없음' : '스크립트별: 이 기기는 지원 안 함');
+        return L.join('\n');
+    }
+    window.__slkPerf = { begin, mark, response, finish };
+    window.slkPerfCount = () => runs.length + (cur ? 1 : 0);
+    window.slkPerfClear = () => { runs = []; save(); };
+    window.slkPerfReport = () => {
+        if (cur) finish('복사 시점까지');
+        const ver = getComputedStyle(document.documentElement).getPropertyValue('--slk-css-version').replace(/['"\s]/g, '');
+        const head = `Slack UI ${ver} 속도 측정 (${runs.length}번)\n기기: ${navigator.userAgent}\n화면: ${innerWidth}x${innerHeight} @${devicePixelRatio}\n`;
+        let exts = [];
+        try { exts = [...new Set([...document.querySelectorAll('script[src*="extensions/"], link[href*="extensions/"]')].map(e => short(e.src || e.href)))]; } catch (_) {}
+        return head + `확장: ${exts.join(', ') || '?'}\n\n` + runs.map(fmt).join('\n\n');
+    };
 })();
 
 // v1.8.172 — ⋯ 메뉴의 '분기'와 '체크포인트'는 새 채팅 파일을 만들고 그쪽으로 넘어갑니다.
