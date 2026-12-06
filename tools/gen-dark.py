@@ -4,6 +4,8 @@ import re,sys,json,colorsys,math
 EXTRA='''
 /* ===== 다크 모드 파일 — style.css 에서 tools/gen-dark.py 로 자동 생성. 직접 고치지 말 것 ===== */
 html { color-scheme: dark; }
+/* PC 스크롤바(얇은 막대): 상속되는 속성이라 html 에 한 번만 */
+html.slk-dark { scrollbar-color: rgba(255,255,255,.22) transparent; }
 html {
   --slk-footer-bg: rgba(34,37,41,.72);
   --slk-footer-border: rgba(255,255,255,.08);
@@ -164,12 +166,30 @@ out=[];i=0;n=len(src);depth=0
 # simple tokenizer: copy comments/strings verbatim; when inside a {...} block that holds declarations, transform "prop: value" segments
 res=[];pos=0
 DECL=re.compile(r'(^|[{;\s])(--[\w-]+|-?[a-zA-Z][\w-]*)(\s*:\s*)([^;{}]*)')
-def process_block(text):
+MASK=re.compile(r'(-webkit-)?mask(-image)?\s*:\s*(url|var|image-set)',re.I)
+THUMB=re.compile(r'thumb|slider-handle|slider_handle',re.I)
+KNOB=re.compile(r'(toggle|switch|slk-sw)[^,]*::?(before|after)\s*$',re.I)
+ICON=re.compile(r'((^|[\s>])i(\.[\w-]+|\[[^\]]*\]|:[\w-]+(\([^)]*\))?)*|>\s*a|\.fa-[\w-]+|note-link-span)::?before\s*$')
+def _all(rx,sel):
+    ps=[x.strip() for x in sel.split(',') if x.strip()]
+    return bool(ps) and all(rx.search(x) for x in ps)
+AUB=re.compile(r'var\(--slk-aubergine(\s*,[^()]*)?\)')
+def process_block(text,sel=''):
     # text: content between { } without nested braces
+    sel=re.sub(r'\0COMMENT\d+\0','',sel)
+    props={x.group(2).lower() for x in DECL.finditer(text)}
+    bgonly=bool(props) and props<= {'background','background-color','opacity'} and _all(re.compile(r'::?before\s*$'),sel)   # ::before 색만 칠하는 규칙 = 아이콘 색
+    masked=bool(MASK.search(text)) or _all(ICON,sel) or bgonly   # 아이콘(마스크/의사요소): 배경색 = 아이콘 색 → 글자처럼 밝게
+    thumb=bool(THUMB.search(sel)) or _all(KNOB,sel)    # 슬라이더·스위치 손잡이: 흰색 그대로
     def d(m):
         prop,val=m.group(2),m.group(4)
-        if not COL.search(val): return m.group(0)
+        if not COL.search(val) and 'aubergine' not in val: return m.group(0)
         stats['decl']+=1
+        pl=prop.lower()
+        if role(pl)=='tx' or (masked and pl in ('background','background-color')):
+            val=AUB.sub(lambda _: dark('tx',(74,21,75,1.0)),val)   # 보라 글자/아이콘 → 밝은 보라
+        if pl in ('background','background-color') and (masked or thumb):
+            return m.group(1)+prop+m.group(3)+tr_value('color' if masked else 'accent-color',val)
         return m.group(1)+prop+m.group(3)+tr_value(prop,val)
     return DECL.sub(d,text)
 # split by comments first
@@ -181,7 +201,9 @@ s=''.join(buf)
 # process innermost blocks: {...} without braces inside
 def inner(m):
     body=m.group(1)
-    return '{'+process_block(body)+'}'
+    st=m.string; a=m.start()
+    b=max(st.rfind('}',0,a),st.rfind('{',0,a),st.rfind(';',0,a))
+    return '{'+process_block(body,st[b+1:a])+'}'
 s2=re.sub(r'\{([^{}]*)\}',inner,s)
 for i,sg in enumerate(segs):
     if i%2==1: s2=s2.replace('\0COMMENT%d\0'%i,sg)
@@ -189,6 +211,7 @@ for i,sg in enumerate(segs):
 FIXED={'var(--slk-dialogue-bg, #212121)':'var(--slk-dialogue-bg, #343434)'}
 if LITERAL:
     for a_,b_ in FIXED.items(): s2=s2.replace(a_,b_)
+    s2=re.sub(r'color-scheme\s*:\s*(only\s+)?light',lambda m:'color-scheme: '+(m.group(1) or '')+'dark',s2)  # 스크롤바·입력창·키보드도 다크로
     s2+=EXTRA
 open(OUT,'w').write(s2)
 print(stats,'vars',len(varmap))
