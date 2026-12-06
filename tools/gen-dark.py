@@ -173,10 +173,12 @@ ICON=re.compile(r'((^|[\s>])i(\.[\w-]+|\[[^\]]*\]|:[\w-]+(\([^)]*\))?)*|>\s*a|\.
 def _all(rx,sel):
     ps=[x.strip() for x in sel.split(',') if x.strip()]
     return bool(ps) and all(rx.search(x) for x in ps)
+KEEP=re.compile(r'#slk-pc-(sidebar|rail|traffic|search|header-chrome)\b')
 AUB=re.compile(r'var\(--slk-aubergine(\s*,[^()]*)?\)')
 def process_block(text,sel=''):
     # text: content between { } without nested braces
     sel=re.sub(r'\0COMMENT\d+\0','',sel)
+    if _all(KEEP,sel): return text   # PC 보라 사이드바·레일·상단 크롬: 라이트와 똑같이
     props={x.group(2).lower() for x in DECL.finditer(text)}
     bgonly=bool(props) and props<= {'background','background-color','opacity'} and _all(re.compile(r'::?before\s*$'),sel)   # ::before 색만 칠하는 규칙 = 아이콘 색
     masked=bool(MASK.search(text)) or _all(ICON,sel) or bgonly   # 아이콘(마스크/의사요소): 배경색 = 아이콘 색 → 글자처럼 밝게

@@ -18559,8 +18559,8 @@ html body.slk-ui.slk-pc #bg_custom { display: none !important; }
         padding: 0 12px;
         border: 0;
         border-radius: 6px;
-        background: rgba(255,255,255,0.08);
-        color: rgba(255,255,255,0.85);
+        background: rgba(255, 255, 255, .16);
+        color: rgba(255, 255, 255, .85);
         font: 400 13px/1 var(--slk-font, sans-serif);
         cursor: default;
         pointer-events: none;
@@ -18582,7 +18582,7 @@ html body.slk-ui.slk-pc #bg_custom { display: none !important; }
         gap: 4px;
         padding: 8px 0 14px;
         box-sizing: border-box;
-        background: #4f0d4c;
+        background: #4F0D4C;
         overflow-y: auto;
         scrollbar-width: none;
     }
@@ -18594,10 +18594,10 @@ html body.slk-ui.slk-pc #bg_custom { display: none !important; }
         padding: 0;
         border: 0;
         border-radius: 10px;
-        background: #171717;
+        background: #FFFFFF;
         overflow: hidden;
         cursor: pointer;
-        box-shadow: 0 0 0 2px rgba(255,255,255,0);
+        box-shadow: 0 0 0 2px rgba(255, 255, 255, .0);
         flex: 0 0 auto;
     }
     html body.slk-ui.slk-pc #slk-pc-rail .slk-pc-ws img {
@@ -18623,7 +18623,7 @@ html body.slk-ui.slk-pc #bg_custom { display: none !important; }
         padding: 0;
         border: 0;
         background: transparent;
-        color: #ffffff;
+        color: #FFFFFF;
         cursor: pointer;
         box-shadow: none;
     }
@@ -18633,22 +18633,22 @@ html body.slk-ui.slk-pc #bg_custom { display: none !important; }
         width: 36px;
         height: 36px;
         border-radius: 8px;
-        color: rgba(255,255,255,0.9);
+        color: rgba(255, 255, 255, .9);
         transition: background-color .12s;
     }
     html body.slk-ui.slk-pc #slk-pc-rail .slk-pc-item-icon svg { width: 20px; height: 20px; }
     html body.slk-ui.slk-pc #slk-pc-rail .slk-pc-item-label {
         font: 600 11px/1.2 var(--slk-font, sans-serif);
-        color: rgba(255,255,255,0.9);
+        color: rgba(255, 255, 255, .9);
         letter-spacing: -0.01em;
         white-space: nowrap;
     }
-    html body.slk-ui.slk-pc #slk-pc-rail .slk-pc-item:hover .slk-pc-item-icon { background: rgba(255,255,255,0.08); }
+    html body.slk-ui.slk-pc #slk-pc-rail .slk-pc-item:hover .slk-pc-item-icon { background: rgba(255, 255, 255, .14); }
     html body.slk-ui.slk-pc #slk-pc-rail .slk-pc-item.active .slk-pc-item-icon {
-        background: rgba(255,255,255,0.08);
-        color: #ffffff;
+        background: rgba(255, 255, 255, .24);
+        color: #FFFFFF;
     }
-    html body.slk-ui.slk-pc #slk-pc-rail .slk-pc-item.active .slk-pc-item-label { color: #ffffff; font-weight: 800; }
+    html body.slk-ui.slk-pc #slk-pc-rail .slk-pc-item.active .slk-pc-item-label { color: #FFFFFF; font-weight: 800; }
 
     /* ---------- 패널(사이드바) 칸 ---------- */
     html body.slk-ui.slk-pc #slk-pc-panel-heading {
@@ -18912,13 +18912,13 @@ html body.slk-ui.slk-pc :is(#top-settings-holder > .drawer > .drawer-content).op
 @media screen and (min-width: 1001px) {
   html body.slk-ui.slk-pc #slk-pc-rail {
     padding: 13px 0 !important;
-    background: #4f0d4c !important;
+    background: #4F0D4C !important;
     align-items: center !important;
     overflow: hidden !important;
   }
   html body.slk-ui.slk-pc #slk-pc-rail .slk-pc-ws {
     border-radius: 9px !important;
-    box-shadow: 0 0 0 1px rgba(255,255,255,0.018) !important;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.22) !important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar {
     position: fixed !important;
@@ -18931,8 +18931,8 @@ html body.slk-ui.slk-pc :is(#top-settings-holder > .drawer > .drawer-content).op
     box-sizing: border-box !important;
     padding: 10px 6px 12px !important;
     margin: 0 !important;
-    color: #ffffff !important;
-    border-right: 1px solid rgba(255,255,255,0.08) !important;
+    color: #FFFFFF !important;
+    border-right: 1px solid rgba(255,255,255,.15) !important;
     box-shadow: none !important;
     overflow: hidden !important;
     font-family: var(--slk-font) !important;
@@ -18962,7 +18962,7 @@ html body.slk-ui.slk-pc :is(#top-settings-holder > .drawer > .drawer-content).op
     flex: 0 0 auto !important;
     padding-top: 8px !important;
     margin-top: 8px !important;
-    border-top: 1px solid rgba(255,255,255,0.08) !important;
+    border-top: 1px solid rgba(255,255,255,.16) !important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item {
     all: unset !important;
@@ -18978,22 +18978,22 @@ html body.slk-ui.slk-pc :is(#top-settings-holder > .drawer > .drawer-content).op
     gap: 5px !important;
     border-radius: 10px !important;
     background: transparent !important;
-    color: rgba(255,255,255,0.85) !important;
+    color: rgba(255,255,255,.85) !important;
     font-family: var(--slk-font) !important;
     cursor: pointer !important;
     text-align: center !important;
     transition: background-color .15s ease, color .15s ease !important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item:hover {
-    background: rgba(255,255,255,0.08) !important;
-    color: #ffffff !important;
+    background: rgba(255,255,255,.10) !important;
+    color: #FFFFFF !important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.active {
-    background: rgba(255,255,255,0.08) !important;
-    color: #ffffff !important;
+    background: rgba(255,255,255,.22) !important;
+    color: #FFFFFF !important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item:focus-visible {
-    outline: 2px solid #2e2e2e !important;
+    outline: 2px solid #FFFFFF !important;
     outline-offset: -3px !important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item-icon {
@@ -22546,15 +22546,15 @@ html body.slk-ui dialog.popup:where(.slk-hx28):not(.slk-z) .slk-native-sort:focu
 @media screen and (min-width:1001px) {
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.active .slk-pc-item-icon[data-slk-glyph-state="solid"],
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.active .slk-pc-item-icon[data-slk-glyph-state="solid"] > svg {
-    color: #ffffff !important;
+    color: #FFFFFF !important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.active .slk-pc-item-icon[data-slk-glyph-state="solid"] > svg[fill="currentColor"] {
-    fill: #ffffff !important;
+    fill: #FFFFFF !important;
     stroke: none !important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.active .slk-pc-item-icon[data-slk-glyph-state="solid"] > svg[fill="none"] {
     fill: none !important;
-    stroke: #ffffff !important;
+    stroke: #FFFFFF !important;
   }
 }
 
@@ -22608,7 +22608,7 @@ html body.slk-ui dialog.popup:where(.slk-hx28):not(.slk-z) .slk-native-sort:focu
     padding: 0 !important;
     border: 0 !important;
     border-radius: 8px !important;
-    background: #171717 !important;
+    background: #FFFFFF !important;
     box-shadow: none !important;
     overflow: visible !important;
   }
@@ -22621,7 +22621,7 @@ html body.slk-ui dialog.popup:where(.slk-hx28):not(.slk-z) .slk-native-sort:focu
     border-radius: 11.5px !important;
     background: transparent !important;
     pointer-events: none !important;
-    box-shadow: inset 0 0 0 1.5px #e1c3eb !important;
+    box-shadow: inset 0 0 0 1.5px #E1C3EB !important;
   }
   html body.slk-ui.slk-pc #slk-pc-rail .slk-pc-ws img {
     display: block !important;
@@ -22652,7 +22652,7 @@ html body.slk-ui dialog.popup:where(.slk-hx28):not(.slk-z) .slk-native-sort:focu
     width: 14px;
     height: 14px;
     border-radius: 50%;
-    box-shadow: inset 0 0 0 0.5px rgba(0,0,0,0.256);
+    box-shadow: inset 0 0 0 0.5px rgba(0,0,0,.16);
   }
   html body.slk-ui.slk-pc #slk-pc-traffic .slk-pc-traffic-light::before,
   html body.slk-ui.slk-pc #slk-pc-traffic .slk-pc-traffic-light::after {
@@ -22671,9 +22671,9 @@ html body.slk-ui dialog.popup:where(.slk-hx28):not(.slk-z) .slk-native-sort:focu
     transition: opacity .12s ease;
   }
   html body.slk-ui.slk-pc #slk-pc-traffic:hover .slk-pc-traffic-light > svg { opacity: 1 !important; }
-  html body.slk-ui.slk-pc #slk-pc-traffic .slk-pc-traffic-light.is-close { background: #ff5f57; color: #f07f72; }
-  html body.slk-ui.slk-pc #slk-pc-traffic .slk-pc-traffic-light.is-minimize { background: #ffbd2e; color: #c99c57; }
-  html body.slk-ui.slk-pc #slk-pc-traffic .slk-pc-traffic-light.is-zoom { background: #28c840; color: #6fb977; }
+  html body.slk-ui.slk-pc #slk-pc-traffic .slk-pc-traffic-light.is-close { background: #FF5F57; color: #8A211C; }
+  html body.slk-ui.slk-pc #slk-pc-traffic .slk-pc-traffic-light.is-minimize { background: #FFBD2E; color: #805600; }
+  html body.slk-ui.slk-pc #slk-pc-traffic .slk-pc-traffic-light.is-zoom { background: #28C840; color: #146326; }
 }
 
 
@@ -22706,10 +22706,10 @@ html body.slk-ui dialog.popup:where(.slk-hx28):not(.slk-z) .slk-native-sort:focu
     transition: background-color .15s ease !important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item:hover > .slk-pc-item-icon {
-    background: rgba(255,255,255,0.08) !important;
+    background: rgba(255,255,255,.10) !important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.active > .slk-pc-item-icon {
-    background: rgba(255,255,255,0.08) !important;
+    background: rgba(255,255,255,.22) !important;
   }
 }
 
@@ -22731,7 +22731,7 @@ html body.slk-ui dialog.popup:where(.slk-hx28):not(.slk-z) .slk-native-sort:focu
     box-sizing: border-box;
     pointer-events: none;
     user-select: none;
-    color: #ffffff;
+    color: #fff;
   }
   html body.slk-ui.slk-pc #slk-pc-header-chrome #slk-pc-search {
     position: static !important;
@@ -22752,7 +22752,7 @@ html body.slk-ui dialog.popup:where(.slk-hx28):not(.slk-z) .slk-native-sort:focu
     place-items: center;
     width: 24px;
     height: 28px;
-    color: #ffffff;
+    color: #fff;
   }
   html body.slk-ui.slk-pc #slk-pc-header-chrome .slk-pc-history-icon.is-muted { opacity: .45; }
   html body.slk-ui.slk-pc #slk-pc-header-chrome .slk-pc-history-icon > svg {
@@ -22767,7 +22767,7 @@ html body.slk-ui dialog.popup:where(.slk-hx28):not(.slk-z) .slk-native-sort:focu
     width: 28px;
     height: 28px;
     box-sizing: border-box;
-    border: 1px solid rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,.25);
     border-radius: 10px;
   }
   html body.slk-ui.slk-pc #slk-pc-header-chrome .slk-pc-bot > img {
@@ -27508,12 +27508,12 @@ html body.slk-ui:not(.slk-pc):not(#slk-a#slk-b#slk-c#slk-d#slk-e#slk-f#slk-g#slk
     width:40px!important;height:36px!important;min-height:36px!important;flex:0 0 36px!important;padding:0!important;gap:0!important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.slk-pc-utility > .slk-pc-item-icon {
-    width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;max-height:36px!important;flex:0 0 36px!important;border-radius:50%!important;background:rgba(255,255,255,0.08)!important;
+    width:36px!important;min-width:36px!important;max-width:36px!important;height:36px!important;min-height:36px!important;max-height:36px!important;flex:0 0 36px!important;border-radius:50%!important;background:rgba(255,255,255,.20)!important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.slk-pc-utility:not(.slk-pc-persona):is(:hover) > .slk-pc-item-icon,
-html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.slk-pc-utility:not(.slk-pc-persona):is(.active) > .slk-pc-item-icon {background:rgba(255,255,255,0.08)!important;}
+html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.slk-pc-utility:not(.slk-pc-persona):is(.active) > .slk-pc-item-icon {background:rgba(255,255,255,.32)!important;}
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.slk-pc-persona > .slk-pc-persona-avatar {
-    position:relative!important;box-sizing:border-box!important;aspect-ratio:1 / 1!important;padding:0!important;width:32px!important;min-width:32px!important;max-width:32px!important;height:32px!important;min-height:32px!important;max-height:32px!important;flex:0 0 32px!important;border-radius:7px!important;overflow:visible!important;background:#ebc34e!important;
+    position:relative!important;box-sizing:border-box!important;aspect-ratio:1 / 1!important;padding:0!important;width:32px!important;min-width:32px!important;max-width:32px!important;height:32px!important;min-height:32px!important;max-height:32px!important;flex:0 0 32px!important;border-radius:7px!important;overflow:visible!important;background:#EBC34E!important;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='13' r='7' fill='%23FFF8DF'/%3E%3Cpath d='M2 36v-3a16 12 0 0 1 32 0v3Z' fill='%23FFF8DF'/%3E%3C/svg%3E")!important;
     background-size:cover!important;
   }
@@ -27524,7 +27524,7 @@ html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.slk-pc-utility:not(.slk-pc-
     margin:0!important;padding:0!important;border:0!important;border-radius:7px!important;display:block!important;
   }
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.slk-pc-persona > .slk-pc-persona-avatar > img[hidden] {display:none!important;}
-  html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-persona-avatar::after {content:"";position:absolute;box-sizing:border-box;width:10px;height:10px;right:-2px;bottom:-2px;border:2px solid #955892;border-radius:50%;background:#20a271;pointer-events:none;}
+  html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-persona-avatar::after {content:"";position:absolute;box-sizing:border-box;width:10px;height:10px;right:-2px;bottom:-2px;border:2px solid #622860;border-radius:50%;background:#20A271;pointer-events:none;}
   html body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-persona.active > .slk-pc-persona-avatar {outline:none!important;}
 }
 
@@ -27986,7 +27986,7 @@ html > body #slk-chat-reloading {
 /* v1.8.243 — :has() 868개를 slk-hxN 클래스로 (v1.8.244: 이름이 기존 slk-hN 상태 클래스와 겹쳐 slk-hxN 으로 바꿈) 바꿈(클래스는 slack.js slkHasClasses 가 붙임). 아이폰 사파리에서 화면이 바뀔 때마다 :has 를 다시 확인하느라 느려지던 문제 */
 /* v1.8.248 — 1.8.244 내용으로 되돌림(1.8.245~247 의 확장 팝업 키보드 대응 취소) */
 /* v1.8.249 — 다크 모드: 이 파일에서 tools/gen-dark.py 로 style-dark.css 를 만듦. 색을 바꾸면 다시 생성할 것 */
-:root { --slk-css-version: '1.8.257'; }
+:root { --slk-css-version: '1.8.258'; }
 
 /* ===== 다크 모드 파일 — style.css 에서 tools/gen-dark.py 로 자동 생성. 직접 고치지 말 것 ===== */
 html { color-scheme: dark; }
