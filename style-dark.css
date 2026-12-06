@@ -13499,6 +13499,7 @@ html body.slk-ui:not(#slk-a#slk-b#slk-c) #right-nav-panel #rm_characters_block .
     /* 페이지 줄: 아래 검은 막대(가로 스크롤바) 제거 + 목록과의 큰 빈칸 축소 */
     html body.slk-ui:not(#slk-a#slk-b#slk-c) #right-nav-panel #rm_print_characters_pagination {
         overflow: visible !important;
+        background: transparent !important;
         border: 0 !important;
         box-shadow: none !important;
         margin-bottom: 0 !important;
@@ -27985,7 +27986,7 @@ html > body #slk-chat-reloading {
 /* v1.8.243 — :has() 868개를 slk-hxN 클래스로 (v1.8.244: 이름이 기존 slk-hN 상태 클래스와 겹쳐 slk-hxN 으로 바꿈) 바꿈(클래스는 slack.js slkHasClasses 가 붙임). 아이폰 사파리에서 화면이 바뀔 때마다 :has 를 다시 확인하느라 느려지던 문제 */
 /* v1.8.248 — 1.8.244 내용으로 되돌림(1.8.245~247 의 확장 팝업 키보드 대응 취소) */
 /* v1.8.249 — 다크 모드: 이 파일에서 tools/gen-dark.py 로 style-dark.css 를 만듦. 색을 바꾸면 다시 생성할 것 */
-:root { --slk-css-version: '1.8.256'; }
+:root { --slk-css-version: '1.8.257'; }
 
 /* ===== 다크 모드 파일 — style.css 에서 tools/gen-dark.py 로 자동 생성. 직접 고치지 말 것 ===== */
 html { color-scheme: dark; }
