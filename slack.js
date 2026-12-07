@@ -6478,7 +6478,13 @@ function slkConnectPromptManager() {
                 } else if (rule.cssRules) walk(rule.cssRules);
             }
         };
+        // v1.8.259: 두 규칙은 ST 본체 css/toggle-dependent.css 에만 있음. 테마 CSS(2MB)까지 cssRules 로 열면
+        // 규칙 수만 개짜리 객체가 메모리에 계속 남아(약 40MB) 아이폰이 백그라운드에서 웹앱을 내림.
+        const own = new URL('./', import.meta.url).pathname;
         for (const sheet of document.styleSheets) {
+            let path = '';
+            try { path = sheet.href ? new URL(sheet.href, location.href).pathname : ''; } catch { /* noop */ }
+            if (!path.endsWith('/css/toggle-dependent.css') || path.startsWith(own)) continue;
             try { walk(sheet.cssRules); } catch { /* cross-origin sheet */ }
         }
     }
