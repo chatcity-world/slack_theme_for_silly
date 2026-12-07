@@ -936,8 +936,10 @@ function buildSlackUiExtensionSettings() {
         container.querySelector('.slk-life-copy')?.addEventListener('click', async (e) => {
             let text = '';
             try {
-                text = JSON.parse(localStorage.getItem('slk-life') || '[]')
-                    .map(([t, ev, x]) => `${new Date(t).toLocaleString('ko-KR', { hour12: false })} ${ev} ${x}`).join('\n');
+                // 최신 것부터, 짧게(붙여넣기 길이 제한에 잘려도 최근 기록은 남게)
+                const p2 = n => String(n).padStart(2, '0');
+                text = JSON.parse(localStorage.getItem('slk-life') || '[]').reverse()
+                    .map(([t, ev, x]) => { const d = new Date(t); return `${d.getDate()}일 ${p2(d.getHours())}:${p2(d.getMinutes())}:${p2(d.getSeconds())} ${ev}${x ? ' ' + x : ''}`; }).join('\n');
             } catch { /* noop */ }
             try { await navigator.clipboard.writeText(text || '(기록 없음)'); e.target.textContent = '복사했어요'; }
             catch { prompt('복사해서 보내주세요', text); }
