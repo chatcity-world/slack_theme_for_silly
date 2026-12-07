@@ -1,3 +1,31 @@
+// v1.8.260 — 진단: 백그라운드 후 흰 화면. 앱 생명주기(시작·숨김·보임·오류)를 최근 60개만 기록. 설정의 '앱 기록 복사'로 확인
+(() => {
+    const KEY = 'slk-life';
+    const add = (ev, extra) => {
+        try {
+            const list = JSON.parse(localStorage.getItem(KEY) || '[]');
+            list.push([Date.now(), ev, extra ?? '']);
+            localStorage.setItem(KEY, JSON.stringify(list.slice(-60)));
+        } catch { /* noop */ }
+    };
+    window.__slkLife = add;
+    let nav = '';
+    try { nav = performance.getEntriesByType('navigation')[0]?.type || ''; } catch { /* noop */ }
+    add('boot', `${nav}${document.wasDiscarded ? ' discarded' : ''}`);
+    let beat = 0;
+    document.addEventListener('visibilitychange', () => {
+        add(document.visibilityState);
+        clearInterval(beat);
+        if (document.visibilityState === 'hidden') beat = setInterval(() => add('alive'), 30000);
+    });
+    addEventListener('pagehide', e => add('pagehide', e.persisted ? 'persisted' : ''));
+    addEventListener('pageshow', e => { if (e.persisted) add('pageshow', 'persisted'); });
+    document.addEventListener('freeze', () => add('freeze'));
+    document.addEventListener('resume', () => add('resume'));
+    let errs = 0;
+    addEventListener('error', e => { if (errs++ < 5) add('error', String(e.message || e.error || '').slice(0, 160)); });
+    addEventListener('unhandledrejection', e => { if (errs++ < 5) add('reject', String(e.reason?.message || e.reason || '').slice(0, 160)); });
+})();
 // v1.8.251 — 다크 모드면 시작 화면·상태바도 처음부터 다크 배경색(#171717)으로
 const SLK_EARLY_DARK = (() => { try { return localStorage.getItem('slk-ui-color-mode') === 'dark' && localStorage.getItem('slk-ui-enabled') !== 'false'; } catch { return false; } })();
 const SLK_SPLASH_BG = SLK_EARLY_DARK ? '#171717' : '#FFFFFF';

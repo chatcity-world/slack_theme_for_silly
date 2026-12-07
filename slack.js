@@ -6,14 +6,25 @@ const MutationObserver = (() => {
     const Native = window.MutationObserver;
     const deferred = new Map(); // observer -> { callback, records }
     const isHidden = () => document.visibilityState === 'hidden';
+    // v1.8.260: 돌아올 때 모아 둔 처리를 감시자 하나씩 나눠서(화면을 먼저 그리고) 처리 — 한 번에 몰아서 하면
+    // 앱이 돌아오는 순간 화면이 멈춘 채 흰 화면으로 남을 수 있음. 보관 기록도 감시자당 300개로 줄임(메모리).
     document.addEventListener('visibilitychange', () => {
         if (isHidden() || !deferred.size) return;
         const jobs = [...deferred.entries()];
         deferred.clear();
-        for (const [observer, job] of jobs) {
+        const t0 = performance.now();
+        let n = 0;
+        const step = () => {
+            if (isHidden()) { for (const [o, j] of jobs) deferred.set(o, j); jobs.length = 0; return; }
+            const next = jobs.shift();
+            if (!next) { window.__slkLife?.('flush', `${n} rec ${Math.round(performance.now() - t0)}ms`); return; }
+            const [observer, job] = next;
             const records = job.records.concat(observer.takeRecords());
+            n += records.length;
             try { job.callback(records, observer); } catch (error) { console.error('[Slack UI] deferred observer', error); }
-        }
+            setTimeout(step, 0);
+        };
+        setTimeout(step, 0);
     });
     return class SlkMutationObserver extends Native {
         constructor(callback) {
@@ -22,7 +33,7 @@ const MutationObserver = (() => {
                     const job = deferred.get(observer) || { callback, records: [] };
                     // 오래 숨겨져 있어도 메모리가 늘지 않게 최근 기록만 보관
                     job.records.push(...records);
-                    if (job.records.length > 2000) job.records.splice(0, job.records.length - 2000);
+                    if (job.records.length > 300) job.records.splice(0, job.records.length - 300);
                     deferred.set(observer, job);
                     return;
                 }
@@ -612,6 +623,7 @@ function buildSlackUiExtensionSettings() {
                         <label><input type="radio" name="slk-color-mode" value="light"><span>라이트</span></label>
                         <label><input type="radio" name="slk-color-mode" value="dark"><span>다크</span></label>
                     </div>
+                    <div class="menu_button slk-life-copy" role="button" tabindex="0" style="margin-top:8px;width:fit-content">앱 기록 복사</div>
                 </section>
                 <section class="slk-preference-section slk-logo-preference" aria-label="로고 이미지 설정">
                     <div class="slk-preference-heading">로고 이미지</div>
@@ -920,6 +932,16 @@ function buildSlackUiExtensionSettings() {
             if (!r.checked) return;
             slkSetColorMode(r.value);
         }));
+        // v1.8.260 진단: 앱 생명주기 기록 복사
+        container.querySelector('.slk-life-copy')?.addEventListener('click', async (e) => {
+            let text = '';
+            try {
+                text = JSON.parse(localStorage.getItem('slk-life') || '[]')
+                    .map(([t, ev, x]) => `${new Date(t).toLocaleString('ko-KR', { hour12: false })} ${ev} ${x}`).join('\n');
+            } catch { /* noop */ }
+            try { await navigator.clipboard.writeText(text || '(기록 없음)'); e.target.textContent = '복사했어요'; }
+            catch { prompt('복사해서 보내주세요', text); }
+        });
         // 모드가 바뀌면 이 설정 화면의 색 칸도 그 모드 값으로
         window.addEventListener('slk-color-mode-changed', () => {
             try { syncColorFields(); inkRows.forEach(drawInkFields); } catch { /* noop */ }
