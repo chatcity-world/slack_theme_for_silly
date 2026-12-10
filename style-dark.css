@@ -21950,7 +21950,8 @@ html body.slk-ui #top-settings-holder > .drawer > #user-settings-block.openDrawe
     background:#171717!important;
   }
   body.slk-ui #left-nav-panel > .scrollableInner {
-    flex:0 0 auto!important; height:auto!important; min-height:0!important; max-height:none!important;
+    /* v1.8.262: 내용이 짧은 탭도 항상 스크롤(살짝 튕김)되게 1px 더 길게 */
+    flex:0 0 auto!important; height:auto!important; min-height:calc(100% + 1px)!important; max-height:none!important;
     overflow:visible!important; padding:0!important;
   }
   body.slk-ui #left-nav-panel #slk-aitabs {
@@ -27986,7 +27987,7 @@ html > body #slk-chat-reloading {
 /* v1.8.243 — :has() 868개를 slk-hxN 클래스로 (v1.8.244: 이름이 기존 slk-hN 상태 클래스와 겹쳐 slk-hxN 으로 바꿈) 바꿈(클래스는 slack.js slkHasClasses 가 붙임). 아이폰 사파리에서 화면이 바뀔 때마다 :has 를 다시 확인하느라 느려지던 문제 */
 /* v1.8.248 — 1.8.244 내용으로 되돌림(1.8.245~247 의 확장 팝업 키보드 대응 취소) */
 /* v1.8.249 — 다크 모드: 이 파일에서 tools/gen-dark.py 로 style-dark.css 를 만듦. 색을 바꾸면 다시 생성할 것 */
-:root { --slk-css-version: '1.8.261'; }
+:root { --slk-css-version: '1.8.262'; }
 
 /* ===== 다크 모드 파일 — style.css 에서 tools/gen-dark.py 로 자동 생성. 직접 고치지 말 것 ===== */
 html { color-scheme: dark; }
