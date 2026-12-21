@@ -2268,6 +2268,8 @@ function slkSyncStatusBar() {
     const surface = document.getElementById('slk-status-surface');
     const root = document.documentElement;
     if (!mobile || !enabled) {
+        if (root.style.getPropertyValue('background-color')) root.style.removeProperty('background-color');
+        if (surface?.dataset.slkXmasColor) { delete surface.dataset.slkXmasColor; surface.style.removeProperty('background'); }
         if (!slkStatusActive) return;
         slkStatusActive = false;
         root.removeAttribute('data-slk-status-color');
@@ -2285,7 +2287,7 @@ function slkSyncStatusBar() {
     // v1.8.281: 크리스마스 홈은 스크롤해도 밤하늘색(헤더 흰 그라데이션 없음)
     const xmasView = root.classList.contains('slk-xmas') ? body.dataset.slkHeaderView : '';
     // v1.8.307: 크리스마스 테마 상태바 — 홈은 밤하늘색, 나머지(채팅방·설정 탭)는 와인색으로 고정
-    const desired = root.classList.contains('slk-xmas') ? (body.dataset.slkHeaderView === 'home' ? '#061525' : '#4C000A') : (light ? plain : '#441848');
+    const desired = root.classList.contains('slk-xmas') ? (body.dataset.slkHeaderView === 'home' && !body.classList.contains('slk-in-chat') ? '#061525' : '#4C000A') : (light ? plain : '#441848');
     if (root.dataset.slkStatusColor !== state) root.dataset.slkStatusColor = state;
     if (surface && surface.dataset.slkStatusColor !== state) surface.dataset.slkStatusColor = state;
     // Both the early loader and live view use the same metadata owner.
@@ -2295,6 +2297,8 @@ function slkSyncStatusBar() {
     if (surface) {
         const xmas = root.classList.contains('slk-xmas');
         if (xmas) {
+            // 아이폰이 화면 바탕색을 상태바 색으로 쓰는 경우도 있어서, 맨 바탕(html)도 같은 색으로 (배경 그림이 그 위를 덮으므로 화면은 그대로)
+            if (root.style.getPropertyValue('background-color') !== desired) root.style.setProperty('background-color', desired, 'important');
             if (surface.dataset.slkXmasColor !== desired) {
                 surface.dataset.slkXmasColor = desired;
                 surface.style.setProperty('background', desired, 'important');
@@ -2305,6 +2309,7 @@ function slkSyncStatusBar() {
         } else if (surface.dataset.slkXmasColor) {
             delete surface.dataset.slkXmasColor;
             surface.style.removeProperty('background');
+            root.style.removeProperty('background-color');
         }
     }
 }

@@ -319,11 +319,11 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePan
 
 /* ===== 채팅방 ===== */
 /* 배경: 와인색 코듀로이 (채팅방별로 직접 정한 배경이 있으면 그게 위에 보임) */
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #bg1 {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-in-chat) #bg1 {
   background: #4C000A url("xmas/chat-bg.webp") center top / cover no-repeat !important;
 }
 /* 메시지: 크림색 상자 */
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-in-chat) #chat > .mes {
   background: rgba(255, 255, 255, .9) !important;
   border: 1px solid #fff !important;
   border-radius: 14px !important;
@@ -393,7 +393,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:not(.slk-dialogue
 /* 메시지 상자 윗변에 눈 쌓기 (작은 눈 그림 한 장을 모든 메시지가 같이 씀, 움직임·흐림 없음)
    실리태번은 화면 밖 메시지를 안 그리는 최적화(content-visibility)를 써서 상자 밖으로 삐져나온 건 잘림.
    그 최적화는 그대로 두고, 메시지 안쪽 위 12px을 비워 거기에 눈을 얹음. 흰 상자는 ::after 로 그림 */
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-in-chat) #chat > .mes {
   position: relative !important;
   isolation: isolate !important;
   background: transparent !important;
@@ -402,7 +402,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-head
   margin-top: 6px !important;
   padding-top: 26px !important;
 }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes::after {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-in-chat) #chat > .mes::after {
   content: "" !important;
   position: absolute !important;
   inset: 12px 0 0 0 !important;
@@ -414,7 +414,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-head
   pointer-events: none !important;
   display: block !important;
 }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes::before {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-in-chat) #chat > .mes::before {
   content: "" !important;
   position: absolute !important;
   left: 0 !important;
@@ -794,13 +794,13 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-status-surface { background: #fff !important; }
 /* ===== 채팅 메시지 프사: 동그란 프사 + 화환 =====
    화환이 상자 위로 튀어나오도록 메시지 칸 위쪽을 더 비워 둠(화면 밖 메시지 건너뛰기 최적화는 그대로) */
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-in-chat) #chat > .mes {
   grid-template-columns: 93px auto auto auto auto auto minmax(0, 1fr) auto !important;
   padding-top: 52px !important;
 }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes::after { inset: 40px 0 0 0 !important; }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes::before { top: 30px !important; }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes .mesAvatarWrapper .avatar {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-in-chat) #chat > .mes::after { inset: 40px 0 0 0 !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-in-chat) #chat > .mes::before { top: 30px !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-in-chat) #chat > .mes .mesAvatarWrapper .avatar {
   position: relative !important;
   width: 66px !important;
   height: 66px !important;
@@ -817,7 +817,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-head
   z-index: 2 !important;
 }
 /* 사진은 프사 칸에 꽉 맞게 고정 — 설정(아바타 모양·크기 등)에 따라 사진이 칸 안에서 밀리지 않게 */
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes .mesAvatarWrapper .avatar img {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-in-chat) #chat > .mes .mesAvatarWrapper .avatar img {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -831,7 +831,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-head
   object-fit: cover !important;
   z-index: 1 !important;
 }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes .mesAvatarWrapper .avatar::before {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-in-chat) #chat > .mes .mesAvatarWrapper .avatar::before {
   content: "" !important;
   display: block !important;
   position: absolute !important;
@@ -844,13 +844,13 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-head
   z-index: 3 !important;
 }
 /* 이름은 와인색 */
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes .name_text { color: #4C000A !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-in-chat) #chat > .mes .name_text { color: #4C000A !important; }
 /* 날짜 · 번호 · 걸린 시간 · 토큰 사이 간격 좁게 */
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes :is(.mesIDDisplay, .mes_timer, .tokenCounterDisplay)::before {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-in-chat) #chat > .mes :is(.mesIDDisplay, .mes_timer, .tokenCounterDisplay)::before {
   margin: 0 3px !important;
 }
 /* 점 세 개·연필 버튼이 두 줄로 떨어지지 않게 */
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes .mes_buttons {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-in-chat) #chat > .mes .mes_buttons {
   flex-wrap: nowrap !important;
   min-width: max-content !important;
   white-space: nowrap !important;
@@ -867,7 +867,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11) body.slk-ui #slk-status-s
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11) :is(#slk-splash-chrome-sample, #preloader #load-spinner, dialog[open] #loader #load-spinner) { background: #4C000A !important; }
 
 /* ===== 눈 밑에 작은 그림자 (흰 바탕 위에서도 눈이 보이게) ===== */
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes::before,
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-in-chat) #chat > .mes::before,
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) #slk-mobile-footer::before,
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #send_form::before {
   filter: drop-shadow(0 1px 1.5px rgba(40, 0, 6, .22)) !important;
@@ -951,3 +951,8 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #c
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-header #slk-ws { display: none !important; }
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-header #slk-ws { display: none !important; }
+
+/* PC: 페르소나 사진의 초록 점 테두리는 흰색 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-persona-avatar::after { border-color: #fff !important; }
+/* PC: 설정 탭이 열렸을 때 탭 칸은 맨 아래까지(아래 와인색 줄 없이) */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #top-settings-holder .drawer-content.openDrawer { bottom: 0 !important; height: auto !important; max-height: none !important; }
