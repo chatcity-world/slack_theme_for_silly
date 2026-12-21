@@ -2284,7 +2284,8 @@ function slkSyncStatusBar() {
     const plain = root.classList.contains('slk-dark') ? '#171717' : '#FFFFFF';
     // v1.8.281: 크리스마스 홈은 스크롤해도 밤하늘색(헤더 흰 그라데이션 없음)
     const xmasView = root.classList.contains('slk-xmas') ? body.dataset.slkHeaderView : '';
-    const desired = light ? (xmasView === 'panel' ? '#4C000A' : xmasView === 'home' ? '#061525' : plain) : (xmasHome ? (body.dataset.slkHeaderView === 'panel' ? '#4C000A' : '#061525') : '#441848');
+    // v1.8.306: 크리스마스 테마에서는 상태바를 어디서나 와인색으로 고정
+    const desired = root.classList.contains('slk-xmas') ? '#4C000A' : (light ? plain : '#441848');
     if (root.dataset.slkStatusColor !== state) root.dataset.slkStatusColor = state;
     if (surface && surface.dataset.slkStatusColor !== state) surface.dataset.slkStatusColor = state;
     // Both the early loader and live view use the same metadata owner.

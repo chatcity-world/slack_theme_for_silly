@@ -855,3 +855,20 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
   min-width: max-content !important;
   white-space: nowrap !important;
 }
+
+/* ===== 상태바(배터리·시간 줄)는 크리스마스 동안 어디서나 와인색 고정 ===== */
+@layer slk-mobile-header-state {
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11) body.slk-ui #slk-status-surface { background: #4C000A !important; }
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11) body.slk-ui #slk-status-surface { background: #4C000A !important; }
+@layer slk-splash-chrome {
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11) :is(#slk-splash-chrome-sample, #preloader #load-spinner, dialog[open] #loader #load-spinner) { background: #4C000A !important; }
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11) :is(#slk-splash-chrome-sample, #preloader #load-spinner, dialog[open] #loader #load-spinner) { background: #4C000A !important; }
+
+/* ===== 눈 밑에 작은 그림자 (흰 바탕 위에서도 눈이 보이게) ===== */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes::before,
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) #slk-mobile-footer::before,
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #send_form::before {
+  filter: drop-shadow(0 1px 1.5px rgba(40, 0, 6, .22)) !important;
+}

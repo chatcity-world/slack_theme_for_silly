@@ -77,7 +77,7 @@ try { if (localStorage.getItem('slk-ui-enabled') === 'false') document.documentE
         removed.clear();
     }
     window[key] = {set, restore};
-    if (allowed()) set(SLK_SPLASH_BG);
+    if (allowed()) { let xmas = false; try { xmas = localStorage.getItem('slk-ui-xmas') === 'true'; } catch { /* noop */ } set(xmas ? '#4C000A' : SLK_SPLASH_BG); }
     // Also undo the early metadata change if the mobile viewport is left.
     mq.addEventListener?.('change', () => { if (!allowed()) restore(); });
 })();
@@ -171,7 +171,9 @@ try { if (localStorage.getItem('slk-ui-enabled') === 'false') document.documentE
                 surface.setAttribute('aria-hidden', 'true');
             }
             if (surface.parentNode !== parent) parent.appendChild(surface);
-            window.__slkStatusChrome?.set(SLK_SPLASH_BG);
+            // v1.8.306: 크리스마스 테마면 로딩 화면 중에도 상태바는 와인색
+            let xmas = false; try { xmas = localStorage.getItem('slk-ui-xmas') === 'true'; } catch { /* noop */ }
+            window.__slkStatusChrome?.set(xmas ? '#4C000A' : SLK_SPLASH_BG);
         } else if (surface?.isConnected) {
             surface.remove();
             // Live header owns color again when the splash is gone.
