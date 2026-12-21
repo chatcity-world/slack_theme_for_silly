@@ -795,7 +795,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
 /* ===== 채팅 메시지 프사: 동그란 프사 + 화환 =====
    화환이 상자 위로 튀어나오도록 메시지 칸 위쪽을 더 비워 둠(화면 밖 메시지 건너뛰기 최적화는 그대로) */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes {
-  grid-template-columns: 100px auto auto auto auto auto minmax(0, 1fr) auto !important;
+  grid-template-columns: 93px auto auto auto auto auto minmax(0, 1fr) auto !important;
   padding-top: 52px !important;
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes::after { inset: 40px 0 0 0 !important; }
@@ -845,3 +845,13 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
 }
 /* 이름은 와인색 */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes .name_text { color: #4C000A !important; }
+/* 날짜 · 번호 · 걸린 시간 · 토큰 사이 간격 좁게 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes :is(.mesIDDisplay, .mes_timer, .tokenCounterDisplay)::before {
+  margin: 0 3px !important;
+}
+/* 점 세 개·연필 버튼이 두 줄로 떨어지지 않게 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes .mes_buttons {
+  flex-wrap: nowrap !important;
+  min-width: max-content !important;
+  white-space: nowrap !important;
+}
