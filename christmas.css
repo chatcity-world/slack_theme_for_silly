@@ -323,7 +323,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
   background: #4C000A url("xmas/chat-bg.webp") center top / cover no-repeat !important;
 }
 /* 메시지: 크림색 상자 */
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes {
   background: rgba(255, 255, 255, .9) !important;
   border: 1px solid #fff !important;
   border-radius: 14px !important;
@@ -393,7 +393,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:not(.slk-dialogue
 /* 메시지 상자 윗변에 눈 쌓기 (작은 눈 그림 한 장을 모든 메시지가 같이 씀, 움직임·흐림 없음)
    실리태번은 화면 밖 메시지를 안 그리는 최적화(content-visibility)를 써서 상자 밖으로 삐져나온 건 잘림.
    그 최적화는 그대로 두고, 메시지 안쪽 위 12px을 비워 거기에 눈을 얹음. 흰 상자는 ::after 로 그림 */
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes {
   position: relative !important;
   isolation: isolate !important;
   background: transparent !important;
@@ -402,7 +402,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
   margin-top: 6px !important;
   padding-top: 26px !important;
 }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes::after {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes::after {
   content: "" !important;
   position: absolute !important;
   inset: 12px 0 0 0 !important;
@@ -414,7 +414,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
   pointer-events: none !important;
   display: block !important;
 }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes::before {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes::before {
   content: "" !important;
   position: absolute !important;
   left: 0 !important;
@@ -794,13 +794,13 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-status-surface { background: #fff !important; }
 /* ===== 채팅 메시지 프사: 동그란 프사 + 화환 =====
    화환이 상자 위로 튀어나오도록 메시지 칸 위쪽을 더 비워 둠(화면 밖 메시지 건너뛰기 최적화는 그대로) */
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes {
   grid-template-columns: 93px auto auto auto auto auto minmax(0, 1fr) auto !important;
   padding-top: 52px !important;
 }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes::after { inset: 40px 0 0 0 !important; }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes::before { top: 30px !important; }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes .mesAvatarWrapper .avatar {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes::after { inset: 40px 0 0 0 !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes::before { top: 30px !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes .mesAvatarWrapper .avatar {
   position: relative !important;
   width: 66px !important;
   height: 66px !important;
@@ -817,7 +817,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
   z-index: 2 !important;
 }
 /* 사진은 프사 칸에 꽉 맞게 고정 — 설정(아바타 모양·크기 등)에 따라 사진이 칸 안에서 밀리지 않게 */
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes .mesAvatarWrapper .avatar img {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes .mesAvatarWrapper .avatar img {
   position: absolute !important;
   inset: 0 !important;
   width: 100% !important;
@@ -831,7 +831,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
   object-fit: cover !important;
   z-index: 1 !important;
 }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes .mesAvatarWrapper .avatar::before {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes .mesAvatarWrapper .avatar::before {
   content: "" !important;
   display: block !important;
   position: absolute !important;
@@ -844,13 +844,13 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
   z-index: 3 !important;
 }
 /* 이름은 와인색 */
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes .name_text { color: #4C000A !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes .name_text { color: #4C000A !important; }
 /* 날짜 · 번호 · 걸린 시간 · 토큰 사이 간격 좁게 */
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes :is(.mesIDDisplay, .mes_timer, .tokenCounterDisplay)::before {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes :is(.mesIDDisplay, .mes_timer, .tokenCounterDisplay)::before {
   margin: 0 3px !important;
 }
 /* 점 세 개·연필 버튼이 두 줄로 떨어지지 않게 */
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes .mes_buttons {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes .mes_buttons {
   flex-wrap: nowrap !important;
   min-width: max-content !important;
   white-space: nowrap !important;
@@ -867,7 +867,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11) body.slk-ui #slk-status-s
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11) :is(#slk-splash-chrome-sample, #preloader #load-spinner, dialog[open] #loader #load-spinner) { background: #4C000A !important; }
 
 /* ===== 눈 밑에 작은 그림자 (흰 바탕 위에서도 눈이 보이게) ===== */
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes::before,
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-pc:not(.slk-has-welcome)) #chat > .mes::before,
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) #slk-mobile-footer::before,
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #send_form::before {
   filter: drop-shadow(0 1px 1.5px rgba(40, 0, 6, .22)) !important;
@@ -877,3 +877,70 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #send_form::befor
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11) body.slk-ui[data-slk-header-view="home"] #slk-status-surface { background: #061525 !important; }
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11) body.slk-ui[data-slk-header-view="home"] #slk-status-surface { background: #061525 !important; }
+
+/* ===================== PC ===================== */
+/* 바깥 틀(맨 위 줄·왼쪽 끝 줄)은 와인색 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc, html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12):has(body.slk-pc) { background: #4C000A !important; background-image: none !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc :is(#slk-header, #slk-pc-rail, #slk-pc-header-chrome) { background: #4C000A !important; background-image: none !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-header :is(input, .slk-pc-search, [class*="search"]):not(svg) { background-color: rgba(255, 255, 255, .14) !important; color: #fff !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-header :is(button, svg, span, input)::placeholder { color: rgba(255, 255, 255, .8) !important; }
+/* 왼쪽 끝 로고: 슬랙 대신 스노우볼 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-rail .slk-pc-ws { background: transparent !important; box-shadow: none !important; border: 0 !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-rail .slk-pc-ws img { content: url("xmas/header.webp") !important; object-fit: contain !important; border-radius: 0 !important; background: transparent !important; }
+
+/* 탭 메뉴(프롬프트~페르소나): 흰색 바탕, 글자·아이콘은 진하게 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-sidebar { background: #fff !important; background-image: none !important; box-shadow: inset -1px 0 0 rgba(76, 0, 10, .08) !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item-label { color: #3a2a2c !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.active .slk-pc-item-label { color: #4C000A !important; font-weight: 700 !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item:not(.slk-pc-persona) .slk-pc-item-icon { color: #3a2a2c !important; background: transparent !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item:hover .slk-pc-item-icon { background: rgba(76, 0, 10, .07) !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.slk-pc-utility:not(.slk-pc-persona) .slk-pc-item-icon { background: rgba(76, 0, 10, .08) !important; color: #4C000A !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.slk-pc-utility:not(.slk-pc-persona):hover .slk-pc-item-icon { background: rgba(76, 0, 10, .14) !important; }
+/* 선택된 탭: 모바일처럼 아이콘 뒤 은은한 불빛 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item.active:not(.slk-pc-utility):not(.slk-pc-persona) .slk-pc-item-icon {
+  background: radial-gradient(circle closest-side, rgba(255, 196, 110, .75) 0%, rgba(255, 186, 90, .35) 45%, rgba(255, 180, 80, 0) 100%) !important;
+  box-shadow: none !important;
+}
+
+/* 가운데 화면 배경: 홈은 밤하늘, 채팅방은 와인색 별무늬 (채팅방별로 정한 배경은 그대로 위에) */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #bg1 {
+  display: block !important;
+  position: fixed !important;
+  inset: 44px 8px 8px 116px !important;
+  width: auto !important;
+  height: auto !important;
+  z-index: -1 !important;
+  border-radius: 0 12px 12px 0 !important;
+  background: #4C000A url("xmas/chat-bg-pc.webp") center / cover no-repeat !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc.slk-has-welcome #bg1 { background: #061525 url("xmas/bg-pc.webp") center top / cover no-repeat !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc :is(#sheld, #chat) { background: transparent !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #sheld { opacity: 1 !important; }
+
+/* 맨 위 채널 제목 줄: 투명, 글자·아이콘 흰색 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-channel-heading { background: transparent !important; border-color: rgba(255, 255, 255, .14) !important; box-shadow: none !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-channel-heading, html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-channel-heading :is(*, *::before) { color: #fff !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-channel-heading :is(svg, i) { color: #fff !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-channel-heading { text-shadow: 0 1px 3px rgba(0, 0, 0, .35) !important; }
+
+/* 홈 최근 채팅: 달·산타 안 가리게 숲부터, 카드는 화면 너비에 맞게 여러 개 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #chat .welcomePanel {
+  padding-top: max(0px, calc(max((100vw - 124px) * .2811, (100vh - 52px) * .4995) - 70px)) !important;
+  max-width: none !important;
+  width: 100% !important;
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #chat .welcomePanel .welcomeRecent { padding: 0 28px !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #chat .welcomePanel .welcomeRecent::after { height: 40px !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #chat .welcomePanel .recentChatList {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 170px)) !important;
+  justify-content: center !important;
+  gap: 18px 16px !important;
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #chat .welcomePanel .recentChat .chatName .characterName { font-size: 21px !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #chat .welcomePanel .recentChat .chatName .characterName[data-slk-ko="1"] { font-size: 16px !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #chat .welcomePanel .welcomeShortcuts { gap: 26px !important; padding: 0 0 16px !important; }
+
+/* 채팅 메시지·입력창: 화면이 넓어서 양옆 여백 조금 더 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #chat > .mes { margin-left: 28px !important; margin-right: 28px !important; }
