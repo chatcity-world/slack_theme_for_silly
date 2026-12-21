@@ -777,10 +777,10 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
   pointer-events: none !important;
   z-index: 3 !important;
 }
-/* 채팅방 헤더 뒤: 와인색 #4C000A 에서 투명으로 내려가는 그라데이션 (상태바도 #4C000A) */
+/* 채팅방 헤더 뒤: 그라데이션 없이 투명 (상태바는 #4C000A) */
 @layer slk-mobile-header-state {
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header {
-    background: linear-gradient(to bottom, #4C000A 0%, rgba(76, 0, 10, .92) 45%, rgba(76, 0, 10, .6) 72%, rgba(76, 0, 10, 0) 100%) !important;
+    background: transparent !important;
   }
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header::after {
     content: none !important;
