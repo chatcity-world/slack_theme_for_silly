@@ -150,13 +150,13 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePan
   display: flex !important;
   flex-direction: column !important;
   align-items: center !important;
-  justify-content: flex-start !important;
+  justify-content: center !important;
   gap: 0 !important;
   aspect-ratio: 749 / 1252 !important;
   min-width: 0 !important;
   height: auto !important;
   margin: 0 !important;
-  padding: 18% 7% 7% !important;
+  padding: 20% 7% 9% !important;
   box-sizing: border-box !important;
   background: url("xmas/paper.webp") center / 100% 100% no-repeat !important;
   border: 0 !important;
@@ -204,7 +204,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePan
   font-weight: 600 !important;
   font-size: 15px !important;
   line-height: 1.15 !important;
-  color: #5b1a22 !important;
+  color: #222222 !important;
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .recentChat :is(.chatDate, .chatMessage) { display: none !important; }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .recentChat .chatStats {
@@ -213,7 +213,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePan
   align-items: center !important;
   justify-content: center !important;
   gap: 4px !important;
-  margin: 1px 0 0 !important;
+  margin: 3px 0 0 !important;
   font-size: 9px !important;
   line-height: 1 !important;
   color: #8a7a72 !important;
@@ -235,8 +235,8 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePan
   order: 4 !important;
   display: flex !important;
   justify-content: center !important;
-  gap: 5px !important;
-  margin: auto 0 0 !important;
+  gap: 2px !important;
+  margin: 3px 0 0 !important;
   opacity: 1 !important;
   visibility: visible !important;
   position: static !important;
@@ -301,4 +301,9 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui.slk-has-welcome #
 /* 달·산타를 가리지 않게 나무숲 아래부터 시작 (배경은 화면 너비에 맞춰 커지므로 너비 기준) */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel {
   padding-top: max(0px, calc(58vw - var(--slk-top-h, 74px) - 6px)) !important;
+}
+/* 한글 이름은 필기체가 없어 크게 보이므로 조금 작게 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .recentChat .chatName .characterName[data-slk-ko="1"] {
+  font-size: 12px !important;
+  font-weight: 600 !important;
 }

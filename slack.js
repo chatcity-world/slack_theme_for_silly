@@ -281,8 +281,36 @@ function slkApplyXmas() {
     }
     try { slkApplyHeaderImage(); } catch { /* 시작 직후엔 아직 헤더가 없음 — 헤더가 생길 때 다시 적용됨 */ }
     try { slkSyncStatusBar(); } catch { /* 시작 직후엔 아직 준비 전 — 준비되면 다시 맞춰짐 */ }
+    window.dispatchEvent(new Event('slk-xmas-changed'));
 }
 slkApplyXmas();
+// v1.8.271: 크리스마스 홈 카드 — 한글 이름에 표시를 달아 글씨를 조금 작게(CSS). 홈 목록만 지켜봄(채팅 내용은 안 봄)
+(() => {
+    let listObs = null, listEl = null;
+    const mark = () => {
+        if (!document.documentElement.classList.contains('slk-xmas')) return;
+        const panel = document.querySelector('#chat > .welcomePanel');
+        if (!panel) return;
+        panel.querySelectorAll('.characterName').forEach(n => {
+            const ko = /[\u3131-\u318E\uAC00-\uD7A3]/.test(n.textContent) ? '1' : '0';
+            if (n.dataset.slkKo !== ko) n.dataset.slkKo = ko;
+        });
+        if (listEl !== panel) {
+            listObs?.disconnect();
+            listEl = panel;
+            listObs = new MutationObserver(mark);
+            listObs.observe(panel, { childList: true, subtree: true });
+        }
+    };
+    const start = () => {
+        const chat = document.getElementById('chat');
+        if (!chat) { setTimeout(start, 500); return; }
+        new MutationObserver(mark).observe(chat, { childList: true });
+        mark();
+    };
+    start();
+    window.addEventListener('slk-xmas-changed', mark);
+})();
 
 // v1.8.129 — Route unrelated UI mutations once, instead of waking each
 // settings/popup observer for every appended chat token or historical message.
