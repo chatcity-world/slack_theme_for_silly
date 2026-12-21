@@ -689,7 +689,6 @@ function buildSlackUiExtensionSettings() {
                         <label><input type="radio" name="slk-color-mode" value="light"><span>라이트</span></label>
                         <label><input type="radio" name="slk-color-mode" value="dark"><span>다크</span></label>
                     </div>
-                    <div class="menu_button slk-life-copy" role="button" tabindex="0" style="margin-top:8px;width:fit-content">앱 기록 복사</div>
                 </section>
                 <section class="slk-preference-section slk-logo-preference" aria-label="로고 이미지 설정">
                     <div class="slk-preference-heading">로고 이미지</div>
