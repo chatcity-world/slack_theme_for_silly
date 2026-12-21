@@ -2282,7 +2282,9 @@ function slkSyncStatusBar() {
     const xmasHome = !light && root.classList.contains('slk-xmas') && body.dataset.slkHeaderView !== 'chat';
     // v1.8.277: 크리스마스 — 채팅방 상태바는 와인색, 홈·설정 탭은 맨 위에서 밤하늘색(스크롤하면 원래 흰색)
     const plain = root.classList.contains('slk-dark') ? '#171717' : '#FFFFFF';
-    const desired = light ? (root.classList.contains('slk-xmas') && body.dataset.slkHeaderView === 'chat' ? '#3F020A' : plain) : (xmasHome ? '#061525' : '#441848');
+    // v1.8.281: 크리스마스 홈은 스크롤해도 밤하늘색(헤더 흰 그라데이션 없음)
+    const xmasView = root.classList.contains('slk-xmas') ? body.dataset.slkHeaderView : '';
+    const desired = light ? (xmasView === 'chat' ? '#3F020A' : xmasView === 'home' ? '#061525' : plain) : (xmasHome ? '#061525' : '#441848');
     if (root.dataset.slkStatusColor !== state) root.dataset.slkStatusColor = state;
     if (surface && surface.dataset.slkStatusColor !== state) surface.dataset.slkStatusColor = state;
     // Both the early loader and live view use the same metadata owner.
