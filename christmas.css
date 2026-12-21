@@ -1001,3 +1001,23 @@ html.slk-xmas #slk-extension-settings .slk-header-image-options input:checked + 
   color: #4C000A !important;
   background: #F6E3E6 !important;
 }
+
+/* 점점점 눌러서 나오는 아이콘들: 화면 밖으로 안 나가고 아래로 줄바꿈 (점점점·연필은 같은 줄 유지) */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes .mes_buttons {
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  max-width: calc(100vw - 170px) !important;
+  white-space: normal !important;
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes .mes_buttons > .extraMesButtons {
+  flex: 1 1 100% !important;
+  flex-wrap: wrap !important;
+  justify-content: flex-end !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes .mes_buttons > .extraMesButtons:not(.visible):not([style*="flex"]) { flex-basis: 0 !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes .mes_buttons > :not(.extraMesButtons) { flex: 0 0 auto !important; }
+@media screen and (min-width: 1001px) {
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes .mes_buttons { max-width: 70% !important; }
+}
