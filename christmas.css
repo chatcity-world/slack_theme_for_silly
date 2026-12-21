@@ -315,7 +315,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePan
     background: linear-gradient(to bottom, #061525 0%, rgba(6, 21, 37, .85) 55%, rgba(6, 21, 37, 0) 100%) !important;
   }
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header {
-    background: linear-gradient(to bottom, #3F020A 0%, rgba(63, 2, 10, .85) 55%, rgba(63, 2, 10, 0) 100%) !important;
+    background: transparent !important;
   }
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10)[data-slk-status-color="light"] body.slk-ui #slk-status-surface {
     background: #061525 !important;
@@ -329,7 +329,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:not([data-slk-hea
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header,
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui.slk-in-chat:not(.slk-panel-opening):not(.slk-h12) #slk-header {
-  background: linear-gradient(to bottom, #3F020A 0%, rgba(63, 2, 10, .85) 55%, rgba(63, 2, 10, 0) 100%) !important;
+  background: transparent !important;
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10)[data-slk-status-color="light"] body.slk-ui #slk-status-surface { background: #061525 !important; }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10)[data-slk-status-color="light"] body.slk-ui[data-slk-header-view="chat"] #slk-status-surface { background: #3F020A !important; }
@@ -341,7 +341,8 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
 }
 /* 메시지: 크림색 상자 */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes {
-  background: rgba(251, 246, 236, .96) !important;
+  background: rgba(255, 255, 255, .86) !important;
+  border: 1px solid #fff !important;
   border-radius: 14px !important;
   margin: 8px 10px !important;
   padding: 10px 12px !important;
@@ -352,10 +353,10 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
 /* 헤더 밑에 덧칠되던 흰 그라데이션도 같은 색으로 */
 @layer slk-mobile-header-state {
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:not([data-slk-header-view="chat"]).slk-header-compact #slk-header::after { background: none !important; }
-  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header::after { background: linear-gradient(180deg, rgba(63, 2, 10, .18), rgba(63, 2, 10, 0)) !important; }
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header::after { background: none !important; }
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:not([data-slk-header-view="chat"]).slk-header-compact #slk-header::after { background: none !important; }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header::after { background: linear-gradient(180deg, rgba(63, 2, 10, .18), rgba(63, 2, 10, 0)) !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header::after { background: none !important; }
 /* 채팅방 헤더: 글자·아이콘 흰색 */
 @layer slk-mobile-header-state {
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header, html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header :is(#slk-chat-back, #slk-chat-title, #slk-chat-title *, #slk-settings-btn, .slk-header-actions, .slk-header-actions button) {
@@ -384,3 +385,8 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #send_form {
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10), html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) #slk-mobile-footer { --slk-footer-bg: rgba(255, 255, 255, .86) !important; }
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10), html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) #slk-mobile-footer { --slk-footer-bg: rgba(255, 255, 255, .86) !important; }
+/* 채팅방: 헤더 색 대신, 메시지가 헤더 근처에서 스르르 사라지게 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat {
+  -webkit-mask-image: linear-gradient(to bottom, transparent calc(var(--slk-top-h, 74px) - 22px), #000 calc(var(--slk-top-h, 74px) + 26px)) !important;
+  mask-image: linear-gradient(to bottom, transparent calc(var(--slk-top-h, 74px) - 22px), #000 calc(var(--slk-top-h, 74px) + 26px)) !important;
+}
