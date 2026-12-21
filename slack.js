@@ -2431,6 +2431,8 @@ function watchChat() {
 const SCROLL_ROOTS = '#chat, .drawer-content, #left-nav-panel, #right-nav-panel';
 
 function setHeaderCompact(on) {
+    // v1.8.290: 크리스마스 테마의 설정 탭은 내용이 흰 상자 안에서만 스크롤되므로 헤더를 바꾸지 않음
+    if (on && document.documentElement.classList.contains('slk-xmas') && document.body.dataset.slkHeaderView === 'panel' && matchMedia('(max-width: 1000px)').matches) on = false;
     document.body.classList.toggle('slk-header-compact', !!on);
 }
 
