@@ -1,0 +1,36 @@
+/* Slack UI — 크리스마스 테마
+   설정에서 켰을 때만 불러옵니다(끄면 이 파일과 이미지 모두 안 불러옴). */
+
+/* 탭 아이콘 6개: 선 아이콘 대신 그림 아이콘 */
+html.slk-xmas [data-drawer="#ai-config-button"] { --slk-xmas-ico: url("xmas/prompt.webp"); }
+html.slk-xmas [data-drawer="#sys-settings-button"] { --slk-xmas-ico: url("xmas/connection.webp"); }
+html.slk-xmas [data-drawer="#advanced-formatting-button"] { --slk-xmas-ico: url("xmas/formatting.webp"); }
+html.slk-xmas [data-drawer="#WI-SP-button"] { --slk-xmas-ico: url("xmas/lorebook.webp"); }
+html.slk-xmas [data-drawer="#extensions-settings-button"] { --slk-xmas-ico: url("xmas/extensions.webp"); }
+html.slk-xmas [data-drawer="#rightNavHolder"] { --slk-xmas-ico: url("xmas/character.webp"); }
+
+/* 모바일 하단 탭 */
+html.slk-xmas #slk-mobile-footer .slk-footer-tab:is([data-drawer="#ai-config-button"], [data-drawer="#sys-settings-button"], [data-drawer="#advanced-formatting-button"], [data-drawer="#WI-SP-button"], [data-drawer="#extensions-settings-button"], [data-drawer="#rightNavHolder"]) > svg {
+  display: none !important;
+}
+html.slk-xmas #slk-mobile-footer .slk-footer-tab:is([data-drawer="#ai-config-button"], [data-drawer="#sys-settings-button"], [data-drawer="#advanced-formatting-button"], [data-drawer="#WI-SP-button"], [data-drawer="#extensions-settings-button"], [data-drawer="#rightNavHolder"])::before {
+  content: "";
+  display: block;
+  width: 30px;
+  height: 30px;
+  background: var(--slk-xmas-ico) center / contain no-repeat;
+  pointer-events: none;
+}
+
+/* PC 사이드바 */
+html.slk-xmas body.slk-ui.slk-pc :is(#slk-pc-rail, #slk-pc-sidebar) .slk-pc-item:is([data-drawer="#ai-config-button"], [data-drawer="#sys-settings-button"], [data-drawer="#advanced-formatting-button"], [data-drawer="#WI-SP-button"], [data-drawer="#extensions-settings-button"], [data-drawer="#rightNavHolder"]) > .slk-pc-item-icon > svg {
+  display: none !important;
+}
+html.slk-xmas body.slk-ui.slk-pc :is(#slk-pc-rail, #slk-pc-sidebar) .slk-pc-item:is([data-drawer="#ai-config-button"], [data-drawer="#sys-settings-button"], [data-drawer="#advanced-formatting-button"], [data-drawer="#WI-SP-button"], [data-drawer="#extensions-settings-button"], [data-drawer="#rightNavHolder"]) > .slk-pc-item-icon::before {
+  content: "";
+  display: block;
+  width: 24px;
+  height: 24px;
+  background: var(--slk-xmas-ico) center / contain no-repeat;
+  pointer-events: none;
+}

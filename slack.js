@@ -255,6 +255,24 @@ function slkSetColorMode(mode) {
     window.dispatchEvent(new CustomEvent('slk-color-mode-changed', { detail: { dark } }));
 }
 
+// v1.8.263 — 크리스마스 테마: 켰을 때만 christmas.css 하나를 더 불러옴(끄면 아무것도 안 불러옴)
+function slkApplyXmas() {
+    let on = false;
+    try { on = localStorage.getItem('slk-ui-xmas') === 'true'; } catch { /* noop */ }
+    document.documentElement.classList.toggle('slk-xmas', on);
+    if (on && !document.getElementById('slk-xmas-css')) {
+        const href = new URL('./christmas.css', import.meta.url);
+        const v = new URL(import.meta.url).searchParams.get('v');
+        if (v) href.searchParams.set('v', v);
+        const link = document.createElement('link');
+        link.id = 'slk-xmas-css';
+        link.rel = 'stylesheet';
+        link.href = href.href;
+        document.head.appendChild(link);
+    }
+}
+slkApplyXmas();
+
 // v1.8.129 — Route unrelated UI mutations once, instead of waking each
 // settings/popup observer for every appended chat token or historical message.
 // Native/third-party observers and dedicated message observers are untouched.
@@ -617,6 +635,13 @@ function buildSlackUiExtensionSettings() {
                         <span class="slk-setting-switch-track" aria-hidden="true"></span>
                     </label>
                 </div>
+                <div class="slk-settings-row">
+                    <label for="slk-xmas-toggle">크리스마스 테마</label>
+                    <label class="slk-setting-switch">
+                        <input type="checkbox" id="slk-xmas-toggle" role="switch" aria-label="크리스마스 테마">
+                        <span class="slk-setting-switch-track" aria-hidden="true"></span>
+                    </label>
+                </div>
                 <section class="slk-preference-section slk-logo-preference slk-color-mode-preference" aria-label="화면 모드 설정">
                     <div class="slk-preference-heading">화면 모드</div>
                     <div class="slk-header-image-options" role="radiogroup" aria-label="화면 모드">
@@ -932,6 +957,15 @@ function buildSlackUiExtensionSettings() {
             if (!r.checked) return;
             slkSetColorMode(r.value);
         }));
+        // v1.8.263: 크리스마스 테마 켜기/끄기 — 새로고침 없이 바로
+        const xmas = container.querySelector('#slk-xmas-toggle');
+        if (xmas) {
+            try { xmas.checked = localStorage.getItem('slk-ui-xmas') === 'true'; } catch { /* noop */ }
+            xmas.addEventListener('change', () => {
+                try { localStorage.setItem('slk-ui-xmas', xmas.checked ? 'true' : 'false'); } catch { /* noop */ }
+                slkApplyXmas();
+            });
+        }
         // v1.8.260 진단: 앱 생명주기 기록 복사
         container.querySelector('.slk-life-copy')?.addEventListener('click', async (e) => {
             let text = '';
