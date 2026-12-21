@@ -590,8 +590,8 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #slk-header .slk-
   }
   /* 패널 전체는 그대로 스크롤되고, 보이는 영역만 둥근 흰 상자로 오려냄(바깥은 배경이 보임) */
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] .drawer-content.openDrawer {
-    background: rgba(255, 255, 255, .9) !important;
-    background-color: rgba(255, 255, 255, .9) !important;
+    background: rgba(255, 255, 255, .96) !important;
+    background-color: rgba(255, 255, 255, .96) !important;
     clip-path: inset(calc(var(--slk-top-h, 74px) + 6px) 10px calc(84px + env(safe-area-inset-bottom, 0px)) 10px round 18px) !important;
     -webkit-clip-path: inset(calc(var(--slk-top-h, 74px) + 6px) 10px calc(84px + env(safe-area-inset-bottom, 0px)) 10px round 18px) !important;
     padding-top: calc(var(--slk-top-h, 74px) + 16px) !important;
@@ -629,8 +629,8 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
 @layer slk-mobile-header-state {
   @media screen and (max-width: 1000px) {
     html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] .drawer-content.openDrawer {
-      background: rgba(255, 255, 255, .9) !important;
-      background-color: rgba(255, 255, 255, .9) !important;
+      background: rgba(255, 255, 255, .96) !important;
+      background-color: rgba(255, 255, 255, .96) !important;
     }
     html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] .drawer-content.openDrawer .scrollableInner { background: transparent !important; background-color: transparent !important; }
     html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] :is(#left-nav-panel, #right-nav-panel, #rm_api_block, #AdvancedFormatting, #WorldInfo).openDrawer {
@@ -642,12 +642,12 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
 /* AI 설정 탭: 안쪽 줄들이 상자 가장자리에 붙지 않게, 탭 줄의 흰 바탕은 비움 */
 @layer slk-mobile-header-state {
   @media screen and (max-width: 1000px) {
-    html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] #left-nav-panel.openDrawer .scrollableInner { padding-left: 8px !important; padding-right: 8px !important; box-sizing: border-box !important; }
+    html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] #left-nav-panel.openDrawer .scrollableInner { padding-left: 0 !important; padding-right: 0 !important; box-sizing: border-box !important; }
     html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] #left-nav-panel.openDrawer #slk-aitabs { background: transparent !important; background-color: transparent !important; }
   }
 }
 @media screen and (max-width: 1000px) {
-  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] #left-nav-panel.openDrawer .scrollableInner { padding-left: 8px !important; padding-right: 8px !important; box-sizing: border-box !important; }
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] #left-nav-panel.openDrawer .scrollableInner { padding-left: 0 !important; padding-right: 0 !important; box-sizing: border-box !important; }
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] #left-nav-panel.openDrawer #slk-aitabs { background: transparent !important; background-color: transparent !important; }
 }
 /* 채팅방 헤더 버튼 위 눈은 얇게 */
@@ -656,4 +656,42 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
   height: 14px !important;
   background-size: 76px 14px !important;
   border-radius: 7px !important;
+}
+/* 탭마다 상자 안 양옆 여백을 똑같이(상자 가장자리에서 16px) */
+@layer slk-mobile-header-state {
+  @media screen and (max-width: 1000px) {
+    html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] :is(#AdvancedFormatting, #WorldInfo, #rm_extensions_block).openDrawer {
+      padding-left: 26px !important;
+      padding-right: 26px !important;
+    }
+    /* 아이폰은 이런 스크롤 영역의 아래 여백을 무시해서 끝까지 안 내려갈 수 있음 → 진짜 빈 공간을 넣음 */
+    html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] .drawer-content.openDrawer { padding-bottom: 0 !important; }
+    html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] .drawer-content.openDrawer::after {
+      content: "" !important;
+      display: block !important;
+      flex: 0 0 auto !important;
+      height: calc(100px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+  }
+}
+@media screen and (max-width: 1000px) {
+    html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] :is(#AdvancedFormatting, #WorldInfo, #rm_extensions_block).openDrawer {
+      padding-left: 26px !important;
+      padding-right: 26px !important;
+    }
+    /* 아이폰은 이런 스크롤 영역의 아래 여백을 무시해서 끝까지 안 내려갈 수 있음 → 진짜 빈 공간을 넣음 */
+    html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] .drawer-content.openDrawer { padding-bottom: 0 !important; }
+    html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] .drawer-content.openDrawer::after {
+      content: "" !important;
+      display: block !important;
+      flex: 0 0 auto !important;
+      height: calc(100px + env(safe-area-inset-bottom, 0px)) !important;
+    }
+}
+/* 채팅방 헤더 버튼 위 눈 더 얇게 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header :is(#slk-chat-back, #slk-chat-title, .slk-header-actions)::before {
+  top: -4px !important;
+  height: 10px !important;
+  background-size: 54px 10px !important;
+  border-radius: 5px !important;
 }
