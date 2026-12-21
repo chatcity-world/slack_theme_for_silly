@@ -2287,7 +2287,7 @@ function slkSyncStatusBar() {
     // v1.8.281: 크리스마스 홈은 스크롤해도 밤하늘색(헤더 흰 그라데이션 없음)
     const xmasView = root.classList.contains('slk-xmas') ? body.dataset.slkHeaderView : '';
     // v1.8.307: 크리스마스 테마 상태바 — 홈은 밤하늘색, 나머지(채팅방·설정 탭)는 와인색으로 고정
-    const desired = root.classList.contains('slk-xmas') ? (body.dataset.slkHeaderView === 'home' && !body.classList.contains('slk-in-chat') ? '#061525' : '#4C000A') : (light ? plain : '#441848');
+    const desired = root.classList.contains('slk-xmas') ? (body.dataset.slkHeaderView === 'home' && !body.classList.contains('slk-in-chat') && !!document.querySelector('#chat .welcomePanel') ? '#061525' : '#4C000A') : (light ? plain : '#441848');
     if (root.dataset.slkStatusColor !== state) root.dataset.slkStatusColor = state;
     if (surface && surface.dataset.slkStatusColor !== state) surface.dataset.slkStatusColor = state;
     // Both the early loader and live view use the same metadata owner.
@@ -2330,6 +2330,9 @@ function slkWatchStatusBar() {
     };
     const obs = new MutationObserver(schedule);
     obs.observe(document.body, {attributes:true, attributeFilter:['class','data-slk-header-view']});
+    // v1.8.314: 채팅 메시지가 들어오거나 홈 안내판이 빠지는 순간에도 상태바 색을 다시 맞춤(#chat 바로 아래만 봄)
+    const chatEl = document.getElementById('chat');
+    if (chatEl) new MutationObserver(schedule).observe(chatEl, {childList:true});
     const topSettings = document.getElementById('top-settings-holder');
     if (topSettings) new MutationObserver(records => {
         if (records.some(r => r.target.classList?.contains('drawer-icon') || r.target.classList?.contains('drawer-content'))) schedule();
