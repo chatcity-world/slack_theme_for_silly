@@ -173,7 +173,7 @@ try { if (localStorage.getItem('slk-ui-enabled') === 'false') document.documentE
             if (surface.parentNode !== parent) parent.appendChild(surface);
             // v1.8.306: 크리스마스 테마면 로딩 화면 중에도 상태바는 와인색
             let xmas = false; try { xmas = localStorage.getItem('slk-ui-xmas') === 'true'; } catch { /* noop */ }
-            window.__slkStatusChrome?.set(xmas ? '#4C000A' : SLK_SPLASH_BG);
+            window.__slkStatusChrome?.set(xmas ? (document.body?.dataset.slkHeaderView === 'home' ? '#061525' : '#4C000A') : SLK_SPLASH_BG);
         } else if (surface?.isConnected) {
             surface.remove();
             // Live header owns color again when the splash is gone.
