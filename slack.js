@@ -199,6 +199,7 @@ function slkLooksLikeToast(el, rect, full) {
 const SLK_DEFAULT_HEADER_IMAGE = 'img/logo.png';
 const SLK_SLACK_HEADER_IMAGE = new URL('./slack-logo.webp', import.meta.url).href;
 const SLK_SPLASH_IMAGE = new URL('./slack-splash-logo.png', import.meta.url).href;
+const SLK_XMAS_HEADER_IMAGE = new URL('./xmas/header.webp', import.meta.url).href;
 // v1.8.250: 다크 모드에서는 글자·대사 배경 색을 따로 저장(라이트 값과 섞이지 않게). 기본값도 다크 기준.
 // v1.8.254: 모드를 바꿀 때 새로고침하지 않도록 let 으로(바뀌면 slkSetColorMode 가 갱신)
 let SLK_DARK = document.documentElement.classList.contains('slk-dark');
@@ -270,6 +271,7 @@ function slkApplyXmas() {
         link.href = href.href;
         document.head.appendChild(link);
     }
+    try { slkApplyHeaderImage(); } catch { /* 시작 직후엔 아직 헤더가 없음 — 헤더가 생길 때 다시 적용됨 */ }
 }
 slkApplyXmas();
 
@@ -403,8 +405,10 @@ function slkApplyFavicon() {
     }
 }
 
+// v1.8.265: 크리스마스 테마를 켜면 헤더의 슬랙 로고 자리에 스노우볼(등록한 이미지를 고른 경우는 그대로)
 function slkApplyHeaderImage() {
-    const src = slkSelectedLogoUrl();
+    const xmasOn = document.documentElement.classList.contains('slk-xmas');
+    const src = xmasOn && SLK_UI_SETTINGS.headerImageMode !== 'custom' ? SLK_XMAS_HEADER_IMAGE : slkSelectedLogoUrl();
     slkRememberSplashLogo(slkSelectedSplashLogoUrl());
     slkApplyFavicon();
     const avatar = document.querySelector('#slk-header .slk-ws-avatar');

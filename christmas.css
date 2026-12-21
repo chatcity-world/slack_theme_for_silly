@@ -1,6 +1,12 @@
 /* Slack UI — 크리스마스 테마
    설정에서 켰을 때만 불러옵니다(끄면 이 파일과 이미지 모두 안 불러옴). */
 
+/* 헤더 로고: 스노우볼은 동그랗게 자르지 않고 통째로 */
+html.slk-xmas #slk-header .slk-ws-avatar img[src*="/xmas/"] {
+  object-fit: contain !important;
+  border-radius: 0 !important;
+}
+
 /* 탭 아이콘 6개: 선 아이콘 대신 그림 아이콘 */
 html.slk-xmas [data-drawer="#ai-config-button"] { --slk-xmas-ico: url("xmas/prompt.webp"); }
 html.slk-xmas [data-drawer="#sys-settings-button"] { --slk-xmas-ico: url("xmas/connection.webp"); }
