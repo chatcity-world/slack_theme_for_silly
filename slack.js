@@ -2279,11 +2279,10 @@ function slkSyncStatusBar() {
     const light = body.dataset.slkHeaderView === 'chat' || body.classList.contains('slk-header-compact') || slkSplashIsVisible();
     const state = light ? 'light' : 'purple';
     // v1.8.268: 크리스마스 테마 홈 화면 맨 위에서는 상태바를 밤하늘 색으로
-    const xmasHome = !light && root.classList.contains('slk-xmas') && body.dataset.slkHeaderView === 'home';
-    // v1.8.272: 크리스마스 — 스크롤했을 때 상태바도 헤더 그라데이션 색으로(채팅방은 와인색, 나머지는 밤하늘색)
-    const xmasOn = root.classList.contains('slk-xmas');
-    const xmasLight = body.dataset.slkHeaderView === 'chat' ? '#3F020A' : '#061525';
-    const desired = light ? (xmasOn ? xmasLight : (root.classList.contains('slk-dark') ? '#171717' : '#FFFFFF')) : (xmasHome ? '#061525' : '#441848');
+    const xmasHome = !light && root.classList.contains('slk-xmas') && body.dataset.slkHeaderView !== 'chat';
+    // v1.8.277: 크리스마스 — 채팅방 상태바는 와인색, 홈·설정 탭은 맨 위에서 밤하늘색(스크롤하면 원래 흰색)
+    const plain = root.classList.contains('slk-dark') ? '#171717' : '#FFFFFF';
+    const desired = light ? (root.classList.contains('slk-xmas') && body.dataset.slkHeaderView === 'chat' ? '#3F020A' : plain) : (xmasHome ? '#061525' : '#441848');
     if (root.dataset.slkStatusColor !== state) root.dataset.slkStatusColor = state;
     if (surface && surface.dataset.slkStatusColor !== state) surface.dataset.slkStatusColor = state;
     // Both the early loader and live view use the same metadata owner.
