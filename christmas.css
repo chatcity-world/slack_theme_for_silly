@@ -140,8 +140,8 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePan
 /* 목록: 한 줄에 4개 */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .recentChatList {
   display: grid !important;
-  grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
-  gap: 10px 6px !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  gap: 12px 10px !important;
   padding: 0 !important;
 }
 /* 카드: 종이 위에 동그란 프사, 필기체 이름, 말풍선·채팅 수·용량, 고정·수정·삭제 */
@@ -202,7 +202,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePan
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .recentChat .chatName .characterName {
   font-family: "SLK Xmas Script", cursive !important;
   font-weight: 600 !important;
-  font-size: 15px !important;
+  font-size: 19px !important;
   line-height: 1.15 !important;
   color: #222222 !important;
 }
@@ -213,37 +213,37 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePan
   align-items: center !important;
   justify-content: center !important;
   gap: 4px !important;
-  margin: 3px 0 0 !important;
-  font-size: 9px !important;
+  margin: 4px 0 0 !important;
+  font-size: 11px !important;
   line-height: 1 !important;
   color: #8a7a72 !important;
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .recentChat .chatStats :is(small, .counterBlock) {
   display: inline-flex !important;
   align-items: center !important;
-  gap: 2px !important;
-  font-size: 9px !important;
+  gap: 3px !important;
+  font-size: 11px !important;
   color: #8a7a72 !important;
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .recentChat .chatStats :is(i, svg) {
-  font-size: 8px !important;
-  width: 9px !important;
-  height: 9px !important;
+  font-size: 10px !important;
+  width: 11px !important;
+  height: 11px !important;
   color: #8a7a72 !important;
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .recentChat .chatActions {
   order: 4 !important;
   display: flex !important;
   justify-content: center !important;
-  gap: 2px !important;
-  margin: 3px 0 0 !important;
+  gap: 6px !important;
+  margin: 4px 0 0 !important;
   opacity: 1 !important;
   visibility: visible !important;
   position: static !important;
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .recentChat .chatActions > button {
-  width: 14px !important;
-  height: 16px !important;
+  width: 22px !important;
+  height: 22px !important;
   min-width: 0 !important;
   padding: 0 !important;
   margin: 0 !important;
@@ -256,9 +256,9 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePan
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .recentChat .chatActions > button.active { color: #9b2a2a !important; }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .recentChat .chatActions > button :is(i, svg) {
-  font-size: 8px !important;
-  width: 9px !important;
-  height: 9px !important;
+  font-size: 13px !important;
+  width: 14px !important;
+  height: 14px !important;
   margin: 0 !important;
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .recentChat .recentChatPinned {
@@ -304,7 +304,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePan
 }
 /* 한글 이름은 필기체가 없어 크게 보이므로 조금 작게 */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .recentChat .chatName .characterName[data-slk-ko="1"] {
-  font-size: 12px !important;
+  font-size: 15px !important;
   font-weight: 600 !important;
 }
 
