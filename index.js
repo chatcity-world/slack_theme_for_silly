@@ -176,7 +176,9 @@ try { if (localStorage.getItem('slk-ui-enabled') === 'false') document.documentE
             surface.remove();
             // Live header owns color again when the splash is gone.
             const color = document.documentElement.dataset.slkStatusColor;
-            if (color && document.body?.classList.contains('slk-ui')) window.__slkStatusChrome?.set(color === 'purple' ? '#441848' : SLK_SPLASH_BG);
+            // v1.8.296: 화면 상태(크리스마스 테마 색 포함)는 slack.js 가 정함 — 있으면 그쪽에 맡김
+            if (typeof window.__slkSyncStatus === 'function') window.__slkSyncStatus();
+            else if (color && document.body?.classList.contains('slk-ui')) window.__slkStatusChrome?.set(color === 'purple' ? '#441848' : SLK_SPLASH_BG);
         }
     };
     const schedule = () => { if (!frame) frame = requestAnimationFrame(sync); };

@@ -2290,6 +2290,8 @@ function slkSyncStatusBar() {
     // Both the early loader and live view use the same metadata owner.
     window.__slkStatusChrome?.set(desired);
 }
+// v1.8.296: 채팅을 열 때 뜨는 로딩 화면이 사라진 뒤 상태바 색을 다시 맞출 수 있게 밖에서도 부를 수 있게 함
+window.__slkSyncStatus = () => { try { slkSyncStatusBar(); } catch { /* noop */ } };
 function slkWatchStatusBar() {
     if (!document.getElementById('slk-status-surface')) {
         const surface = document.createElement('div');
