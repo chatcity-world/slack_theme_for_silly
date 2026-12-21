@@ -956,3 +956,20 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #s
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-persona-avatar::after { border-color: #fff !important; }
 /* PC: 설정 탭이 열렸을 때 탭 칸은 맨 아래까지(아래 와인색 줄 없이) */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #top-settings-holder .drawer-content.openDrawer { bottom: 0 !important; height: auto !important; max-height: none !important; }
+
+/* PC 홈 카드: 몇 개든 항상 가운데 정렬 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #chat .welcomePanel .welcomeRecent { width: 100% !important; max-width: none !important; margin: 0 !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #chat .welcomePanel .recentChatList {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: flex-start !important;
+  align-content: flex-start !important;
+  height: auto !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 auto !important;
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #chat .welcomePanel .recentChatList > .recentChat { flex: 0 0 170px !important; width: 170px !important; height: auto !important; align-self: flex-start !important; padding: 34px 12px 15px !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #chat .welcomePanel .recentChatList > :not(.recentChat) { flex: 0 0 100% !important; display: flex !important; justify-content: center !important; }
