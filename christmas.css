@@ -1026,7 +1026,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes.slk-
 
 /* `문자` 말풍선: 캐릭터는 연한 초록 + 진한 글자, 내가 보낸 건 진한 초록 + 흰 글자 (슬랙 회색·파랑 대신) */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .mes_text :not(pre) > code {
-  background: #DFEBDA !important;
+  background: #C6DDBD !important;
   color: #1D1C1D !important;
   -webkit-text-fill-color: #1D1C1D !important;
 }
