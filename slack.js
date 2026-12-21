@@ -261,6 +261,14 @@ function slkApplyXmas() {
     let on = false;
     try { on = localStorage.getItem('slk-ui-xmas') === 'true'; } catch { /* noop */ }
     document.documentElement.classList.toggle('slk-xmas', on);
+    // v1.8.270: 크리스마스 테마는 라이트 모드 전용 — 켜면 라이트로 바꾸고 다크 선택을 막음
+    try {
+        if (on && localStorage.getItem('slk-ui-color-mode') === 'dark' && typeof slkSetColorMode === 'function') slkSetColorMode('light');
+    } catch { /* 시작 직후엔 아직 준비 전 — 아래 부팅 처리에서 맞춰짐 */ }
+    document.querySelectorAll('input[name="slk-color-mode"]').forEach(r => {
+        r.disabled = on && r.value === 'dark';
+        if (on) r.checked = r.value === 'light';
+    });
     if (on && !document.getElementById('slk-xmas-css')) {
         const href = new URL('./christmas.css', import.meta.url);
         const v = new URL(import.meta.url).searchParams.get('v');
@@ -958,6 +966,9 @@ function buildSlackUiExtensionSettings() {
         try { mode = localStorage.getItem('slk-ui-color-mode') === 'dark' ? 'dark' : 'light'; } catch { /* noop */ }
         const radios = container.querySelectorAll('input[name="slk-color-mode"]');
         radios.forEach(r => { r.checked = r.value === mode; });
+        // v1.8.270: 크리스마스 테마가 켜져 있으면 다크는 고를 수 없음
+        const xmasOn = document.documentElement.classList.contains('slk-xmas');
+        radios.forEach(r => { r.disabled = xmasOn && r.value === 'dark'; });
         radios.forEach(r => r.addEventListener('change', () => {
             if (!r.checked) return;
             slkSetColorMode(r.value);

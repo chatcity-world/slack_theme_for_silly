@@ -27,6 +27,8 @@
     addEventListener('unhandledrejection', e => { if (errs++ < 5) add('reject', String(e.reason?.message || e.reason || '').slice(0, 160)); });
 })();
 // v1.8.251 — 다크 모드면 시작 화면·상태바도 처음부터 다크 배경색(#171717)으로
+// v1.8.270: 크리스마스 테마를 켜면 라이트 모드로 시작(크리스마스는 라이트 전용). 저장된 값도 라이트로 맞춤
+try { if (localStorage.getItem('slk-ui-xmas') === 'true' && localStorage.getItem('slk-ui-color-mode') === 'dark') localStorage.setItem('slk-ui-color-mode', 'light'); } catch { /* noop */ }
 const SLK_EARLY_DARK = (() => { try { return localStorage.getItem('slk-ui-color-mode') === 'dark' && localStorage.getItem('slk-ui-enabled') !== 'false'; } catch { return false; } })();
 const SLK_SPLASH_BG = SLK_EARLY_DARK ? '#171717' : '#FFFFFF';
 if (SLK_EARLY_DARK) document.documentElement.classList.add('slk-dark');
