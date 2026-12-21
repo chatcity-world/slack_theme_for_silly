@@ -305,7 +305,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui.slk-has-welcome #
 }
 /* 달·산타를 가리지 않게 나무숲 아래부터 시작 (배경은 화면 너비에 맞춰 커지므로 너비 기준) */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel {
-  padding-top: max(0px, calc(58vw - var(--slk-top-h, 74px) - 6px)) !important;
+  padding-top: max(0px, calc(58vw - var(--slk-top-h, 74px) - 10px)) !important;
 }
 /* 한글 이름은 필기체가 없어 크게 보이므로 조금 작게 */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .recentChat .chatName .characterName[data-slk-ko="1"] {
@@ -670,6 +670,12 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
       content: "" !important;
       display: block !important;
       flex: 0 0 auto !important;
+      order: 99999 !important;
+      position: static !important;
+      top: auto !important;
+      width: 1px !important;
+      background: none !important;
+      z-index: auto !important;
       height: calc(100px + env(safe-area-inset-bottom, 0px)) !important;
     }
   }
@@ -685,6 +691,12 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
       content: "" !important;
       display: block !important;
       flex: 0 0 auto !important;
+      order: 99999 !important;
+      position: static !important;
+      top: auto !important;
+      width: 1px !important;
+      background: none !important;
+      z-index: auto !important;
       height: calc(100px + env(safe-area-inset-bottom, 0px)) !important;
     }
 }
@@ -731,4 +743,32 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
   background-color: transparent !important;
   box-shadow: none !important;
   border: 0 !important;
+}
+/* 톱니바퀴 메뉴의 사용자 설정·배경도 같은 양옆 여백 */
+@layer slk-mobile-header-state {
+  @media screen and (max-width: 1000px) {
+    html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] #user-settings-block.openDrawer { padding-left: 26px !important; padding-right: 26px !important; }
+    html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] #Backgrounds.openDrawer { padding-left: 10px !important; padding-right: 10px !important; }
+  }
+}
+@media screen and (max-width: 1000px) {
+    html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] #user-settings-block.openDrawer { padding-left: 26px !important; padding-right: 26px !important; }
+    html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] #Backgrounds.openDrawer { padding-left: 10px !important; padding-right: 10px !important; }
+}
+/* 채팅방 헤더 버튼 위 눈: 둥근 양끝에는 안 쌓이게, 눈뭉치는 원래 크기 그대로 두고 아래쪽만 잘라 얇게 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header :is(#slk-chat-back, #slk-chat-title, .slk-header-actions)::before {
+  left: 18px !important;
+  right: 18px !important;
+  top: -10px !important;
+  height: 11px !important;
+  background-image: url("xmas/snow-thin.webp") !important;
+  background-size: 120px 11px !important;
+  background-position: left top !important;
+  border-radius: 0 !important;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6px, #000 calc(100% - 6px), transparent 100%) !important;
+  mask-image: linear-gradient(to right, transparent 0, #000 6px, #000 calc(100% - 6px), transparent 100%) !important;
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header #slk-chat-back::before {
+  left: 10px !important;
+  right: 10px !important;
 }
