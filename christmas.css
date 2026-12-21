@@ -330,7 +330,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
 }
 /* 메시지: 크림색 상자 */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #chat > .mes {
-  background: rgba(255, 255, 255, .86) !important;
+  background: rgba(255, 255, 255, .9) !important;
   border: 1px solid #fff !important;
   border-radius: 14px !important;
   margin: 8px 10px !important;
@@ -411,3 +411,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #slk-header .slk-
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"]:not(.slk-header-compact) #slk-header { background: #061525 !important; }
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"]:not(.slk-header-compact) #slk-header { background: #061525 !important; }
+/* 채팅 대사(따옴표 부분) 바탕: 연한 버건디. 설정에서 직접 대사 배경색을 정했으면 그 색 그대로 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:not(.slk-dialogue-custom) #chat .mes_text q {
+  background: #F6E3E6 !important;
+}
