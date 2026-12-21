@@ -994,3 +994,10 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #c
   justify-content: center !important;
   padding: 0 !important;
 }
+
+/* 확장 설정: 고른 버튼(라이트·Slack 등)은 연보라 대신 연한 버건디 바탕 + 와인색 */
+html.slk-xmas #slk-extension-settings .slk-header-image-options input:checked + span {
+  border-color: #4C000A !important;
+  color: #4C000A !important;
+  background: #F6E3E6 !important;
+}

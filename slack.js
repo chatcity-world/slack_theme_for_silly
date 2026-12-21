@@ -208,6 +208,9 @@ const slkInkDefaultsFor = (dark) => (dark
     ? { narration: '#D0CFD0', dialogue: '#D0CFD0', ascii: '#898989', code: '#D0CFD0', dialogueBg: '#343434' }
     : { narration: '#1D1C1D', dialogue: '#1D1C1D', ascii: '#999999', code: '#1D1C1D', dialogueBg: '#EFEFEF' });
 let SLK_INK_DEFAULTS = slkInkDefaultsFor(SLK_DARK);
+// v1.8.317: 크리스마스 테마를 켜면 대사 배경 기본값은 크리스마스 연한 버건디(직접 정한 색이 있으면 그 색)
+const SLK_XMAS_DIALOGUE_BG = '#F6E3E6';
+const slkDialogueDefault = () => (document.documentElement.classList.contains('slk-xmas') ? SLK_XMAS_DIALOGUE_BG : SLK_INK_DEFAULTS.dialogueBg);
 const SLK_UI_SETTINGS = (() => {
     const read = (key, fallback) => {
         try { return localStorage.getItem(slkModeKey(key)) ?? fallback; } catch { return fallback; }
@@ -893,8 +896,8 @@ function buildSlackUiExtensionSettings() {
         return /^#[0-9a-f]{6}$/i.test(raw) ? raw.toUpperCase() : null;
     };
     const syncColorFields = () => {
-        colorPicker.value = (SLK_UI_SETTINGS.dialogueColor || SLK_INK_DEFAULTS.dialogueBg).toLowerCase();
-        colorHex.value = (SLK_UI_SETTINGS.dialogueColor || SLK_INK_DEFAULTS.dialogueBg).toUpperCase();
+        colorPicker.value = (SLK_UI_SETTINGS.dialogueColor || slkDialogueDefault()).toLowerCase();
+        colorHex.value = (SLK_UI_SETTINGS.dialogueColor || slkDialogueDefault()).toUpperCase();
         colorHex.classList.remove('slk-input-invalid');
         colorHex.removeAttribute('aria-invalid');
     };
@@ -921,7 +924,7 @@ function buildSlackUiExtensionSettings() {
         if (!raw) { setDialogueColor(''); return; }
         const normalized = normalizeHex(raw);
         if (normalized) {
-            if (normalized === (SLK_UI_SETTINGS.dialogueColor || SLK_INK_DEFAULTS.dialogueBg)) { syncColorFields(); return; }
+            if (normalized === (SLK_UI_SETTINGS.dialogueColor || slkDialogueDefault())) { syncColorFields(); return; }
             setDialogueColor(normalized); return;
         }
         // Leave invalid text intact so it can be corrected on the next focus.
@@ -933,6 +936,7 @@ function buildSlackUiExtensionSettings() {
     });
     container.querySelector('#slk-dialogue-reset').addEventListener('click', () => setDialogueColor(''));
     syncColorFields();
+    window.addEventListener('slk-xmas-changed', () => { try { syncColorFields(); } catch { /* noop */ } });
 
     // Independent narration / dialogue / asterisk emphasis / code block ink controls.
     const inkRows = [...container.querySelectorAll('.slk-ink-setting')];
