@@ -1023,3 +1023,25 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes .mes
 }
 /* 점점점 펼쳤을 때 아이콘 줄이 눈에 붙지 않게 아래로 */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes.slk-mes-expanded .mes_buttons { margin-top: 16px !important; row-gap: 6px !important; }
+
+/* `문자` 말풍선: 캐릭터는 연한 초록 + 진한 글자, 내가 보낸 건 진한 초록 + 흰 글자 (슬랙 회색·파랑 대신) */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .mes_text :not(pre) > code {
+  background: #DFEBDA !important;
+  color: #1D1C1D !important;
+  -webkit-text-fill-color: #1D1C1D !important;
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .mes_text :not(pre) > code::before,
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .mes_text :not(pre) > code::after {
+  color: #7E9A78 !important;
+  -webkit-text-fill-color: #7E9A78 !important;
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .mes[is_user="true"] .mes_text :not(pre) > code {
+  background: #3D6B3A !important;
+  color: #FFFFFF !important;
+  -webkit-text-fill-color: #FFFFFF !important;
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .mes[is_user="true"] .mes_text :not(pre) > code::before,
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .mes[is_user="true"] .mes_text :not(pre) > code::after {
+  color: rgba(255, 255, 255, .7) !important;
+  -webkit-text-fill-color: rgba(255, 255, 255, .7) !important;
+}
