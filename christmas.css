@@ -1021,3 +1021,5 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes .mes
 @media screen and (min-width: 1001px) {
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes .mes_buttons { max-width: 70% !important; }
 }
+/* 점점점 펼쳤을 때 아이콘 줄이 눈에 붙지 않게 아래로 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes.slk-mes-expanded .mes_buttons { margin-top: 16px !important; row-gap: 6px !important; }
