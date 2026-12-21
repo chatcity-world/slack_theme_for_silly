@@ -48,3 +48,46 @@ html.slk-xmas body.slk-ui.slk-pc :is(#slk-pc-rail, #slk-pc-sidebar) .slk-pc-item
   background: var(--slk-xmas-ico) center / contain no-repeat;
   pointer-events: none;
 }
+
+/* 전체 배경: 크리스마스 밤하늘 (설정 패널은 원래대로 그 위를 덮음)
+   슬랙 테마의 헤더·상태바 규칙이 묶음(layer) 안에 있어서, 같은 묶음에 넣고 더 강하게 씀 */
+@layer slk-mobile-header-state {
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) {
+    background-color: transparent !important;
+  }
+
+  /* 헤더: 홈 화면 맨 위(스크롤 0)일 땐 보라색 대신 투명. 스크롤하면 원래처럼 바뀜 */
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="home"]:not(.slk-header-compact) #slk-header {
+    background: transparent !important;
+  }
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="home"]:not(.slk-header-compact) #slk-header :is(.slk-ws-avatar, .slk-header-actions) {
+    background: rgba(255, 255, 255, .12) !important;
+    border-color: rgba(255, 255, 255, .28) !important;
+  }
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10)[data-slk-status-color] body.slk-ui[data-slk-header-view="home"] #slk-status-surface {
+    background: transparent !important;
+  }
+}
+
+/* 바탕을 비워서 배경이 보이게 (묶음 밖 규칙이라 따로 둠) */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui,
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #sheld,
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat {
+  background: transparent !important;
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui::before {
+  background: transparent !important;
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) {
+  background-color: transparent !important;
+}
+
+/* 배경 그림은 실리태번 원래 배경 자리(#bg1)에 넣음. 채팅별 배경(#bg_custom)은 크리스마스 동안 숨김 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #bg1 {
+  background: #0b1420 url("xmas/bg.webp") center top / cover no-repeat !important;
+  opacity: 1 !important;
+  filter: none !important;
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #bg_custom {
+  display: none !important;
+}
