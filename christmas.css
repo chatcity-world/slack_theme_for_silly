@@ -504,3 +504,31 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10)[data-slk-status-color="purple"] body.slk-ui[data-slk-header-view="panel"] #slk-status-surface { background: #3F020A !important; }
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10)[data-slk-status-color="purple"] body.slk-ui[data-slk-header-view="panel"] #slk-status-surface { background: #3F020A !important; }
+/* 홈 스크롤: 아이폰은 세로 배치 스크롤 영역의 아래 여백을 무시해서, 마지막 줄·더 불러오기 버튼이
+   아래 탭바 밑에 깔려 스크롤이 안 될 수 있음 → 줄어들지 않게 하고, 진짜 빈 공간을 넣어 줌 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel {
+  flex-shrink: 0 !important;
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .welcomeRecent::after {
+  content: "" !important;
+  display: block !important;
+  height: calc(110px + env(safe-area-inset-bottom, 0px)) !important;
+}
+/* 더 불러오기 버튼: 탭바처럼 흰색 86% 알약 모양이라 배경 위에서도 잘 보이게 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .showMoreChats {
+  margin-top: 8px !important;
+  width: 64px !important;
+  height: 32px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, .86) !important;
+  border: 1px solid #fff !important;
+  color: #7a5c52 !important;
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .showMoreChats :is(i, small, svg) {
+  color: #7a5c52 !important;
+}
+/* 홈을 스크롤했을 때 헤더 버튼(스노우볼·톱니바퀴·페르소나): 흰 그라데이션이 없어져 아이콘이 묻히므로 채팅방처럼 흰색 86% */
+@layer slk-mobile-header-state {
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="home"].slk-header-compact #slk-header :is(.slk-ws-avatar, .slk-header-actions) { background: rgba(255, 255, 255, .86) !important; background-color: rgba(255, 255, 255, .86) !important; }
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="home"].slk-header-compact #slk-header :is(.slk-ws-avatar, .slk-header-actions) { background: rgba(255, 255, 255, .86) !important; background-color: rgba(255, 255, 255, .86) !important; }
