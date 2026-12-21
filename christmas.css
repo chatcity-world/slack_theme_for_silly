@@ -757,18 +757,18 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
 }
 /* 채팅방 헤더 버튼 위 눈: 둥근 양끝에는 안 쌓이게, 눈뭉치는 원래 크기 그대로 두고 아래쪽만 잘라 얇게 */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header :is(#slk-chat-back, #slk-chat-title, .slk-header-actions)::before {
-  left: 18px !important;
-  right: 18px !important;
-  top: -10px !important;
+  left: 14px !important;
+  right: 14px !important;
+  top: -7px !important;
   height: 11px !important;
   background-image: url("xmas/snow-thin.webp") !important;
   background-size: 120px 11px !important;
   background-position: left top !important;
-  border-radius: 0 !important;
-  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 6px, #000 calc(100% - 6px), transparent 100%) !important;
-  mask-image: linear-gradient(to right, transparent 0, #000 6px, #000 calc(100% - 6px), transparent 100%) !important;
+  border-radius: 6px !important;
+  -webkit-mask-image: linear-gradient(to right, transparent 0, #000 4px, #000 calc(100% - 4px), transparent 100%) !important;
+  mask-image: linear-gradient(to right, transparent 0, #000 4px, #000 calc(100% - 4px), transparent 100%) !important;
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header #slk-chat-back::before {
-  left: 10px !important;
-  right: 10px !important;
+  left: 9px !important;
+  right: 9px !important;
 }
