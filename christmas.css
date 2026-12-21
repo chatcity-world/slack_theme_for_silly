@@ -777,9 +777,17 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
   pointer-events: none !important;
   z-index: 3 !important;
 }
-/* 채팅방 헤더 뒤: 흰색에서 투명으로 내려가는 그라데이션 (상태바도 흰색) */
+/* 채팅방 헤더 뒤: 와인색 #4C000A 에서 투명으로 내려가는 그라데이션 (상태바도 #4C000A) */
 @layer slk-mobile-header-state {
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header {
-    background: linear-gradient(to bottom, #fff 0%, rgba(255, 255, 255, .96) 45%, rgba(255, 255, 255, .7) 72%, rgba(255, 255, 255, 0) 100%) !important;
+    background: linear-gradient(to bottom, #4C000A 0%, rgba(76, 0, 10, .92) 45%, rgba(76, 0, 10, .6) 72%, rgba(76, 0, 10, 0) 100%) !important;
+  }
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header::after {
+    content: none !important;
+    background: none !important;
   }
 }
+@layer slk-mobile-header-state {
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10)[data-slk-status-color="light"] body.slk-ui[data-slk-header-view="chat"] #slk-status-surface { background: #4C000A !important; }
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10)[data-slk-status-color="light"] body.slk-ui[data-slk-header-view="chat"] #slk-status-surface { background: #4C000A !important; }
