@@ -313,20 +313,9 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePan
   font-weight: 600 !important;
 }
 
-/* ===== 채팅방 헤더·상태바: 와인색 #3F020A (홈·설정 탭은 스크롤하면 원래 흰색) ===== */
+/* (채팅방 헤더·상태바는 원래 슬랙처럼 흰색 그라데이션 — v1.8.297) */
 @layer slk-mobile-header-state {
-  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header {
-    background: transparent !important;
-  }
-  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10)[data-slk-status-color="light"] body.slk-ui[data-slk-header-view="chat"] #slk-status-surface {
-    background: #3F020A !important;
-  }
 }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header,
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui.slk-in-chat:not(.slk-panel-opening):not(.slk-h12) #slk-header {
-  background: transparent !important;
-}
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10)[data-slk-status-color="light"] body.slk-ui[data-slk-header-view="chat"] #slk-status-surface { background: #3F020A !important; }
 
 /* ===== 채팅방 ===== */
 /* 배경: 와인색 코듀로이 (채팅방별로 직접 정한 배경이 있으면 그게 위에 보임) */
@@ -346,9 +335,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
 }
 /* 헤더 밑에 덧칠되던 흰 그라데이션도 같은 색으로 */
 @layer slk-mobile-header-state {
-  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header::after { background: none !important; }
 }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header::after { background: none !important; }
 /* 아래 탭바·입력창: 원래처럼 흰색에 가깝게(불투명도 86%), 흐림은 그대로 */
 @layer slk-mobile-header-state {
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #send_form {
@@ -789,4 +776,10 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
   transform: rotate(-14deg) !important;
   pointer-events: none !important;
   z-index: 3 !important;
+}
+/* 채팅방 헤더 뒤: 흰색에서 투명으로 내려가는 그라데이션 (상태바도 흰색) */
+@layer slk-mobile-header-state {
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header {
+    background: linear-gradient(to bottom, #fff 0%, rgba(255, 255, 255, .96) 45%, rgba(255, 255, 255, .7) 72%, rgba(255, 255, 255, 0) 100%) !important;
+  }
 }
