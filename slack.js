@@ -2290,6 +2290,23 @@ function slkSyncStatusBar() {
     if (surface && surface.dataset.slkStatusColor !== state) surface.dataset.slkStatusColor = state;
     // Both the early loader and live view use the same metadata owner.
     window.__slkStatusChrome?.set(desired);
+    // v1.8.310: 크리스마스 — 아이폰은 상태바 색을 화면 맨 위 칠한 색에서 다시 읽는데, 색이 바뀌어도 예전 색을
+    // 붙잡고 있는 경우가 있어서, 색이 바뀔 때 상태바 칠(#slk-status-surface)을 직접 칠하고 새로 끼워 넣음
+    if (surface) {
+        const xmas = root.classList.contains('slk-xmas');
+        if (xmas) {
+            if (surface.dataset.slkXmasColor !== desired) {
+                surface.dataset.slkXmasColor = desired;
+                surface.style.setProperty('background', desired, 'important');
+                const fresh = surface.cloneNode(false);
+                surface.replaceWith(fresh);
+                for (const meta of document.querySelectorAll('meta[name="theme-color"]')) meta.parentNode?.appendChild(meta);
+            }
+        } else if (surface.dataset.slkXmasColor) {
+            delete surface.dataset.slkXmasColor;
+            surface.style.removeProperty('background');
+        }
+    }
 }
 // v1.8.296: 채팅을 열 때 뜨는 로딩 화면이 사라진 뒤 상태바 색을 다시 맞출 수 있게 밖에서도 부를 수 있게 함
 window.__slkSyncStatus = () => { try { slkSyncStatusBar(); } catch { /* noop */ } };
