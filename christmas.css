@@ -16,10 +16,18 @@ html.slk-xmas #slk-mobile-footer .slk-footer-tab:is([data-drawer="#ai-config-but
 html.slk-xmas #slk-mobile-footer .slk-footer-tab:is([data-drawer="#ai-config-button"], [data-drawer="#sys-settings-button"], [data-drawer="#advanced-formatting-button"], [data-drawer="#WI-SP-button"], [data-drawer="#extensions-settings-button"], [data-drawer="#rightNavHolder"])::before {
   content: "";
   display: block;
-  width: 30px;
-  height: 30px;
-  background: var(--slk-xmas-ico) center / contain no-repeat;
+  width: 58px;
+  height: 58px;
+  margin: -7px;
+  background: var(--slk-xmas-ico) center / 30px 30px no-repeat;
   pointer-events: none;
+}
+/* 선택된 탭: 딱 떨어지는 배경 대신, 아이콘 뒤로 은은하게 번지는 불빛 */
+html.slk-xmas #slk-mobile-footer { --slk-footer-tab-active-bg: transparent; }
+html.slk-xmas #slk-mobile-footer .slk-footer-tab[aria-pressed="true"]::before {
+  background:
+    var(--slk-xmas-ico) center / 30px 30px no-repeat,
+    radial-gradient(circle closest-side, rgba(255, 196, 110, .75) 0%, rgba(255, 186, 90, .35) 45%, rgba(255, 180, 80, 0) 100%);
 }
 
 /* PC 사이드바 */
