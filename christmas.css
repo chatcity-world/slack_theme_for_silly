@@ -344,18 +344,6 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header::after { background: none !important; }
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header::after { background: none !important; }
-/* 채팅방 헤더: 글자·아이콘 흰색 */
-@layer slk-mobile-header-state {
-  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header, html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header :is(#slk-chat-back, #slk-chat-title, #slk-chat-title *, #slk-settings-btn, .slk-header-actions, .slk-header-actions button) {
-    color: #fff !important;
-  }
-}
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header, html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header :is(#slk-chat-back, #slk-chat-title, #slk-chat-title *, #slk-settings-btn, .slk-header-actions, .slk-header-actions button) {
-  color: #fff !important;
-}
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header :is(#slk-chat-back, #slk-chat-title, #slk-settings-btn) svg :is(path, circle, line, polyline, rect) {
-  stroke: currentColor !important;
-}
 /* 아래 탭바·입력창: 원래처럼 흰색에 가깝게(불투명도 86%), 흐림은 그대로 */
 @layer slk-mobile-header-state {
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #send_form {
@@ -451,4 +439,15 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
   pointer-events: none !important;
   z-index: 0 !important;
   display: block !important;
+}
+/* 채팅방 헤더 버튼들(뒤로가기·캐릭터·톱니바퀴·페르소나): 탭바·입력창처럼 흰색 86%, 글자·아이콘은 원래 색 */
+@layer slk-mobile-header-state {
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header :is(#slk-chat-back, #slk-chat-title, .slk-header-actions) {
+    background: rgba(255, 255, 255, .86) !important;
+    background-color: rgba(255, 255, 255, .86) !important;
+  }
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header :is(#slk-chat-back, #slk-chat-title, .slk-header-actions) {
+  background: rgba(255, 255, 255, .86) !important;
+  background-color: rgba(255, 255, 255, .86) !important;
 }
