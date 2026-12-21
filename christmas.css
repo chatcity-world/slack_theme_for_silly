@@ -650,3 +650,10 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] #left-nav-panel.openDrawer .scrollableInner { padding-left: 8px !important; padding-right: 8px !important; box-sizing: border-box !important; }
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] #left-nav-panel.openDrawer #slk-aitabs { background: transparent !important; background-color: transparent !important; }
 }
+/* 채팅방 헤더 버튼 위 눈은 얇게 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="chat"] #slk-header :is(#slk-chat-back, #slk-chat-title, .slk-header-actions)::before {
+  top: -6px !important;
+  height: 14px !important;
+  background-size: 76px 14px !important;
+  border-radius: 7px !important;
+}
