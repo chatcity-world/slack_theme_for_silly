@@ -394,11 +394,11 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #slk-header .slk-
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #slk-header .slk-header-persona-avatar::after {
   border-color: #fff !important;
 }
-/* 설정 탭 맨 위 헤더: 뒤가 흰 화면이라 투명 대신 밤하늘색 (보라색 대신) */
+/* 설정 탭 맨 위 헤더: 뒤가 흰 화면이라 투명 대신 와인색 #3F020A (보라색 대신) */
 @layer slk-mobile-header-state {
-  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"]:not(.slk-header-compact) #slk-header { background: #061525 !important; }
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"]:not(.slk-header-compact) #slk-header { background: #3F020A !important; }
 }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"]:not(.slk-header-compact) #slk-header { background: #061525 !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"]:not(.slk-header-compact) #slk-header { background: #3F020A !important; }
 /* 채팅 대사(따옴표 부분) 바탕: 연한 버건디. 설정에서 직접 대사 배경색을 정했으면 그 색 그대로 */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:not(.slk-dialogue-custom) #chat .mes_text q {
   background: #F6E3E6 !important;
@@ -494,3 +494,8 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
   left: 2px !important;
   right: 2px !important;
 }
+/* 설정 탭 맨 위 상태바도 와인색 */
+@layer slk-mobile-header-state {
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10)[data-slk-status-color="purple"] body.slk-ui[data-slk-header-view="panel"] #slk-status-surface { background: #3F020A !important; }
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10)[data-slk-status-color="purple"] body.slk-ui[data-slk-header-view="panel"] #slk-status-surface { background: #3F020A !important; }
