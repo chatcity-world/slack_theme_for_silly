@@ -272,6 +272,7 @@ function slkApplyXmas() {
         document.head.appendChild(link);
     }
     try { slkApplyHeaderImage(); } catch { /* 시작 직후엔 아직 헤더가 없음 — 헤더가 생길 때 다시 적용됨 */ }
+    try { slkSyncStatusBar(); } catch { /* 시작 직후엔 아직 준비 전 — 준비되면 다시 맞춰짐 */ }
 }
 slkApplyXmas();
 
@@ -2238,7 +2239,9 @@ function slkSyncStatusBar() {
     slkStatusActive = true;
     const light = body.dataset.slkHeaderView === 'chat' || body.classList.contains('slk-header-compact') || slkSplashIsVisible();
     const state = light ? 'light' : 'purple';
-    const desired = light ? (root.classList.contains('slk-dark') ? '#171717' : '#FFFFFF') : '#441848';
+    // v1.8.268: 크리스마스 테마 홈 화면 맨 위에서는 상태바를 밤하늘 색으로
+    const xmasHome = !light && root.classList.contains('slk-xmas') && body.dataset.slkHeaderView === 'home';
+    const desired = light ? (root.classList.contains('slk-dark') ? '#171717' : '#FFFFFF') : (xmasHome ? '#061525' : '#441848');
     if (root.dataset.slkStatusColor !== state) root.dataset.slkStatusColor = state;
     if (surface && surface.dataset.slkStatusColor !== state) surface.dataset.slkStatusColor = state;
     // Both the early loader and live view use the same metadata owner.
