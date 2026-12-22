@@ -981,7 +981,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) { -webkit-text-size-adjust: 1
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat { max-width: 100vw !important; overflow-x: hidden !important; }
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes { min-width: 0 !important; max-width: calc(100vw - 36px) !important; }
 }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes :is(.mes_block, .mes_text) { min-width: 0 !important; max-width: 100% !important; overflow-wrap: anywhere !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes :is(.mes_block, .mes_text) { min-width: 0 !important; max-width: 100% !important; overflow-wrap: break-word !important; }
 
 /* PC 홈: 더 불러오기 버튼은 작은 알약 모양으로, 카드 아래 가운데 */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #chat .welcomePanel .recentChatList > .showMoreChats {
@@ -1003,7 +1003,7 @@ html.slk-xmas #slk-extension-settings .slk-header-image-options input:checked + 
 }
 
 /* 점점점 눌러서 나오는 아이콘들: 화면 밖으로 안 나가고 아래로 줄바꿈 (점점점·연필은 같은 줄 유지) */
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes .mes_buttons {
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes.slk-mes-expanded .mes_buttons {
   flex-wrap: wrap !important;
   justify-content: flex-end !important;
   max-width: calc(100vw - 170px) !important;
@@ -1045,3 +1045,6 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .mes[is_use
   color: rgba(255, 255, 255, .7) !important;
   -webkit-text-fill-color: rgba(255, 255, 255, .7) !important;
 }
+
+/* 상태창 같은 상자: 폭을 메시지 글 폭과 똑같이 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes .mes_text > :is(div, section, details, aside, table) { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
