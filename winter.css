@@ -475,7 +475,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePan
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="home"].slk-header-compact #slk-header :is(.slk-ws-avatar, .slk-header-actions) { background: rgba(255, 255, 255, .86) !important; background-color: rgba(255, 255, 255, .86) !important; }
 
-/* ===== 헤더 제목: "Winter Wonderland" 필기체 + 아래 작게 버전·릴리즈/스테이징 ===== */
+/* ===== 헤더 제목: "Winter Snow" 필기체 + 아래 작게 버전·릴리즈/스테이징 ===== */
 @layer slk-mobile-header-state {
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #slk-header .slk-ws-text {
     display: grid !important;
@@ -496,7 +496,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
     line-height: 1 !important;
   }
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #slk-header .slk-ws-name::after {
-    content: "Winter Wonderland" !important;
+    content: "Winter Snow" !important;
     font-family: "SLK Xmas Script", cursive !important;
     font-weight: 600 !important;
     font-size: 24px !important;
