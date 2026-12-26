@@ -1037,7 +1037,7 @@ html.slk-xmas #slk-mobile-footer { --slk-footer-tab-active-bg: transparent; }
 html.slk-xmas #slk-mobile-footer .slk-footer-tab[aria-pressed="true"]::before {
   background:
     var(--slk-xmas-ico) center / 30px 30px no-repeat,
-    radial-gradient(circle closest-side, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, .6) 45%, rgba(255, 255, 255, 0) 100%);
+    radial-gradient(circle closest-side, rgba(164, 251, 247, .85) 0%, rgba(164, 251, 247, .4) 45%, rgba(164, 251, 247, 0) 100%);
 }
 
 /* PC 사이드바 */
