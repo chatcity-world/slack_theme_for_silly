@@ -1222,23 +1222,3 @@ html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.s
 html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #chat .mes .timestamp[data-slk-date]::after { color: #7A8AB8 !important; }
 html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #chat .mes .mes_buttons :is(.mes_button, .extraMesButtonsHint, .mes_edit, .fa-solid, svg) { color: #7A8AB8 !important; }
 
-/* 프사 아래쪽 가운데에 얼음 나비 장식 (프사 테두리는 그대로) */
-html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #chat > .mes .mesAvatarWrapper .avatar::after {
-  content: "" !important;
-  display: block !important;
-  position: absolute !important;
-  inset: auto !important;
-  left: 50% !important;
-  top: 84% !important;
-  width: 66% !important;
-  height: 33% !important;
-  filter: drop-shadow(0 1px 1.5px rgba(40, 60, 120, .45)) drop-shadow(0 0 3px rgba(80, 110, 180, .25)) !important;
-  transform: translateX(-50%) !important;
-  background: url("winter/butterfly.webp?v=2") center / contain no-repeat !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
-  outline: 0 !important;
-  pointer-events: none !important;
-  z-index: 4 !important;
-}
