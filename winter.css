@@ -1108,13 +1108,13 @@ html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.s
   border: 1px solid rgba(255, 255, 255, .9) !important;
 }
 @layer slk-mobile-header-state {
-  html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13), html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) #slk-mobile-footer { --slk-footer-bg: rgba(255, 255, 255, .42) !important; }
-  html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #slk-header :is(.slk-ws-avatar, .slk-header-actions, #slk-panel-back, #slk-chat-back, .slk-ch-head) { background: rgba(255, 255, 255, .42) !important; background-color: rgba(255, 255, 255, .42) !important; border-color: rgba(255, 255, 255, .85) !important; }
+  html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13), html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) #slk-mobile-footer { --slk-footer-bg: rgba(255, 255, 255, .26) !important; }
+  html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #slk-header :is(.slk-ws-avatar, .slk-header-actions, #slk-panel-back, #slk-chat-back, #slk-chat-title, .slk-ch-head) { background: rgba(255, 255, 255, .3) !important; background-color: rgba(255, 255, 255, .3) !important; border-color: rgba(255, 255, 255, .85) !important; -webkit-backdrop-filter: blur(14px) saturate(1.3) !important; backdrop-filter: blur(14px) saturate(1.3) !important; }
   html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #slk-header .slk-ws-name::after { color: #3B4A78 !important; text-shadow: none !important; }
   html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #slk-header :is(.slk-ws-ver, .slk-ws-branch) { color: rgba(59, 74, 120, .75) !important; text-shadow: none !important; }
 }
-html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13), html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) #slk-mobile-footer { --slk-footer-bg: rgba(255, 255, 255, .42) !important; }
-html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #slk-header :is(.slk-ws-avatar, .slk-header-actions, #slk-panel-back, #slk-chat-back, .slk-ch-head) { background: rgba(255, 255, 255, .42) !important; background-color: rgba(255, 255, 255, .42) !important; border-color: rgba(255, 255, 255, .85) !important; }
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13), html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) #slk-mobile-footer { --slk-footer-bg: rgba(255, 255, 255, .26) !important; }
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #slk-header :is(.slk-ws-avatar, .slk-header-actions, #slk-panel-back, #slk-chat-back, #slk-chat-title, .slk-ch-head) { background: rgba(255, 255, 255, .3) !important; background-color: rgba(255, 255, 255, .3) !important; border-color: rgba(255, 255, 255, .85) !important; -webkit-backdrop-filter: blur(14px) saturate(1.3) !important; backdrop-filter: blur(14px) saturate(1.3) !important; }
 html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #slk-header .slk-ws-name::after { color: #3B4A78 !important; text-shadow: none !important; }
   html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #slk-header :is(.slk-ws-ver, .slk-ws-branch) { color: rgba(59, 74, 120, .75) !important; text-shadow: none !important; }
 
@@ -1123,3 +1123,7 @@ html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.s
   html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #slk-header :is(.slk-header-actions, #slk-panel-back, #slk-chat-back) :is(svg, i, button) { color: #3B4A78 !important; fill: none; }
 }
 html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #slk-header :is(.slk-header-actions, #slk-panel-back, #slk-chat-back) :is(svg, i, button) { color: #3B4A78 !important; fill: none; }
+
+/* 탭 아이콘 조금 진하게 */
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) #slk-mobile-footer .slk-footer-tab::before { filter: saturate(1.5) brightness(.82) contrast(1.15) !important; }
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item .slk-pc-item-icon::before { filter: saturate(1.5) brightness(.82) contrast(1.15) !important; }
