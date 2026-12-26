@@ -1139,3 +1139,10 @@ html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.s
 html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-pc #chat .welcomePanel {
   padding-top: max(24px, calc((100vh - 52px) * .2)) !important;
 }
+
+/* 모바일 홈: 아이콘·카드를 위로 */
+@media screen and (max-width: 1000px) {
+  html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #chat .welcomePanel { padding-top: 14vh !important; }
+  /* PC 창을 좁혀 모바일 화면으로 바뀌었을 때 남아 있는 PC 제목 줄(# Recent Chats)은 숨김 — 투명한 탭바 뒤로 비쳐 보였음 */
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui:not(.slk-pc) #slk-pc-channel-heading { display: none !important; }
+}
