@@ -1177,3 +1177,20 @@ html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.s
 
 /* 모바일: 입력줄 높이 가운데, PC: 첫 줄(글 쓰는 줄) 높이 */
 html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-pc #form_sheld #send_form:has(#send_textarea:placeholder-shown)::after { top: 25px !important; }
+
+/* 홈에서 스크롤하면 헤더 로고가 작은 동그라미로 줄어드는데, 그 아래로 헤더 문구가 비져 보이던 것 숨김 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-header-compact #slk-header .slk-ws-text {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+/* 캐릭터 목록: 설명은 두 줄까지만, 프사는 위쪽에 붙임 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #right-nav-panel #rm_characters_block .ch_description {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  max-height: 2.8em !important;
+  overflow: hidden !important;
+  white-space: normal !important;
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui:not(.charListGrid) #right-nav-panel #rm_characters_block :is(.character_select, .group_select) { align-items: flex-start !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui:not(.charListGrid) #right-nav-panel #rm_characters_block :is(.character_select, .group_select) > .avatar { align-self: flex-start !important; margin-top: 4px !important; }

@@ -1048,3 +1048,38 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .mes[is_use
 
 /* 상태창 같은 상자: 폭을 메시지 글 폭과 똑같이 */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes .mes_text > :is(div, section, details, aside, table) { width: 100% !important; max-width: 100% !important; box-sizing: border-box !important; }
+
+/* 홈에서 스크롤하면 헤더 로고가 작은 동그라미로 줄어드는데, 그 아래로 헤더 문구가 비져 보이던 것 숨김 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-header-compact #slk-header .slk-ws-text {
+  visibility: hidden !important;
+  opacity: 0 !important;
+}
+/* 캐릭터 목록: 설명은 두 줄까지만, 프사는 위쪽에 붙임 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #right-nav-panel #rm_characters_block .ch_description {
+  display: -webkit-box !important;
+  -webkit-line-clamp: 2 !important;
+  -webkit-box-orient: vertical !important;
+  max-height: 2.8em !important;
+  overflow: hidden !important;
+  white-space: normal !important;
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui:not(.charListGrid) #right-nav-panel #rm_characters_block :is(.character_select, .group_select) { align-items: flex-start !important; }
+
+/* 입력창 안내 문구: 가운데에 Merry Christmas (원래 문구는 숨김, 글자 쓰면 사라짐)
+   PC는 입력줄 ::before 를 보내기 화살표로 쓰므로 입력창 바깥틀(::after)에 띄움 */
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #form_sheld #send_form #send_textarea::placeholder { opacity: 0 !important; color: transparent !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #form_sheld #send_form:has(#send_textarea:placeholder-shown)::after {
+  content: '🎄 ⋆｡˚ ᴍᴇʀʀʏ ᴄʜʀɪsᴛᴍᴀs ˚｡⋆ 🎄' !important;
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  font-size: .9rem !important;
+  color: #4C000A !important;
+  opacity: .6 !important;
+  white-space: nowrap !important;
+  pointer-events: none !important;
+  z-index: 2 !important;
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-pc #form_sheld #send_form:has(#send_textarea:placeholder-shown)::after { top: 25px !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui:not(.charListGrid) #right-nav-panel #rm_characters_block :is(.character_select, .group_select) > .avatar { align-self: flex-start !important; margin-top: 4px !important; }
