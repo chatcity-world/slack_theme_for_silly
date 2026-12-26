@@ -210,7 +210,7 @@ const slkInkDefaultsFor = (dark) => (dark
 let SLK_INK_DEFAULTS = slkInkDefaultsFor(SLK_DARK);
 // v1.8.317: 크리스마스 테마를 켜면 대사 배경 기본값은 크리스마스 연한 버건디(직접 정한 색이 있으면 그 색)
 const SLK_XMAS_DIALOGUE_BG = '#F6E3E6';
-const slkDialogueDefault = () => (document.documentElement.classList.contains('slk-winter') ? '#D5FFF2' : document.documentElement.classList.contains('slk-xmas') ? SLK_XMAS_DIALOGUE_BG : SLK_INK_DEFAULTS.dialogueBg);
+const slkDialogueDefault = () => (document.documentElement.classList.contains('slk-winter') ? '#E2ECFF' : document.documentElement.classList.contains('slk-xmas') ? SLK_XMAS_DIALOGUE_BG : SLK_INK_DEFAULTS.dialogueBg);
 const SLK_UI_SETTINGS = (() => {
     const read = (key, fallback) => {
         try { return localStorage.getItem(slkModeKey(key)) ?? fallback; } catch { return fallback; }
