@@ -211,7 +211,10 @@ const slkInkDefaultsFor = (dark) => (dark
 let SLK_INK_DEFAULTS = slkInkDefaultsFor(SLK_DARK);
 // v1.8.317: 크리스마스 테마를 켜면 대사 배경 기본값은 크리스마스 연한 버건디(직접 정한 색이 있으면 그 색)
 const SLK_XMAS_DIALOGUE_BG = '#F6E3E6';
-const slkDialogueDefault = () => (document.documentElement.classList.contains('slk-winter') ? '#E2ECFF' : document.documentElement.classList.contains('slk-xmas') ? SLK_XMAS_DIALOGUE_BG : SLK_INK_DEFAULTS.dialogueBg);
+// 윈터 테마의 *텍스트* 기본색은 회색 대신 흐린 남색 (직접 고른 색은 그대로)
+const SLK_WINTER_ASCII_INK = '#7A8AB8';
+const slkShownInk = (slug, value) => (slug === 'ascii' && value === SLK_INK_DEFAULTS.ascii && document.documentElement.classList.contains('slk-winter')) ? SLK_WINTER_ASCII_INK : value;
+const slkDialogueDefault = () => (document.documentElement.classList.contains('slk-winter') ? '#D7F2FF' : document.documentElement.classList.contains('slk-xmas') ? SLK_XMAS_DIALOGUE_BG : SLK_INK_DEFAULTS.dialogueBg);
 const SLK_UI_SETTINGS = (() => {
     const read = (key, fallback) => {
         try { return localStorage.getItem(slkModeKey(key)) ?? fallback; } catch { return fallback; }
@@ -489,7 +492,7 @@ function applySlackUiSettings() {
     setVar(inkHost, '--slk-dialogue-bg', SLK_UI_SETTINGS.dialogueColor || '');
     // The three ink colors are independent. Empty values keep the native theme colors.
     for (const [pref, slug] of [['narrationInk', 'narration'], ['dialogueInk', 'dialogue'], ['asciiInk', 'ascii'], ['codeInk', 'code']]) {
-        const color = SLK_UI_SETTINGS[pref];
+        const color = slkShownInk(slug, SLK_UI_SETTINGS[pref]);
         if (document.body.classList.contains(`slk-ink-${slug}`) !== Boolean(color)) document.body.classList.toggle(`slk-ink-${slug}`, Boolean(color));
         setVar(inkHost, `--slk-ink-${slug}`, color || '');
     }
@@ -961,8 +964,9 @@ function buildSlackUiExtensionSettings() {
         const pref = row.dataset.pref;
         const picker = row.querySelector('input[type="color"]');
         const hex = row.querySelector('input[type="text"]');
-        picker.value = SLK_UI_SETTINGS[pref] || SLK_INK_DEFAULTS[row.dataset.ink];
-        hex.value = (SLK_UI_SETTINGS[pref] || SLK_INK_DEFAULTS[row.dataset.ink]).toUpperCase();
+        const shown = slkShownInk(row.dataset.ink, SLK_UI_SETTINGS[pref] || SLK_INK_DEFAULTS[row.dataset.ink]);
+        picker.value = shown.toLowerCase();
+        hex.value = shown.toUpperCase();
         hex.classList.remove('slk-input-invalid');
         hex.removeAttribute('aria-invalid');
     };
@@ -992,7 +996,7 @@ function buildSlackUiExtensionSettings() {
             if (!raw) { setInk(row.dataset.ink === 'ascii' ? SLK_INK_DEFAULTS.ascii : ''); return; }
             const normalized = normalizeHex(raw);
             if (normalized) {
-                if (normalized === (SLK_UI_SETTINGS[pref] || SLK_INK_DEFAULTS[row.dataset.ink])) { drawInkFields(row); return; }
+                if (normalized === slkShownInk(row.dataset.ink, SLK_UI_SETTINGS[pref] || SLK_INK_DEFAULTS[row.dataset.ink])) { drawInkFields(row); return; }
                 setInk(normalized); return;
             }
             // Do not discard the invalid text or modify the last valid color.
@@ -1006,6 +1010,7 @@ function buildSlackUiExtensionSettings() {
             setInk(row.dataset.ink === 'ascii' ? SLK_INK_DEFAULTS.ascii : ''));
         drawInkFields(row);
     });
+    window.addEventListener('slk-xmas-changed', () => { try { inkRows.forEach(drawInkFields); applySlackUiSettings(); } catch { /* noop */ } });
     // The registered image is SillyTavern's own logo, already replaced by the user.
     // Never store or require a separate Slack UI upload.
     // v1.8.249~254: 화면 모드(라이트/다크) — 고르면 새로고침 없이 바로 바꿈(slkSetColorMode)

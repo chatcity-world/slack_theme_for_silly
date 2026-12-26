@@ -348,7 +348,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #slk-header .slk-
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"]:not(.slk-header-compact) #slk-header { background: #687EB7 !important; }
 /* 채팅 대사(따옴표 부분) 바탕: 연한 버건디. 설정에서 직접 대사 배경색을 정했으면 그 색 그대로 */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:not(.slk-dialogue-custom) #chat .mes_text q {
-  background: #E2ECFF !important;
+  background: #D7F2FF !important;
 }
 /* 메시지 상자 윗변에 눈 쌓기 (작은 눈 그림 한 장을 모든 메시지가 같이 씀, 움직임·흐림 없음)
    실리태번은 화면 밖 메시지를 안 그리는 최적화(content-visibility)를 써서 상자 밖으로 삐져나온 건 잘림.
