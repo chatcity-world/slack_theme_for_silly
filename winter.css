@@ -381,7 +381,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes::bef
   right: 0 !important;
   top: 2px !important;
   height: 22px !important;
-  background: url("xmas/snow.webp") left top / 120px 22px repeat-x !important;
+  background: none !important;
   border-radius: 11px !important;
   pointer-events: none !important;
   z-index: 0 !important;
@@ -422,7 +422,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
   right: 6px !important;
   top: -9px !important;
   height: 22px !important;
-  background: url("xmas/snow.webp") left top / 120px 22px repeat-x !important;
+  background: none !important;
   border-radius: 11px !important;
   pointer-events: none !important;
   z-index: 2 !important;
@@ -1154,8 +1154,8 @@ html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13), html.
 
 /* 입력창 안내 문구: 가운데에 Happy New Year + 반짝이 (원래 문구는 숨김, 글자 쓰면 사라짐) */
 html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #form_sheld #send_form #send_textarea::placeholder { opacity: 0 !important; color: transparent !important; }
-html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #form_sheld #send_form #nonQRFormItems { position: relative !important; }
-html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #form_sheld #send_form #nonQRFormItems:has(#send_textarea:placeholder-shown)::before {
+/* PC는 입력줄 ::before 를 보내기 화살표로 쓰므로, 문구는 입력창 바깥틀(::after)에 띄움 */
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #form_sheld #send_form:has(#send_textarea:placeholder-shown)::after {
   content: '✧˖° 𝓗𝓪𝓹𝓹𝔂 𝓝𝓮𝔀 𝓨𝓮𝓪𝓻 °˖✧' !important;
   position: absolute !important;
   left: 50% !important;
@@ -1174,3 +1174,6 @@ html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.s
   color: #4F63A0 !important;
   fill: currentColor !important;
 }
+
+/* 모바일: 입력줄 높이 가운데, PC: 첫 줄(글 쓰는 줄) 높이 */
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-pc #form_sheld #send_form:has(#send_textarea:placeholder-shown)::after { top: 25px !important; }
