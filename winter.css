@@ -42,7 +42,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) {
 
 /* 배경 그림은 실리태번 원래 배경 자리(#bg1)에 넣음. 채팅방별로 직접 정한 배경은 그대로 위에 보임 */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #bg1 {
-  background: #EDECF3 url("winter/bg.webp") center top / cover no-repeat !important;
+  background: #EDECF3 url("winter/bg.webp?v=2") center top / cover no-repeat !important;
   opacity: 1 !important;
   filter: none !important;
 }
@@ -280,7 +280,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePan
 /* ===== 채팅방 ===== */
 /* 배경: 와인색 코듀로이 (채팅방별로 직접 정한 배경이 있으면 그게 위에 보임) */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui:is([data-slk-header-view="chat"], .slk-in-chat, :not(.slk-has-welcome)) #bg1 {
-  background: #EDECF3 url("winter/bg.webp") center top / cover no-repeat !important;
+  background: #EDECF3 url("winter/bg.webp?v=2") center top / cover no-repeat !important;
 }
 /* 메시지: 크림색 상자 */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes {
@@ -528,7 +528,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #slk-header .slk-
 /* ===== 설정 탭: 채팅방과 같은 와인색 배경 + 내용은 흰 상자 안에 ===== */
 @media screen and (max-width: 1000px) {
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] #bg1 {
-    background: #EDECF3 url("winter/bg.webp") center top / cover no-repeat !important;
+    background: #EDECF3 url("winter/bg.webp?v=2") center top / cover no-repeat !important;
   }
   /* 패널 전체는 그대로 스크롤되고, 보이는 영역만 둥근 흰 상자로 오려냄(바깥은 배경이 보임) */
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="panel"] .drawer-content.openDrawer {
@@ -873,11 +873,11 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #b
   height: auto !important;
   z-index: -1 !important;
   border-radius: 0 12px 12px 0 !important;
-  background: #EDECF3 url("winter/bg-pc.webp") center / cover no-repeat !important;
+  background: #EDECF3 url("winter/bg-pc.webp?v=2") center / cover no-repeat !important;
   opacity: 1 !important;
   filter: none !important;
 }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc.slk-has-welcome #bg1 { background: #EDECF3 url("winter/bg-pc.webp") center top / cover no-repeat !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc.slk-has-welcome #bg1 { background: #EDECF3 url("winter/bg-pc.webp?v=2") center top / cover no-repeat !important; }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc :is(#sheld, #chat) { background: transparent !important; }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #sheld { opacity: 1 !important; }
 
@@ -1012,12 +1012,12 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat > .mes .mes
 
 /* ===================== 윈터 전용 ===================== */
 /* 탭 아이콘 6개: 선 아이콘 대신 그림 아이콘 */
-html.slk-xmas [data-drawer="#ai-config-button"] { --slk-xmas-ico: url("winter/prompt.webp"); }
-html.slk-xmas [data-drawer="#sys-settings-button"] { --slk-xmas-ico: url("winter/connection.webp"); }
-html.slk-xmas [data-drawer="#advanced-formatting-button"] { --slk-xmas-ico: url("winter/formatting.webp"); }
-html.slk-xmas [data-drawer="#WI-SP-button"] { --slk-xmas-ico: url("winter/lorebook.webp"); }
-html.slk-xmas [data-drawer="#extensions-settings-button"] { --slk-xmas-ico: url("winter/extensions.webp"); }
-html.slk-xmas [data-drawer="#rightNavHolder"] { --slk-xmas-ico: url("winter/character.webp"); }
+html.slk-xmas [data-drawer="#ai-config-button"] { --slk-xmas-ico: url("winter/prompt.webp?v=2"); }
+html.slk-xmas [data-drawer="#sys-settings-button"] { --slk-xmas-ico: url("winter/connection.webp?v=2"); }
+html.slk-xmas [data-drawer="#advanced-formatting-button"] { --slk-xmas-ico: url("winter/formatting.webp?v=2"); }
+html.slk-xmas [data-drawer="#WI-SP-button"] { --slk-xmas-ico: url("winter/lorebook.webp?v=2"); }
+html.slk-xmas [data-drawer="#extensions-settings-button"] { --slk-xmas-ico: url("winter/extensions.webp?v=2"); }
+html.slk-xmas [data-drawer="#rightNavHolder"] { --slk-xmas-ico: url("winter/character.webp?v=2"); }
 
 /* 모바일 하단 탭 */
 html.slk-xmas #slk-mobile-footer .slk-footer-tab:is([data-drawer="#ai-config-button"], [data-drawer="#sys-settings-button"], [data-drawer="#advanced-formatting-button"], [data-drawer="#WI-SP-button"], [data-drawer="#extensions-settings-button"], [data-drawer="#rightNavHolder"]) > svg {
