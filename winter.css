@@ -475,7 +475,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePan
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-view="home"].slk-header-compact #slk-header :is(.slk-ws-avatar, .slk-header-actions) { background: rgba(255, 255, 255, .86) !important; background-color: rgba(255, 255, 255, .86) !important; }
 
-/* ===== 헤더 제목: "Winter Aurora" 필기체 + 아래 작게 버전·릴리즈/스테이징 ===== */
+/* ===== 헤더 제목: "Winter Wonderland" 필기체 + 아래 작게 버전·릴리즈/스테이징 ===== */
 @layer slk-mobile-header-state {
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #slk-header .slk-ws-text {
     display: grid !important;
@@ -496,7 +496,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui[data-slk-header-v
     line-height: 1 !important;
   }
   html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #slk-header .slk-ws-name::after {
-    content: "Winter Aurora" !important;
+    content: "Winter Wonderland" !important;
     font-family: "SLK Xmas Script", cursive !important;
     font-weight: 600 !important;
     font-size: 24px !important;
@@ -1194,3 +1194,13 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #righ
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui:not(.charListGrid) #right-nav-panel #rm_characters_block :is(.character_select, .group_select) { align-items: flex-start !important; }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui:not(.charListGrid) #right-nav-panel #rm_characters_block :is(.character_select, .group_select) > .avatar { align-self: flex-start !important; margin-top: 4px !important; }
+
+/* 홈에서 스크롤해도 헤더 로고는 스크롤 전과 같은 크기·위치·모양 (문구만 숨김) */
+@layer slk-mobile-header-state {
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-header-compact:not(.slk-in-chat) #slk-header #slk-ws { display: flex !important; place-items: normal !important; align-items: center !important; flex: 0 1 auto !important; width: auto !important; min-width: 0 !important; max-width: 70vw !important; height: 44px !important; min-height: 44px !important; max-height: 44px !important; overflow: visible !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; background-color: transparent !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-header-compact:not(.slk-in-chat) #slk-header #slk-ws .slk-ws-avatar { width: 44px !important; height: 44px !important; min-width: 44px !important; max-width: 44px !important; min-height: 44px !important; max-height: 44px !important; flex: 0 0 44px !important; padding: 0 !important; margin: 0 !important; border: 1px solid rgba(255, 255, 255, .85) !important; border-radius: 50% !important; background: rgba(255, 255, 255, .3) !important; background-color: rgba(255, 255, 255, .3) !important; box-shadow: none !important; backdrop-filter: blur(14px) saturate(1.3) !important; -webkit-backdrop-filter: blur(14px) saturate(1.3) !important; }
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-header-compact:not(.slk-in-chat) #slk-header #slk-ws .slk-ws-avatar img { width: 34px !important; height: 34px !important; min-width: 34px !important; max-width: 34px !important; min-height: 34px !important; max-height: 34px !important; }
+}
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-header-compact:not(.slk-in-chat) #slk-header #slk-ws { display: flex !important; place-items: normal !important; align-items: center !important; flex: 0 1 auto !important; width: auto !important; min-width: 0 !important; max-width: 70vw !important; height: 44px !important; min-height: 44px !important; max-height: 44px !important; overflow: visible !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: transparent !important; background-color: transparent !important; box-shadow: none !important; backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-header-compact:not(.slk-in-chat) #slk-header #slk-ws .slk-ws-avatar { width: 44px !important; height: 44px !important; min-width: 44px !important; max-width: 44px !important; min-height: 44px !important; max-height: 44px !important; flex: 0 0 44px !important; padding: 0 !important; margin: 0 !important; border: 1px solid rgba(255, 255, 255, .85) !important; border-radius: 50% !important; background: rgba(255, 255, 255, .3) !important; background-color: rgba(255, 255, 255, .3) !important; box-shadow: none !important; backdrop-filter: blur(14px) saturate(1.3) !important; -webkit-backdrop-filter: blur(14px) saturate(1.3) !important; }
+  html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-header-compact:not(.slk-in-chat) #slk-header #slk-ws .slk-ws-avatar img { width: 34px !important; height: 34px !important; min-width: 34px !important; max-width: 34px !important; min-height: 34px !important; max-height: 34px !important; }
