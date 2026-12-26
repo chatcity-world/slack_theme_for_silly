@@ -1222,3 +1222,21 @@ html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.s
 html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #chat .mes .timestamp[data-slk-date]::after { color: #7A8AB8 !important; }
 html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #chat .mes .mes_buttons :is(.mes_button, .extraMesButtonsHint, .mes_edit, .fa-solid, svg) { color: #7A8AB8 !important; }
 
+
+/* 홈: 바로가기 아이콘 위에 얼음 나비 장식 */
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #chat .welcomePanel .welcomeHeader { flex-wrap: wrap !important; justify-content: center !important; }
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #chat .welcomePanel .welcomeHeader::before {
+  content: "" !important;
+  display: block !important;
+  flex: 0 0 100% !important;
+  height: 118px !important;
+  margin-bottom: 6px !important;
+  background: url("winter/butterfly.webp?v=3") center / contain no-repeat !important;
+  filter: drop-shadow(0 2px 6px rgba(60, 90, 160, .25)) !important;
+  pointer-events: none !important;
+}
+@media screen and (max-width: 1000px) {
+  html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #chat .welcomePanel { padding-top: 5vh !important; }
+}
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-pc #chat .welcomePanel { padding-top: max(16px, calc((100vh - 52px) * .1)) !important; }
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-pc #chat .welcomePanel .welcomeHeader::before { height: 150px !important; }
