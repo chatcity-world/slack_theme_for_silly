@@ -1229,9 +1229,10 @@ html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.s
   position: absolute !important;
   inset: auto !important;
   left: 50% !important;
-  top: 88% !important;
-  width: 52% !important;
-  height: 26% !important;
+  top: 84% !important;
+  width: 66% !important;
+  height: 33% !important;
+  filter: drop-shadow(0 1px 1.5px rgba(40, 60, 120, .45)) drop-shadow(0 0 3px rgba(80, 110, 180, .25)) !important;
   transform: translateX(-50%) !important;
   background: url("winter/butterfly.webp?v=2") center / contain no-repeat !important;
   border: 0 !important;
