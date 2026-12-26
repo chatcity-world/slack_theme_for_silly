@@ -2,7 +2,7 @@
    설정에서 켰을 때만 불러옵니다(끄면 이 파일과 이미지 모두 안 불러옴). */
 
 /* 헤더 로고: 스노우볼은 동그랗게 자르지 않고 통째로 */
-html.slk-xmas #slk-header .slk-ws-avatar img[src*="/xmas/"] {
+html.slk-xmas #slk-header .slk-ws-avatar img:is([src*="/xmas/"], [src*="/winter/"]) {
   object-fit: contain !important;
   border-radius: 0 !important;
 }
@@ -847,7 +847,7 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #s
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-header :is(button, svg, span, input)::placeholder { color: rgba(255, 255, 255, .8) !important; }
 /* 왼쪽 끝 로고: 슬랙 대신 스노우볼 */
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-rail .slk-pc-ws { background: #fff !important; }
-html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-rail .slk-pc-ws img { object-fit: contain !important; padding: 2px !important; box-sizing: border-box !important; background: transparent !important; }
+html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-rail .slk-pc-ws img { content: url("winter/heart.webp?v=1") !important; object-fit: contain !important; padding: 2px !important; box-sizing: border-box !important; background: transparent !important; }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12) body.slk-ui.slk-pc #slk-pc-rail .slk-pc-ws::after { box-shadow: inset 0 0 0 1.5px #BECAE0 !important; }
 
 /* 탭 메뉴(프롬프트~페르소나): 흰색 바탕, 글자·아이콘은 진하게 */
