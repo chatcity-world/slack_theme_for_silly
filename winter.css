@@ -176,20 +176,20 @@ html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePan
   margin: 4px 0 0 !important;
   font-size: 11px !important;
   line-height: 1 !important;
-  color: #6F7FA8 !important;
+  color: #5A7BC2 !important;
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .recentChat .chatStats :is(small, .counterBlock) {
   display: inline-flex !important;
   align-items: center !important;
   gap: 3px !important;
   font-size: 11px !important;
-  color: #6F7FA8 !important;
+  color: #5A7BC2 !important;
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .recentChat .chatStats :is(i, svg) {
   font-size: 10px !important;
   width: 11px !important;
   height: 11px !important;
-  color: #6F7FA8 !important;
+  color: #5A7BC2 !important;
 }
 html.slk-xmas:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10) body.slk-ui #chat .welcomePanel .recentChat .chatActions {
   order: 4 !important;
@@ -1223,3 +1223,11 @@ html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.s
 html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #chat .mes .mes_buttons :is(.mes_button, .extraMesButtonsHint, .mes_edit, .fa-solid, svg) { color: #7A8AB8 !important; }
 
 
+
+/* 홈 카드의 말풍선·채팅 수·용량 글씨: 회색 대신 푸른색 (슬랙 테마가 글자 채움색을 회색으로 따로 정해둬서 그것도 바꿈) */
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #chat .welcomePanel .recentChat .chatStats,
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #chat .welcomePanel .recentChat .chatStats *,
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #chat .welcomePanel .recentChat .chatStats .counterBlock::after {
+  color: #5A7BC2 !important;
+  -webkit-text-fill-color: #5A7BC2 !important;
+}
