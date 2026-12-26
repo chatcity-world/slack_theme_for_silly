@@ -1127,3 +1127,15 @@ html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.s
 /* 탭 아이콘 조금 진하게 */
 html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) #slk-mobile-footer .slk-footer-tab::before { filter: brightness(.94) contrast(1.08) drop-shadow(0 1px 1.5px rgba(50, 80, 150, .35)) !important; }
 html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item .slk-pc-item-icon::before { filter: brightness(.94) contrast(1.08) drop-shadow(0 1px 1.5px rgba(50, 80, 150, .35)) !important; }
+
+/* PC: 맨 위 채널 제목 줄(Recent Chats·캐릭터 이름·뒤로가기)은 밝은 배경에서 보이게 남색 */
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-pc #slk-pc-channel-heading,
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-pc #slk-pc-channel-heading :is(*, *::before) {
+  color: #3B4A78 !important;
+  text-shadow: none !important;
+}
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-pc #slk-pc-channel-heading { border-color: rgba(59, 74, 120, .12) !important; }
+/* PC 홈: 아이콘·카드를 위로 (크리스마스처럼 숲 아래까지 내릴 필요 없음) */
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-pc #chat .welcomePanel {
+  padding-top: max(24px, calc((100vh - 52px) * .2)) !important;
+}
