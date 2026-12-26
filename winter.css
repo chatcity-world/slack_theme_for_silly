@@ -1168,3 +1168,9 @@ html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.s
   pointer-events: none !important;
   z-index: 2 !important;
 }
+
+/* 입력창 왼쪽 메뉴(줄 세 개)·마법봉 아이콘: 검정 대신 남색 */
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #form_sheld #leftSendForm :is(#options_button, #extensionsMenuButton, .fa-solid, svg) {
+  color: #4F63A0 !important;
+  fill: currentColor !important;
+}
