@@ -28,7 +28,7 @@
 })();
 // v1.8.251 — 다크 모드면 시작 화면·상태바도 처음부터 다크 배경색(#171717)으로
 // v1.8.270: 크리스마스 테마를 켜면 라이트 모드로 시작(크리스마스는 라이트 전용). 저장된 값도 라이트로 맞춤
-try { if (localStorage.getItem('slk-ui-xmas') === 'true' && localStorage.getItem('slk-ui-color-mode') === 'dark') localStorage.setItem('slk-ui-color-mode', 'light'); } catch { /* noop */ }
+try { if ((localStorage.getItem('slk-ui-xmas') === 'true' || localStorage.getItem('slk-ui-winter') === 'true') && localStorage.getItem('slk-ui-color-mode') === 'dark') localStorage.setItem('slk-ui-color-mode', 'light'); } catch { /* noop */ }
 const SLK_EARLY_DARK = (() => { try { return localStorage.getItem('slk-ui-color-mode') === 'dark' && localStorage.getItem('slk-ui-enabled') !== 'false'; } catch { return false; } })();
 const SLK_SPLASH_BG = SLK_EARLY_DARK ? '#171717' : '#FFFFFF';
 if (SLK_EARLY_DARK) document.documentElement.classList.add('slk-dark');
@@ -77,7 +77,7 @@ try { if (localStorage.getItem('slk-ui-enabled') === 'false') document.documentE
         removed.clear();
     }
     window[key] = {set, restore};
-    if (allowed()) { let xmas = false; try { xmas = localStorage.getItem('slk-ui-xmas') === 'true'; } catch { /* noop */ } set(xmas ? '#4C000A' : SLK_SPLASH_BG); }
+    if (allowed()) { let xmas = false, winter = false; try { xmas = localStorage.getItem('slk-ui-xmas') === 'true'; winter = localStorage.getItem('slk-ui-winter') === 'true'; } catch { /* noop */ } set(winter ? '#687EB7' : xmas ? '#4C000A' : SLK_SPLASH_BG); }
     // Also undo the early metadata change if the mobile viewport is left.
     mq.addEventListener?.('change', () => { if (!allowed()) restore(); });
 })();
@@ -172,8 +172,8 @@ try { if (localStorage.getItem('slk-ui-enabled') === 'false') document.documentE
             }
             if (surface.parentNode !== parent) parent.appendChild(surface);
             // v1.8.306: 크리스마스 테마면 로딩 화면 중에도 상태바는 와인색
-            let xmas = false; try { xmas = localStorage.getItem('slk-ui-xmas') === 'true'; } catch { /* noop */ }
-            window.__slkStatusChrome?.set(xmas ? (document.body?.dataset.slkHeaderView === 'home' ? '#061525' : '#4C000A') : SLK_SPLASH_BG);
+            let xmas = false, winter = false; try { xmas = localStorage.getItem('slk-ui-xmas') === 'true'; winter = localStorage.getItem('slk-ui-winter') === 'true'; } catch { /* noop */ }
+            window.__slkStatusChrome?.set(winter ? '#687EB7' : xmas ? (document.body?.dataset.slkHeaderView === 'home' ? '#061525' : '#4C000A') : SLK_SPLASH_BG);
         } else if (surface?.isConnected) {
             surface.remove();
             // Live header owns color again when the splash is gone.

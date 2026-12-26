@@ -210,7 +210,7 @@ const slkInkDefaultsFor = (dark) => (dark
 let SLK_INK_DEFAULTS = slkInkDefaultsFor(SLK_DARK);
 // v1.8.317: 크리스마스 테마를 켜면 대사 배경 기본값은 크리스마스 연한 버건디(직접 정한 색이 있으면 그 색)
 const SLK_XMAS_DIALOGUE_BG = '#F6E3E6';
-const slkDialogueDefault = () => (document.documentElement.classList.contains('slk-xmas') ? SLK_XMAS_DIALOGUE_BG : SLK_INK_DEFAULTS.dialogueBg);
+const slkDialogueDefault = () => (document.documentElement.classList.contains('slk-winter') ? '#D5FFF2' : document.documentElement.classList.contains('slk-xmas') ? SLK_XMAS_DIALOGUE_BG : SLK_INK_DEFAULTS.dialogueBg);
 const SLK_UI_SETTINGS = (() => {
     const read = (key, fallback) => {
         try { return localStorage.getItem(slkModeKey(key)) ?? fallback; } catch { return fallback; }
@@ -261,9 +261,13 @@ function slkSetColorMode(mode) {
 
 // v1.8.263 — 크리스마스 테마: 켰을 때만 christmas.css 하나를 더 불러옴(끄면 아무것도 안 불러옴)
 function slkApplyXmas() {
-    let on = false;
-    try { on = localStorage.getItem('slk-ui-xmas') === 'true'; } catch { /* noop */ }
+    // v1.8.323: 시즌 스킨 — 크리스마스 또는 윈터(둘 중 하나만). 윈터도 크리스마스와 같은 틀(slk-xmas)을 쓰고 색·그림만 winter.css로 바꿈
+    let xmasOn = false, winterOn = false;
+    try { xmasOn = localStorage.getItem('slk-ui-xmas') === 'true'; winterOn = localStorage.getItem('slk-ui-winter') === 'true'; } catch { /* noop */ }
+    if (winterOn) xmasOn = false;
+    const on = xmasOn || winterOn;
     document.documentElement.classList.toggle('slk-xmas', on);
+    document.documentElement.classList.toggle('slk-winter', winterOn);
     // v1.8.270: 크리스마스 테마는 라이트 모드 전용 — 켜면 라이트로 바꾸고 다크 선택을 막음
     try {
         if (on && localStorage.getItem('slk-ui-color-mode') === 'dark' && typeof slkSetColorMode === 'function') slkSetColorMode('light');
@@ -272,15 +276,18 @@ function slkApplyXmas() {
         r.disabled = on && r.value === 'dark';
         if (on) r.checked = r.value === 'light';
     });
-    if (on && !document.getElementById('slk-xmas-css')) {
-        const href = new URL('./christmas.css', import.meta.url);
+    if (on) {
+        const href = new URL(winterOn ? './winter.css' : './christmas.css', import.meta.url);
         const v = new URL(import.meta.url).searchParams.get('v');
         if (v) href.searchParams.set('v', v);
-        const link = document.createElement('link');
-        link.id = 'slk-xmas-css';
-        link.rel = 'stylesheet';
-        link.href = href.href;
-        document.head.appendChild(link);
+        let link = document.getElementById('slk-xmas-css');
+        if (!link) {
+            link = document.createElement('link');
+            link.id = 'slk-xmas-css';
+            link.rel = 'stylesheet';
+            document.head.appendChild(link);
+        }
+        if (link.href !== href.href) link.href = href.href;
     }
     try { slkApplyHeaderImage(); } catch { /* 시작 직후엔 아직 헤더가 없음 — 헤더가 생길 때 다시 적용됨 */ }
     try { slkSyncStatusBar(); } catch { /* 시작 직후엔 아직 준비 전 — 준비되면 다시 맞춰짐 */ }
@@ -447,7 +454,7 @@ function slkApplyFavicon() {
 
 // v1.8.265: 크리스마스 테마를 켜면 헤더의 슬랙 로고 자리에 스노우볼(등록한 이미지를 고른 경우는 그대로)
 function slkApplyHeaderImage() {
-    const xmasOn = document.documentElement.classList.contains('slk-xmas');
+    const xmasOn = document.documentElement.classList.contains('slk-xmas') && !document.documentElement.classList.contains('slk-winter');
     const src = xmasOn && SLK_UI_SETTINGS.headerImageMode !== 'custom' ? SLK_XMAS_HEADER_IMAGE : slkSelectedLogoUrl();
     slkRememberSplashLogo(slkSelectedSplashLogoUrl());
     slkApplyFavicon();
@@ -683,6 +690,13 @@ function buildSlackUiExtensionSettings() {
                     <label for="slk-xmas-toggle">크리스마스 테마</label>
                     <label class="slk-setting-switch">
                         <input type="checkbox" id="slk-xmas-toggle" role="switch" aria-label="크리스마스 테마">
+                        <span class="slk-setting-switch-track" aria-hidden="true"></span>
+                    </label>
+                </div>
+                <div class="slk-settings-row">
+                    <label for="slk-winter-toggle">윈터 테마</label>
+                    <label class="slk-setting-switch">
+                        <input type="checkbox" id="slk-winter-toggle" role="switch" aria-label="윈터 테마">
                         <span class="slk-setting-switch-track" aria-hidden="true"></span>
                     </label>
                 </div>
@@ -1005,14 +1019,32 @@ function buildSlackUiExtensionSettings() {
             slkSetColorMode(r.value);
         }));
         // v1.8.263: 크리스마스 테마 켜기/끄기 — 새로고침 없이 바로
+        // v1.8.323: 윈터 테마 — 크리스마스와 둘 중 하나만 켜짐
         const xmas = container.querySelector('#slk-xmas-toggle');
-        if (xmas) {
-            try { xmas.checked = localStorage.getItem('slk-ui-xmas') === 'true'; } catch { /* noop */ }
-            xmas.addEventListener('change', () => {
-                try { localStorage.setItem('slk-ui-xmas', xmas.checked ? 'true' : 'false'); } catch { /* noop */ }
-                slkApplyXmas();
-            });
-        }
+        const winter = container.querySelector('#slk-winter-toggle');
+        const syncSeason = () => {
+            try {
+                if (xmas) xmas.checked = localStorage.getItem('slk-ui-xmas') === 'true' && localStorage.getItem('slk-ui-winter') !== 'true';
+                if (winter) winter.checked = localStorage.getItem('slk-ui-winter') === 'true';
+            } catch { /* noop */ }
+        };
+        syncSeason();
+        xmas?.addEventListener('change', () => {
+            try {
+                localStorage.setItem('slk-ui-xmas', xmas.checked ? 'true' : 'false');
+                if (xmas.checked) localStorage.setItem('slk-ui-winter', 'false');
+            } catch { /* noop */ }
+            syncSeason();
+            slkApplyXmas();
+        });
+        winter?.addEventListener('change', () => {
+            try {
+                localStorage.setItem('slk-ui-winter', winter.checked ? 'true' : 'false');
+                if (winter.checked) localStorage.setItem('slk-ui-xmas', 'false');
+            } catch { /* noop */ }
+            syncSeason();
+            slkApplyXmas();
+        });
         // v1.8.260 진단: 앱 생명주기 기록 복사
         container.querySelector('.slk-life-copy')?.addEventListener('click', async (e) => {
             let text = '';
@@ -2290,7 +2322,7 @@ function slkSyncStatusBar() {
     // v1.8.281: 크리스마스 홈은 스크롤해도 밤하늘색(헤더 흰 그라데이션 없음)
     const xmasView = root.classList.contains('slk-xmas') ? body.dataset.slkHeaderView : '';
     // v1.8.307: 크리스마스 테마 상태바 — 홈은 밤하늘색, 나머지(채팅방·설정 탭)는 와인색으로 고정
-    const desired = root.classList.contains('slk-xmas') ? (body.dataset.slkHeaderView === 'home' && !body.classList.contains('slk-in-chat') && !!document.querySelector('#chat .welcomePanel') ? '#061525' : '#4C000A') : (light ? plain : '#441848');
+    const desired = root.classList.contains('slk-winter') ? '#687EB7' : root.classList.contains('slk-xmas') ? (body.dataset.slkHeaderView === 'home' && !body.classList.contains('slk-in-chat') && !!document.querySelector('#chat .welcomePanel') ? '#061525' : '#4C000A') : (light ? plain : '#441848');
     if (root.dataset.slkStatusColor !== state) root.dataset.slkStatusColor = state;
     if (surface && surface.dataset.slkStatusColor !== state) surface.dataset.slkStatusColor = state;
     // Both the early loader and live view use the same metadata owner.
