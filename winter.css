@@ -1125,5 +1125,5 @@ html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.s
 html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui #slk-header :is(.slk-header-actions, #slk-panel-back, #slk-chat-back) :is(svg, i, button) { color: #3B4A78 !important; fill: none; }
 
 /* 탭 아이콘 조금 진하게 */
-html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) #slk-mobile-footer .slk-footer-tab::before { filter: saturate(1.5) brightness(.82) contrast(1.15) !important; }
-html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item .slk-pc-item-icon::before { filter: saturate(1.5) brightness(.82) contrast(1.15) !important; }
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) #slk-mobile-footer .slk-footer-tab::before { filter: brightness(.94) contrast(1.08) drop-shadow(0 1px 1.5px rgba(50, 80, 150, .35)) !important; }
+html.slk-xmas.slk-winter:not(#x1#x2#x3#x4#x5#x6#x7#x8#x9#x10#x11#x12#x13) body.slk-ui.slk-pc #slk-pc-sidebar .slk-pc-item .slk-pc-item-icon::before { filter: brightness(.94) contrast(1.08) drop-shadow(0 1px 1.5px rgba(50, 80, 150, .35)) !important; }
