@@ -77,7 +77,7 @@ try { if (localStorage.getItem('slk-ui-enabled') === 'false') document.documentE
         removed.clear();
     }
     window[key] = {set, restore};
-    if (allowed()) { let xmas = false, winter = false; try { xmas = localStorage.getItem('slk-ui-xmas') === 'true'; winter = localStorage.getItem('slk-ui-winter') === 'true'; } catch { /* noop */ } set(winter ? '#EDECF3' : xmas ? '#4C000A' : SLK_SPLASH_BG); }
+    if (allowed()) { let xmas = false, winter = false; try { xmas = localStorage.getItem('slk-ui-xmas') === 'true'; winter = localStorage.getItem('slk-ui-winter') === 'true'; } catch { /* noop */ } set(winter ? '#F0F1FB' : xmas ? '#4C000A' : SLK_SPLASH_BG); }
     // Also undo the early metadata change if the mobile viewport is left.
     mq.addEventListener?.('change', () => { if (!allowed()) restore(); });
 })();
@@ -173,7 +173,7 @@ try { if (localStorage.getItem('slk-ui-enabled') === 'false') document.documentE
             if (surface.parentNode !== parent) parent.appendChild(surface);
             // v1.8.306: 크리스마스 테마면 로딩 화면 중에도 상태바는 와인색
             let xmas = false, winter = false; try { xmas = localStorage.getItem('slk-ui-xmas') === 'true'; winter = localStorage.getItem('slk-ui-winter') === 'true'; } catch { /* noop */ }
-            window.__slkStatusChrome?.set(winter ? '#EDECF3' : xmas ? (document.body?.dataset.slkHeaderView === 'home' ? '#061525' : '#4C000A') : SLK_SPLASH_BG);
+            window.__slkStatusChrome?.set(winter ? '#F0F1FB' : xmas ? (document.body?.dataset.slkHeaderView === 'home' ? '#061525' : '#4C000A') : SLK_SPLASH_BG);
         } else if (surface?.isConnected) {
             surface.remove();
             // Live header owns color again when the splash is gone.
